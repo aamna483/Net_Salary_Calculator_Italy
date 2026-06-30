@@ -8,8 +8,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 50% 60% at 0% 50%, rgba(82, 181, 170, 0.12) 0%, transparent 55%),
-    radial-gradient(ellipse 40% 50% at 100% 20%, rgba(46, 139, 130, 0.08) 0%, transparent 50%);
+    radial-gradient(ellipse 50% 60% at 0% 50%, rgba(82, 181, 170, 0.1) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 50% at 100% 20%, rgba(46, 139, 130, 0.06) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -18,113 +18,250 @@
   z-index: 1;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-  gap: 48px 64px;
-  align-items: start;
+.header {
+  text-align: center;
+  margin-bottom: 44px;
 }
 
-.intro {
-  position: sticky;
-  top: calc(var(--header-height) + 32px);
-  align-self: start;
-  display: flex;
-  flex-direction: column;
-}
-
-.intro h2 {
-  margin-bottom: 20px;
+.header h2 {
+  margin: 0;
   font-size: clamp(32px, 4vw, 44px);
   line-height: 1.12;
   letter-spacing: -0.02em;
 }
 
-.intro p {
-  max-width: none;
-  margin: 0 0 24px;
-  font-size: 16px;
-  line-height: 1.75;
-}
-
-.trustLine {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  width: fit-content;
-  padding: 10px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--teal-700);
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--teal-100);
-  border-radius: 999px;
-}
-
-.trustDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--teal-400);
-  box-shadow: 0 0 0 3px rgba(82, 181, 170, 0.25);
-}
-
-.illustration {
+.faqGridWrap {
   position: relative;
-  margin-top: 32px;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--teal-100);
-  box-shadow: var(--card-shadow);
 }
 
-.faqImage {
-  width: 100%;
-  height: auto;
-  display: block;
-  aspect-ratio: 3 / 2;
+.faqColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  min-height: var(--faq-grid-min-mobile, auto);
 }
 
-.panel {
+.faqColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
+  min-height: var(--faq-column-min, auto);
 }
 
-.panelInner {
+.faqMeasure {
+  position: absolute;
+  width: 100%;
+  max-width: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  height: 0;
+  z-index: -1;
+}
+
+.faqMeasureDesktop,
+.faqMeasureMobile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.faqMeasureMobile {
+  display: none;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.faqMeasureColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faqMeasureScenario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 769px) {
+  .faqColumns {
+    min-height: var(--faq-grid-min-desktop, auto);
+  }
+
+  .faqMeasureDesktop {
+    display: grid;
+  }
+
+  .faqMeasureMobile {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .faqMeasureDesktop {
+    display: none;
+  }
+
+  .faqMeasureMobile {
+    display: grid;
+  }
+
+  .faqMeasureScenario {
+    gap: 12px;
+  }
+}
+
+.faqGridItem {
+  min-width: 0;
+}
+
+.faqCard {
+  background: var(--white);
+  border: 1px solid var(--teal-100);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faqCardHover {
+  background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+  border-color: transparent;
+  box-shadow: var(--card-shadow-lg);
+  transform: translateY(-2px);
+}
+
+.faqCardOpen {
+  background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+  border-color: transparent;
+  box-shadow: var(--card-shadow-lg);
+  transform: translateY(-1px);
+}
+
+.faqTrigger {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  text-align: left;
+  font: inherit;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.faqCardHover .faqTrigger,
+.faqCardOpen .faqTrigger {
+  color: var(--white);
+}
+
+.faqQuestion {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.faqQuestionText {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  height: 100%;
+  min-width: 0;
 }
 
-@media (max-width: 960px) {
-  .layout {
+.chevronWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.chevron {
+  color: var(--teal-400);
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.faqCardHover .chevron,
+.faqCardOpen .chevron {
+  color: var(--white);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.faqContentWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.faqContentWrapper:not(.faqContentOpen) {
+  overflow: hidden;
+}
+
+.faqContentOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faqContent {
+  overflow: hidden;
+  min-height: 0;
+  padding: 0 22px 20px;
+}
+
+.faqContent p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.faqCardOpen .faqContent p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 768px) {
+  .faqColumns {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 12px;
   }
 
-  .intro {
-    position: static;
-    text-align: center;
-    align-items: center;
-    padding: 0 8px;
+  .faqColumn {
+    gap: 12px;
+    min-height: auto;
   }
 
-  .trustLine {
-    margin: 0 auto;
+  .header {
+    text-align: left;
+    margin-bottom: 32px;
   }
 
-  .illustration {
-    max-width: 100%;
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
+  .faqQuestion {
+    font-size: 14px;
   }
 
-  .panel {
-    width: 100%;
-    min-width: 0;
+  .faqTrigger {
+    padding: 18px;
+  }
+
+  .faqContent {
+    padding: 0 18px 18px;
   }
 }

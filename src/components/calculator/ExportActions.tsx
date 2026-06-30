@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/ui/Heading";
 import { SalaryBreakdown } from "@/lib/salary-calculator";
 import {
   downloadSalaryPdf,
@@ -16,8 +17,8 @@ export function ExportActions({ breakdown }: ExportActionsProps) {
   return (
     <div className={styles.wrapper}>
       <div className={styles.header}>
-        <h4>Export Your Results</h4>
-        <p>Share or save your calculation as a branded NetPay Italia document.</p>
+        <Heading level={4}>Esporta i risultati</Heading>
+        <p>Condividi o salva il calcolo come documento NetPay Italia.</p>
       </div>
 
       <div className={styles.actions}>
@@ -40,7 +41,7 @@ export function ExportActions({ breakdown }: ExportActionsProps) {
         <button
           type="button"
           className={`${styles.btn} ${styles.pdf}`}
-          onClick={() => downloadSalaryPdf(breakdown)}
+          onClick={() => void downloadSalaryPdf(breakdown)}
         >
           <span className={styles.icon} aria-hidden>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -67,7 +68,7 @@ export function ExportActions({ breakdown }: ExportActionsProps) {
               </text>
             </svg>
           </span>
-          Download PDF
+          Scarica PDF
         </button>
 
         <button

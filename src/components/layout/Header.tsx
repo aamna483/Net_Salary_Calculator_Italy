@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { LogoLink } from "@/components/brand/LogoLink";
 import { ScrollSpy } from "@/components/ui/ScrollSpy";
@@ -11,6 +12,7 @@ import styles from "./Header.module.css";
 const HOME_SECTIONS = ["calculator", "how-it-works", "salary-breakdown", "faq"];
 
 export function Header() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -38,7 +40,7 @@ export function Header() {
     if (href.startsWith("#")) {
       return activeSection === href.slice(1);
     }
-    return false;
+    return pathname === href || pathname === `${href}/`;
   };
 
   return (
@@ -68,7 +70,7 @@ export function Header() {
               ))}
             </ul>
             <Link href="#calculator" className={styles.mobileCta} onClick={closeMenu}>
-              Calculate Net
+              Calcola Netto
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path
                   d="M5 12H19M19 12L13 6M19 12L13 18"
@@ -83,10 +85,10 @@ export function Header() {
 
           <div className={styles.rightActions}>
             <Link href="/contact" className={styles.secondaryLink} onClick={closeMenu}>
-              Contact
+              Contattaci
             </Link>
             <Link href="#calculator" className={styles.headerCta} onClick={closeMenu}>
-              Calculate Net
+              Calcola Netto
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path
                   d="M5 12H19M19 12L13 6M19 12L13 18"

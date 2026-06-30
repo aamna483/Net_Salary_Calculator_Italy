@@ -1,0 +1,128 @@
+.section {
+  background: var(--bg-calculator);
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  left: -8%;
+  top: 50%;
+  width: min(480px, 55vw);
+  height: min(480px, 55vw);
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 159, 110, 0.08) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px 56px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.media {
+  justify-self: start;
+  width: 100%;
+  max-width: 520px;
+}
+
+.mediaFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+  box-shadow:
+    0 24px 56px rgba(15, 30, 26, 0.12),
+    0 8px 24px rgba(15, 30, 26, 0.06);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+
+.mediaFrame:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-lg);
+}
+
+.mediaImage {
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mediaFrame:hover .mediaImage {
+  transform: scale(1.04);
+}
+
+.mediaOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(243, 241, 235, 0.2) 0%,
+    rgba(243, 241, 235, 0) 30%,
+    rgba(15, 30, 26, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
+.content {
+  justify-self: end;
+  text-align: left;
+  max-width: 540px;
+}
+
+.content h2 {
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.content p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.78;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .media {
+    order: -1;
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .content {
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .mediaFrame {
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .content p {
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
+  .mediaFrame {
+    border-radius: 16px;
+  }
+}

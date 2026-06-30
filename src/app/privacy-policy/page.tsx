@@ -1,177 +1,188 @@
+import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/layout/LegalLayout";
+import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: "Informativa sulla Privacy",
   description:
-    "Privacy Policy for NetPay Italia , how we collect, use, and protect your data when using our Italian salary calculator.",
+    "Informativa sulla privacy di NetPay Italia: come raccogliamo, utilizziamo e proteggiamo i tuoi dati quando usi il calcolatore di stipendio italiano.",
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalLayout>
-      <h1>Privacy Policy</h1>
+      <Heading level={1}>Informativa sulla Privacy</Heading>
       <p>
-        <strong>Last updated:</strong> May 21, 2026
+        <strong>Ultimo aggiornamento:</strong> 21 maggio 2026
       </p>
 
       <p>
-        NetPay Italia (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates the website
-        calcolostipendionetto.it and provides an online Italian gross-to-net salary
-        calculator (the &quot;Service&quot;). This Privacy Policy explains how we collect,
-        use, disclose, and safeguard your information when you visit our website
-        and use our calculator tools. Please read this policy carefully. By
-        accessing or using the Service, you agree to the collection and use of
-        information in accordance with this policy.
+        NetPay Italia (&quot;noi&quot;, &quot;ci&quot; o &quot;nostro&quot;) gestisce il sito web{" "}
+        {SITE_URL.replace("https://", "")} e fornisce un calcolatore online italiano
+        da stipendio lordo a netto (il &quot;Servizio&quot;). La presente Informativa sulla
+        Privacy spiega come raccogliamo, utilizziamo, divulghiamo e proteggiamo le
+        tue informazioni quando visiti il nostro sito web e utilizzi i nostri
+        strumenti di calcolo. Ti invitiamo a leggere attentamente questa informativa.
+        Accedendo o utilizzando il Servizio, accetti la raccolta e l&apos;uso delle
+        informazioni in conformità con la presente policy.
       </p>
 
-      <h2>1. Information We Collect</h2>
+      <Heading level={2}>1. Informazioni che raccogliamo</Heading>
 
-      <h3>1.1 Information You Provide</h3>
+      <Heading level={3}>1.1 Informazioni fornite dall&apos;utente</Heading>
       <p>
-        Our salary calculator is designed to process data entirely within your
-        browser. When you enter your RAL (Retribuzione Annua Lorda), contract
-        type, region, and other calculation parameters, this information is used
-        locally to compute your estimated net salary. We do not transmit your
-        salary data to our servers unless you explicitly submit a contact form or
-        request support. The calculator inputs remain on your device and are not
-        stored in our databases by default.
+        Il nostro calcolatore di stipendio è progettato per elaborare i dati
+        interamente all&apos;interno del tuo browser. Quando inserisci la RAL
+        (Retribuzione Annua Lorda), il tipo di contratto, la regione e altri
+        parametri di calcolo, queste informazioni vengono utilizzate localmente per
+        calcolare la stima dello stipendio netto. Non trasmettiamo i tuoi dati
+        retributivi ai nostri server, salvo che tu non invii esplicitamente un modulo
+        di contatto o richieda assistenza. I dati inseriti nel calcolatore restano
+        sul tuo dispositivo e non vengono memorizzati nei nostri database per
+        impostazione predefinita.
       </p>
 
-      <h3>1.2 Automatically Collected Information</h3>
+      <Heading level={3}>1.2 Informazioni raccolte automaticamente</Heading>
       <p>
-        Like most websites, we automatically collect certain information when you
-        visit our site. This may include your IP address (anonymized where
-        possible), browser type and version, operating system, referring URL,
-        pages viewed, time and date of visit, time spent on pages, and other
-        diagnostic data. We collect this information through cookies, log files,
-        and similar tracking technologies to analyze trends, administer the
-        site, and improve user experience.
+        Come la maggior parte dei siti web, raccogliamo automaticamente alcune
+        informazioni quando visiti il nostro sito. Queste possono includere il tuo
+        indirizzo IP (anonimizzato ove possibile), tipo e versione del browser,
+        sistema operativo, URL di provenienza, pagine visualizzate, data e ora della
+        visita, tempo trascorso sulle pagine e altri dati diagnostici. Raccogliamo
+        queste informazioni tramite cookie, file di log e tecnologie di tracciamento
+        simili per analizzare le tendenze, amministrare il sito e migliorare
+        l&apos;esperienza utente.
       </p>
 
-      <h3>1.3 Analytics and Performance Data</h3>
+      <Heading level={3}>1.3 Dati analitici e di performance</Heading>
       <p>
-        We use Google Analytics and Microsoft Clarity to understand how visitors
-        interact with our website. These services may collect information such as
-        how often users visit, which pages they view, scroll depth, click patterns,
-        and general geographic location (country/region level). Google Analytics
-        and Microsoft Clarity have their own privacy policies governing their use
-        of such data. You can opt out of Google Analytics by installing the Google
-        Analytics Opt-out Browser Add-on.
+        Utilizziamo Google Analytics e Microsoft Clarity per comprendere come i
+        visitatori interagiscono con il nostro sito web. Questi servizi possono
+        raccogliere informazioni come la frequenza delle visite, le pagine
+        visualizzate, la profondità di scorrimento, i modelli di clic e la
+        posizione geografica generale (a livello di paese/regione). Google Analytics
+        e Microsoft Clarity hanno le proprie informative sulla privacy che regolano
+        l&apos;uso di tali dati. Puoi disattivare Google Analytics installando il
+        componente aggiuntivo del browser per la disattivazione di Google Analytics.
       </p>
 
-      <h2>2. How We Use Your Information</h2>
-      <p>We use the information we collect for the following purposes:</p>
+      <Heading level={2}>2. Come utilizziamo le tue informazioni</Heading>
+      <p>Utilizziamo le informazioni raccolte per le seguenti finalità:</p>
       <ul>
-        <li>To provide, operate, and maintain our salary calculator Service</li>
-        <li>To improve, personalize, and expand our website and tools</li>
-        <li>To understand and analyze how you use our website</li>
-        <li>To develop new products, services, features, and functionality</li>
+        <li>Fornire, gestire e mantenere il Servizio del calcolatore di stipendio</li>
+        <li>Migliorare, personalizzare ed espandere il nostro sito web e gli strumenti</li>
+        <li>Comprendere e analizzare come utilizzi il nostro sito web</li>
+        <li>Sviluppare nuovi prodotti, servizi, funzionalità e caratteristiche</li>
         <li>
-          To communicate with you, including responding to contact form submissions
+          Comunicare con te, inclusa la risposta alle richieste inviate tramite modulo di contatto
         </li>
-        <li>To detect, prevent, and address technical issues and security threats</li>
-        <li>To comply with legal obligations under applicable law</li>
+        <li>Rilevare, prevenire e risolvere problemi tecnici e minacce alla sicurezza</li>
+        <li>Rispettare gli obblighi legali previsti dalla legge applicabile</li>
       </ul>
 
-      <h2>3. Legal Basis for Processing (GDPR)</h2>
+      <Heading level={2}>3. Base giuridica del trattamento (GDPR)</Heading>
       <p>
-        If you are located in the European Economic Area (EEA), including Italy,
-        our legal basis for collecting and using personal information depends on
-        the context. We process data based on: (a) your consent, where you have
-        given it (e.g., contact form submission); (b) legitimate interests in
-        operating and improving our Service, provided those interests are not
-        overridden by your rights; and (c) compliance with legal obligations. You
-        have the right to withdraw consent at any time where processing is based
-        on consent.
+        Se ti trovi nello Spazio Economico Europeo (SEE), inclusa l&apos;Italia, la
+        nostra base giuridica per la raccolta e l&apos;uso dei dati personali dipende
+        dal contesto. Trattiamo i dati sulla base di: (a) il tuo consenso, ove
+        fornito (ad es. invio del modulo di contatto); (b) legittimi interessi
+        nell&apos;operare e migliorare il Servizio, purché tali interessi non prevalgano
+        sui tuoi diritti; e (c) adempimento di obblighi legali. Hai il diritto di
+        revocare il consenso in qualsiasi momento quando il trattamento si basa sul
+        consenso.
       </p>
 
-      <h2>4. Cookies and Tracking Technologies</h2>
+      <Heading level={2}>4. Cookie e tecnologie di tracciamento</Heading>
       <p>
-        We use cookies and similar tracking technologies to track activity on our
-        Service and store certain information. Cookies are files with a small
-        amount of data that may include an anonymous unique identifier. You can
-        instruct your browser to refuse all cookies or to indicate when a cookie is
-        being sent. However, if you do not accept cookies, you may not be able to
-        use some portions of our Service. Types of cookies we use include essential
-        cookies (required for site functionality), analytics cookies (Google
-        Analytics, Microsoft Clarity), and preference cookies (remembering your
-        settings).
+        Utilizziamo cookie e tecnologie di tracciamento simili per monitorare
+        l&apos;attività sul Servizio e memorizzare determinate informazioni. I cookie sono
+        file con una piccola quantità di dati che possono includere un identificatore
+        univoco anonimo. Puoi impostare il browser per rifiutare tutti i cookie o
+        per segnalare quando un cookie viene inviato. Tuttavia, se non accetti i
+        cookie, potresti non essere in grado di utilizzare alcune parti del Servizio.
+        I tipi di cookie che utilizziamo includono cookie essenziali (necessari per
+        il funzionamento del sito), cookie analitici (Google Analytics, Microsoft
+        Clarity) e cookie di preferenza (per ricordare le tue impostazioni).
       </p>
 
-      <h2>5. Data Sharing and Disclosure</h2>
+      <Heading level={2}>5. Condivisione e divulgazione dei dati</Heading>
       <p>
-        We do not sell, trade, or rent your personal identification information to
-        third parties. We may share information with: service providers who assist
-        us in operating our website (hosting, analytics); legal authorities when
-        required by law or to protect our rights; and business partners only with
-        your explicit consent. All third-party service providers are contractually
-        obligated to keep your information confidential and use it only for the
-        purposes for which we disclose it to them.
+        Non vendiamo, scambiamo o affittiamo le tue informazioni di identificazione
+        personale a terze parti. Possiamo condividere informazioni con: fornitori di
+        servizi che ci assistono nella gestione del sito web (hosting, analitiche);
+        autorità legali quando richiesto dalla legge o per proteggere i nostri
+        diritti; e partner commerciali solo con il tuo consenso esplicito. Tutti i
+        fornitori di servizi terzi sono contrattualmente obbligati a mantenere
+        riservate le tue informazioni e a utilizzarle solo per le finalità per cui
+        le divulghiamo.
       </p>
 
-      <h2>6. Data Retention</h2>
+      <Heading level={2}>6. Conservazione dei dati</Heading>
       <p>
-        We retain automatically collected data for as long as necessary to fulfill
-        the purposes outlined in this Privacy Policy, unless a longer retention
-        period is required by law. Analytics data is typically retained for 26
-        months in Google Analytics. Contact form submissions are retained for up to
-        24 months unless you request deletion sooner.
+        Conserviamo i dati raccolti automaticamente per il tempo necessario a
+        soddisfare le finalità descritte nella presente Informativa sulla Privacy,
+        salvo che un periodo di conservazione più lungo sia richiesto dalla legge. I
+        dati analitici sono generalmente conservati per 26 mesi in Google Analytics.
+        Le richieste inviate tramite modulo di contatto sono conservate fino a 24
+        mesi, salvo richiesta di cancellazione anticipata.
       </p>
 
-      <h2>7. Your Data Protection Rights</h2>
+      <Heading level={2}>7. I tuoi diritti in materia di protezione dei dati</Heading>
       <p>
-        Under the General Data Protection Regulation (GDPR) and Italian privacy law
-        (D.Lgs. 196/2003 as amended), you have the following rights: the right to
-        access your personal data; the right to rectification of inaccurate data;
-        the right to erasure (&quot;right to be forgotten&quot;); the right to restrict
-        processing; the right to data portability; the right to object to
-        processing; and the right to lodge a complaint with the Garante per la
-        protezione dei dati personali (Italian Data Protection Authority). To
-        exercise any of these rights, contact us at privacy@netpayitalia.it.
+        Ai sensi del Regolamento Generale sulla Protezione dei Dati (GDPR) e della
+        normativa italiana in materia di privacy (D.Lgs. 196/2003, come modificato),
+        hai i seguenti diritti: diritto di accesso ai tuoi dati personali; diritto
+        di rettifica dei dati inesatti; diritto alla cancellazione (&quot;diritto
+        all&apos;oblio&quot;); diritto di limitazione del trattamento; diritto alla
+        portabilità dei dati; diritto di opposizione al trattamento; e diritto di
+        proporre reclamo al Garante per la protezione dei dati personali. Per
+        esercitare uno qualsiasi di questi diritti, contattaci a privacy@netpayitalia.it.
       </p>
 
-      <h2>8. Data Security</h2>
+      <Heading level={2}>8. Sicurezza dei dati</Heading>
       <p>
-        We implement appropriate technical and organizational security measures to
-        protect your personal information against unauthorized access, alteration,
-        disclosure, or destruction. These measures include HTTPS encryption, secure
-        hosting infrastructure, access controls, and regular security assessments.
-        However, no method of transmission over the Internet or electronic storage
-        is 100% secure, and we cannot guarantee absolute security.
+        Implementiamo misure di sicurezza tecniche e organizzative appropriate per
+        proteggere le tue informazioni personali da accessi non autorizzati,
+        alterazioni, divulgazioni o distruzioni. Tali misure includono crittografia
+        HTTPS, infrastruttura di hosting sicura, controlli di accesso e valutazioni
+        periodiche della sicurezza. Tuttavia, nessun metodo di trasmissione su
+        Internet o di archiviazione elettronica è sicuro al 100% e non possiamo
+        garantire una sicurezza assoluta.
       </p>
 
-      <h2>9. International Data Transfers</h2>
+      <Heading level={2}>9. Trasferimenti internazionali di dati</Heading>
       <p>
-        Your information may be transferred to and processed in countries other than
-        Italy, including the United States, where our analytics providers operate.
-        When we transfer data outside the EEA, we ensure appropriate safeguards are
-        in place, such as Standard Contractual Clauses approved by the European
-        Commission.
+        Le tue informazioni possono essere trasferite ed elaborate in paesi diversi
+        dall&apos;Italia, inclusi gli Stati Uniti, dove operano i nostri fornitori di
+        servizi analitici. Quando trasferiamo dati al di fuori del SEE, garantiamo
+        l&apos;adozione di adeguate misure di salvaguardia, come le Clausole Contrattuali
+        Standard approvate dalla Commissione Europea.
       </p>
 
-      <h2>10. Children&apos;s Privacy</h2>
+      <Heading level={2}>10. Privacy dei minori</Heading>
       <p>
-        Our Service is not directed to individuals under the age of 16. We do not
-        knowingly collect personal information from children. If you become aware
-        that a child has provided us with personal data, please contact us and we
-        will take steps to delete such information.
+        Il Servizio non è destinato a persone di età inferiore ai 16 anni. Non
+        raccogliamo consapevolmente informazioni personali da minori. Se vieni a
+        sapere che un minore ci ha fornito dati personali, contattaci e adotteremo
+        le misure necessarie per cancellare tali informazioni.
       </p>
 
-      <h2>11. Changes to This Privacy Policy</h2>
+      <Heading level={2}>11. Modifiche alla presente Informativa sulla Privacy</Heading>
       <p>
-        We may update this Privacy Policy from time to time. We will notify you of
-        any changes by posting the new Privacy Policy on this page and updating the
-        &quot;Last updated&quot; date. You are advised to review this Privacy Policy
-        periodically for any changes. Changes are effective when posted on this
-        page.
+        Possiamo aggiornare periodicamente la presente Informativa sulla Privacy. Ti
+        informeremo di eventuali modifiche pubblicando la nuova Informativa su questa
+        pagina e aggiornando la data di &quot;Ultimo aggiornamento&quot;. Ti consigliamo di
+        consultare periodicamente questa Informativa per eventuali cambiamenti. Le
+        modifiche sono efficaci dal momento della pubblicazione su questa pagina.
       </p>
 
-      <h2>12. Contact Us</h2>
+      <Heading level={2}>12. Contattaci</Heading>
       <p>
-        If you have questions about this Privacy Policy or our data practices,
-        please contact us at privacy@netpayitalia.it or through our{" "}
-        <a href="/contact">Contact page</a>. Data Controller: NetPay Italia, Italy.
+        Per domande sulla presente Informativa sulla Privacy o sulle nostre pratiche
+        in materia di dati, contattaci a privacy@netpayitalia.it o tramite la nostra{" "}
+        <a href="/contact">pagina Contatti</a>. Titolare del trattamento: NetPay
+        Italia, Italia.
       </p>
     </LegalLayout>
   );

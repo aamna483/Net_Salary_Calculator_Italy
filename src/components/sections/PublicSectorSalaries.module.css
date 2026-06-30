@@ -1,6 +1,7 @@
 .section {
   background: var(--color-bg);
   position: relative;
+  overflow: hidden;
 }
 
 .section > .container {
@@ -11,7 +12,7 @@
 .header {
   text-align: center;
   max-width: 800px;
-  margin: 0 auto 44px;
+  margin: 0 auto 52px;
 }
 
 .header h2 {
@@ -28,7 +29,10 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 28px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-top: 12px;
 }
 
 .gridItem {
@@ -36,42 +40,104 @@
 }
 
 .card {
+  --accent: var(--color-irpef);
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: center;
   height: 100%;
-  padding: 28px 24px;
+  padding: 0 24px 28px;
+  text-align: center;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 20px;
   box-shadow: var(--card-shadow);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-6px);
   box-shadow: var(--card-shadow-lg);
-  border-color: rgba(14, 159, 110, 0.22);
+}
+
+.cardTop {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  margin-bottom: 8px;
+}
+
+.arc {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 132px;
+  height: 66px;
+  transform: translateX(-50%);
+  background: var(--accent);
+  border-radius: 132px 132px 0 0;
+  opacity: 0.95;
+}
+
+.numberCircle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 3px solid var(--accent);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-text);
+  box-shadow: 0 8px 22px rgba(15, 30, 26, 0.1);
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  color: var(--accent);
 }
 
 .card h3 {
-  margin: 0;
+  margin: 0 0 14px;
   font-size: 17px;
   line-height: 1.4;
-  color: var(--color-text);
-  text-align: left;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
 }
 
 .card p {
   margin: 0;
+  flex: 1;
   font-size: 14px;
   line-height: 1.75;
   color: var(--color-text-secondary);
-  text-align: left;
+}
+
+.bottomAccent {
+  display: block;
+  width: 54px;
+  height: 14px;
+  margin-top: 22px;
+  background: var(--accent);
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
 }
 
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 32px;
   }
 }

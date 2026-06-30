@@ -51,8 +51,22 @@ const HowItWorks = dynamic(
   { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
 );
 
+const LordoNettoCalcolo = dynamic(
+  () =>
+    import("@/components/sections/LordoNettoCalcolo").then((mod) => mod.LordoNettoCalcolo),
+  { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
+);
+
 const FAQSection = dynamic(
   () => import("@/components/sections/FAQ").then((mod) => mod.FAQSection),
+  { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
+);
+
+const NetSalaryImportance = dynamic(
+  () =>
+    import("@/components/sections/NetSalaryImportance").then(
+      (mod) => mod.NetSalaryImportance
+    ),
   { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
 );
 
@@ -63,13 +77,15 @@ export function HomePage() {
       <main>
         <Hero />
         <CalculatorSection />
+        <HowItWorks />
+        <LordoNettoCalcolo />
         <SalaryExamples />
         <SalaryBreakdownInfo />
         <SalaryFactors />
         <RalExplainer />
         <NetFromRal />
         <PublicSectorSalaries />
-        <HowItWorks />
+        <NetSalaryImportance />
         <FAQSection />
       </main>
       <Footer />

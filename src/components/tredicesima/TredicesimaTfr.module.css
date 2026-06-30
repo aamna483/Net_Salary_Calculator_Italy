@@ -1,0 +1,252 @@
+.section {
+  background: var(--color-bg);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.block {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 0;
+}
+
+.stripAlt {
+  background: var(--color-surface);
+}
+
+.stripAlt .block {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.block h2 {
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.block > p {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.78;
+  color: var(--color-text-secondary);
+}
+
+.block > p:last-child {
+  margin-bottom: 0;
+}
+
+.formulaCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 16px;
+  margin: 24px 0;
+  padding: 24px 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(14, 159, 110, 0.25);
+  background: linear-gradient(135deg, var(--color-net-tint) 0%, var(--color-surface) 100%);
+  box-shadow: var(--card-shadow);
+}
+
+.formulaLabel {
+  font-size: clamp(18px, 2.5vw, 22px);
+  font-weight: 800;
+  color: var(--color-irpef);
+}
+
+.formulaEquals {
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--color-text-muted);
+}
+
+.formulaExpression {
+  font-size: clamp(16px, 2.2vw, 20px);
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.exampleCard {
+  padding: 24px 26px;
+  border-radius: 18px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  box-shadow: var(--card-shadow);
+}
+
+.exampleCard h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.exampleCard p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.exampleCard p:last-child {
+  margin-bottom: 0;
+}
+
+.calcBlock {
+  margin-bottom: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.calcLabel {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.calcFormula {
+  margin: 0;
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.calcFormula strong {
+  color: var(--color-irpef);
+  font-weight: 800;
+}
+
+.steps {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--card-shadow);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.stepNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.payslipList {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.payslipList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.payslipList svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-irpef);
+}
+
+.noteCard {
+  display: flex;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(14, 159, 110, 0.22);
+  background: linear-gradient(135deg, var(--color-net-tint) 0%, var(--color-bg) 100%);
+}
+
+.noteCard svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-irpef);
+}
+
+.noteCard p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--color-text-secondary);
+}
+
+.iconBadge {
+  position: absolute;
+  top: 64px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: var(--color-net-tint);
+  border: 1px solid rgba(14, 159, 110, 0.2);
+  color: var(--color-irpef);
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .iconBadge {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .block,
+  .stripAlt .block {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .payslipList {
+    grid-template-columns: 1fr;
+  }
+
+  .noteCard {
+    flex-direction: column;
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/ui/Heading";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import styles from "./ContactForm.module.css";
@@ -17,11 +18,11 @@ export function ContactForm() {
     const message = (data.get("message") as string)?.trim();
 
     const newErrors: Record<string, string> = {};
-    if (!name) newErrors.name = "Name is required.";
-    if (!email) newErrors.email = "Email is required.";
+    if (!name) newErrors.name = "Il nome è obbligatorio.";
+    if (!email) newErrors.email = "L'email è obbligatoria.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      newErrors.email = "Please enter a valid email.";
-    if (!message) newErrors.message = "Message is required.";
+      newErrors.email = "Inserisci un indirizzo email valido.";
+    if (!message) newErrors.message = "Il messaggio è obbligatorio.";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -37,10 +38,10 @@ export function ContactForm() {
     return (
       <div className={styles.success}>
         <span className={styles.successIcon}>✓</span>
-        <h3>Message Sent!</h3>
-        <p>Thank you for reaching out. We&apos;ll get back to you within 2 business days.</p>
+        <Heading level={3}>Messaggio inviato!</Heading>
+        <p>Grazie per averci contattato. Ti risponderemo entro 2 giorni lavorativi.</p>
         <button type="button" onClick={() => setSubmitted(false)} className={styles.resetBtn}>
-          Send another message
+          Invia un altro messaggio
         </button>
       </div>
     );
@@ -50,61 +51,61 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className={styles.form} noValidate>
       <div className="form-group">
         <label htmlFor="name" className="form-label">
-          Full Name
+          Nome completo
         </label>
         <input
           id="name"
           name="name"
           type="text"
           className={`form-input ${errors.name ? "error" : ""}`}
-          placeholder="Your name"
+          placeholder="Il tuo nome"
         />
         {errors.name && <span className="form-error">{errors.name}</span>}
       </div>
 
       <div className="form-group">
         <label htmlFor="email" className="form-label">
-          Email Address
+          Indirizzo email
         </label>
         <input
           id="email"
           name="email"
           type="email"
           className={`form-input ${errors.email ? "error" : ""}`}
-          placeholder="you@example.com"
+          placeholder="tu@esempio.it"
         />
         {errors.email && <span className="form-error">{errors.email}</span>}
       </div>
 
       <div className="form-group">
         <label htmlFor="subject" className="form-label">
-          Subject
+          Oggetto
         </label>
         <select id="subject" name="subject" className="form-select">
-          <option value="general">General Inquiry</option>
-          <option value="accuracy">Calculator Accuracy</option>
-          <option value="feature">Feature Request</option>
-          <option value="bug">Bug Report</option>
+          <option value="general">Richiesta generale</option>
+          <option value="accuracy">Accuratezza del calcolatore</option>
+          <option value="feature">Richiesta funzionalità</option>
+          <option value="bug">Segnalazione bug</option>
           <option value="partnership">Partnership</option>
         </select>
       </div>
 
       <div className="form-group">
         <label htmlFor="message" className="form-label">
-          Message
+          Messaggio
         </label>
         <textarea
           id="message"
           name="message"
           rows={5}
           className={`${styles.textarea} ${errors.message ? "error" : ""}`}
-          placeholder="How can we help?"
+          placeholder="Come possiamo aiutarti?"
         />
         {errors.message && <span className="form-error">{errors.message}</span>}
       </div>
 
       <Button type="submit" size="lg" className={styles.submitBtn}>
-        Send Message
+        Invia messaggio
       </Button>
     </form>
   );

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { MouseEvent, ReactNode } from "react";
+import { BRAND_NAME } from "@/lib/constants";
 
 interface LogoLinkProps {
   className?: string;
@@ -27,7 +28,7 @@ export function LogoLink({ className, children, onNavigate }: LogoLinkProps) {
       href="/"
       className={className}
       onClick={handleClick}
-      aria-label="NetPay Italia home"
+      aria-label={`${BRAND_NAME} home`}
     >
       {children}
     </Link>

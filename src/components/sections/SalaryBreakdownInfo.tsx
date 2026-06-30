@@ -1,178 +1,183 @@
 "use client";
 
+import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import type { CSSProperties } from "react";
+import {
+  BadgePercent,
+  Building2,
+  Gift,
+  Landmark,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
+import { toHeadingCase } from "@/lib/heading-case";
 import styles from "./SalaryBreakdownInfo.module.css";
 
-const TOPICS = ["INPS", "IRPEF", "Addizionale regionale", "Addizionale comunale", "Bonus €100"];
+const FLOW_STEPS = [
+  { label: "RAL lorda", width: "100%", color: "var(--color-text)" },
+  { label: "INPS", width: "9.2%", color: "var(--color-inps)" },
+  { label: "IRPEF + addizionali", width: "28%", color: "var(--color-irpef)" },
+  { label: "Netto stimato", width: "62%", color: "var(--color-net)" },
+] as const;
 
 const CARDS = [
   {
-    step: "01",
-    tag: "Previdenza",
-    accent: "var(--icon-green)",
-    tint: "var(--icon-green-bg)",
-    icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <path
-          d="M12 3L4 7V11C4 16.5 7.5 20.5 12 21C16.5 20.5 20 16.5 20 11V7L12 3Z"
-          fill="var(--icon-green-bg)"
-          stroke="var(--icon-green)"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M9 12L11 14L15 10"
-          stroke="var(--icon-green)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
+    icon: ShieldCheck,
     title: "Contributi Previdenziali INPS",
+    stat: "9,19%",
+    statLabel: "Aliquota dipendente",
+    tag: "Previdenza sociale",
+    accent: "#5b8def",
+    tint: "#eef3fd",
     content:
-      "I dipendenti versano una parte del loro stipendio all'INPS (Istituto Nazionale di Previdenza Sociale). Questi contributi contribuiscono a finanziare pensioni, sussidi di disoccupazione e altri programmi di assistenza sociale. Questo calcolatore applica i contributi previdenziali dei dipendenti al 9,19% della retribuzione lorda.",
+      "I dipendenti versano una quota dello stipendio all'INPS per finanziare pensioni, NASpI e altri istituti previdenziali. Il calcolatore applica l'aliquota standard del 9,19% sulla retribuzione lorda (5,84% in apprendistato).",
   },
   {
-    step: "02",
-    tag: "Imposta",
-    accent: "var(--icon-blue)",
-    tint: "var(--icon-blue-bg)",
-    icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <rect
-          x="4"
-          y="3"
-          width="16"
-          height="18"
-          rx="3"
-          fill="var(--icon-blue-bg)"
-          stroke="var(--icon-blue)"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M8 8H16M8 12H14M8 16H12"
-          stroke="var(--icon-blue)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
+    icon: Landmark,
     title: "IRPEF Income Tax",
+    stat: "23–43%",
+    statLabel: "Scaglioni 2026",
+    tag: "Imposta nazionale",
+    accent: "#0e9f6e",
+    tint: "#e7f4ee",
     content:
-      "L'IRPEF è la principale imposta sul reddito delle persone fisiche applicata ai redditi da lavoro dipendente. L'importo da pagare dipende dal reddito imponibile e dalle tre aliquote applicabili. Queste aliquote vanno dal 23% fino a 28.000 euro, al 35% per la fascia successiva fino a 50.000 euro e al 43% per redditi superiori. Il nostro calcolatore presuppone che gli utenti siano residenti in Italia e fornisce il risultato in base agli standard italiani.",
+      "L'IRPEF è l'imposta principale sui redditi da lavoro dipendente, calcolata in modo progressivo sull'imponibile. Le aliquote 2026 sono 23% fino a € 28.000, 33% fino a € 50.000 e 43% oltre tale soglia.",
   },
   {
-    step: "03",
-    tag: "Regionale",
-    accent: "var(--icon-amber)",
-    tint: "var(--icon-amber-bg)",
-    icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <circle cx="12" cy="10" r="3" fill="var(--icon-amber-bg)" stroke="var(--icon-amber)" strokeWidth="1.5" />
-        <path
-          d="M12 13C9 13 5 14.5 5 17V19H19V17C19 14.5 15 13 12 13Z"
-          fill="var(--icon-amber-bg)"
-          stroke="var(--icon-amber)"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <path d="M6 6L8 4M18 6L16 4" stroke="var(--icon-amber)" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    ),
+    icon: BadgePercent,
     title: "Addizionale Regionale IRPEF",
+    stat: "fino al 3,33%",
+    statLabel: "In base alla regione",
+    tag: "Sovrattassa regionale",
+    accent: "#0b7a5e",
+    tint: "#e7f4ee",
     content:
-      "Ai dipendenti potrebbe essere richiesto il pagamento di una sovrattassa regionale in aggiunta all'imposta sul reddito nazionale. L'aliquota fiscale applicata varia a seconda della regione di residenza del contribuente, e può arrivare fino al 3,33%.",
+      "Ogni regione può applicare un'addizionale IRPEF sul reddito imponibile. L'aliquota varia in base alla residenza del contribuente e incide direttamente sull'importo netto in busta paga.",
   },
   {
-    step: "04",
-    tag: "Comunale",
-    accent: "var(--icon-indigo)",
-    tint: "var(--icon-indigo-bg)",
-    icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <path
-          d="M4 20H20M6 20V10L12 6L18 10V20"
-          stroke="var(--icon-indigo)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path d="M10 20V14H14V20" stroke="var(--icon-indigo)" strokeWidth="1.5" strokeLinejoin="round" />
-      </svg>
-    ),
+    icon: Building2,
     title: "Addizionale Comunale IRPEF",
+    stat: "fino allo 0,9%",
+    statLabel: "Aliquota comunale",
+    tag: "Sovrattassa locale",
+    accent: "#e0a93f",
+    tint: "#fdf6e8",
     content:
-      "Molti comuni applicano una sovrattassa locale aggiuntiva sul reddito imponibile. L'importo varia da un comune all'altro e può incidere sullo stipendio netto finale. Le aliquote fiscali comunali dipendono dalla località di residenza. Sebbene le aliquote comunali possano raggiungere lo 0,9%, il nostro calcolatore applica le aliquote fiscali più elevate per fornire una stima accurata.",
+      "Molti comuni applicano un'addizionale locale sul reddito. L'importo dipende dal luogo di residenza: il calcolatore utilizza la tua stima comunale o un valore medio per una proiezione realistica.",
   },
   {
-    step: "05",
-    tag: "Agevolazione",
-    accent: "var(--color-net)",
-    tint: "var(--color-net-tint)",
-    icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <circle cx="12" cy="12" r="9" fill="var(--color-net-tint)" stroke="var(--color-net)" strokeWidth="1.5" />
-        <path
-          d="M8 12.5L11 15.5L16 9.5"
-          stroke="var(--color-net)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
+    icon: Gift,
     title: "Trattamento Supplementare (Bonus Di €100)",
+    stat: "€ 100/mese",
+    statLabel: "Se ammissibile",
+    tag: "Agevolazione fiscale",
+    accent: "#096b52",
+    tint: "#e7f4ee",
     content:
-      "I dipendenti che soddisfano i requisiti possono ricevere un'agevolazione fiscale supplementare, comunemente nota come bonus di 100 euro. L'ammissibilità dipende da determinate soglie di reddito e dalle normative fiscali vigenti.",
+      "I dipendenti che rispettano le soglie di reddito possono beneficiare del bonus IRPEF da € 100 mensili. L'ammissibilità dipende dal reddito imponibile e dalle norme fiscali vigenti per il 2026.",
   },
-] as const;
+] as const satisfies ReadonlyArray<{
+  icon: LucideIcon;
+  title: string;
+  stat: string;
+  statLabel: string;
+  tag: string;
+  accent: string;
+  tint: string;
+  content: string;
+}>;
 
 export function SalaryBreakdownInfo() {
   return (
     <section id="salary-breakdown" className={`section ${styles.section}`}>
+      <div className={styles.backdrop} aria-hidden>
+        <div className={styles.backdropGlow} />
+        <svg
+          className={styles.backdropArc}
+          viewBox="0 0 1200 200"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0 140 Q400 40 600 60 T1200 120"
+            stroke="var(--color-irpef)"
+            strokeWidth="1.5"
+            strokeDasharray="8 10"
+            opacity="0.16"
+          />
+        </svg>
+      </div>
+
       <div className="container">
         <FadeIn className={styles.header}>
-          <span className="section-label">Detrazioni e imposte</span>
-          <h2>Tasse Incluse Nel Calcolatore Di Stipendio Italiano</h2>
+          <span className="section-label">Detrazioni E Imposte</span>
+          <Heading level={2}>Tasse Incluse Nel Calcolatore Di Stipendio Italiano</Heading>
           <p>
-            Il calcolatore stima il tuo stipendio netto tenendo conto delle principali imposte e
-            contributi che gravano sui lavoratori dipendenti in Italia.
+            Il calcolatore stima il tuo stipendio netto applicando la catena completa di
+            contributi e imposte che gravano sui lavoratori dipendenti in Italia.
           </p>
-          <div className={styles.topicPills}>
-            {TOPICS.map((topic) => (
-              <span key={topic} className={styles.topicPill}>
-                {topic}
+        </FadeIn>
+
+        <FadeIn delay={0.06} className={styles.flowPanel}>
+          <div className={styles.flowHeader}>
+            <span className={styles.flowTitle}>Da RAL a netto — componenti principali</span>
+            <span className={styles.flowHint}>Stima indicativa su RAL media</span>
+          </div>
+          <div className={styles.flowBar} role="img" aria-label="Composizione stimata: INPS, imposte e netto">
+            {FLOW_STEPS.map((step) => (
+              <span
+                key={step.label}
+                className={styles.flowSegment}
+                style={{ width: step.width, background: step.color }}
+                title={step.label}
+              />
+            ))}
+          </div>
+          <div className={styles.flowLegend}>
+            {FLOW_STEPS.map((step) => (
+              <span key={step.label} className={styles.flowLegendItem}>
+                <span className={styles.flowDot} style={{ background: step.color }} aria-hidden />
+                {step.label}
               </span>
             ))}
           </div>
         </FadeIn>
 
         <div className={styles.grid}>
-          {CARDS.map((card, index) => (
-            <FadeIn key={card.title} delay={index * 0.06} className={styles.gridItem}>
-              <article
-                className={styles.card}
-                style={{ "--card-accent": card.accent } as React.CSSProperties}
-              >
-                <div className={styles.cardTop}>
-                  <span
-                    className={styles.iconWrap}
-                    style={{
-                      background: card.tint,
-                      borderColor: `${card.accent}25`,
-                    }}
-                  >
-                    {card.icon}
+          {CARDS.map((card, index) => {
+            const Icon = card.icon;
+            return (
+              <FadeIn key={card.title} delay={index * 0.07} className={styles.gridItem}>
+                <article
+                  className={styles.card}
+                  style={
+                    {
+                      "--card-accent": card.accent,
+                      "--card-tint": card.tint,
+                    } as CSSProperties
+                  }
+                >
+                  <span className={styles.cardIndex} aria-hidden>
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className={styles.step}>{card.step}</span>
-                </div>
-                <span className={styles.tag}>{card.tag}</span>
-                <h3>{card.title}</h3>
-                <p>{card.content}</p>
-              </article>
-            </FadeIn>
-          ))}
+                  <div className={styles.cardTop}>
+                    <div className={styles.iconCircle}>
+                      <Icon size={22} strokeWidth={1.75} aria-hidden />
+                    </div>
+                    <span className={styles.tag}>{card.tag}</span>
+                  </div>
+                  <div className={styles.statBlock}>
+                    <span className={styles.statValue}>{card.stat}</span>
+                    <span className={styles.statLabel}>{card.statLabel}</span>
+                  </div>
+                  <h3>{toHeadingCase(card.title)}</h3>
+                  <p>{card.content}</p>
+                  <span className={styles.cardShine} aria-hidden />
+                </article>
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,43 +1,63 @@
 export const FAQ_ITEMS = [
   {
-    question: "How is net salary calculated in Italy?",
+    question: "D1: Come si calcola lo stipendio netto dal lordo nel 2026?",
     answer:
-      "Net salary starts from your RAL (Retribuzione Annua Lorda). INPS contributions (9.19%) are subtracted first to get the taxable income (imponibile). Progressive IRPEF is applied at 23%, 33%, and 43% brackets. Work deductions and the 2026 cuneo fiscale reduce IRPEF owed. Regional and municipal surcharges are added. The result divided by your mensilità gives monthly net pay.",
+      "Lo stipendio netto dal lordo viene calcolato sottraendo tutte le tasse, come ad esempio contributi previdenziali, imposta sul reddito e le tasse comunali. Il risultato finale è la tua retribuzione netta.",
   },
   {
-    question: "What is IRPEF?",
+    question: "D2: Quali sono le aliquote IRPEF 2026 (23%, 35%, 43%)?",
     answer:
-      "IRPEF (Imposta sul Reddito delle Persone Fisiche) is Italy's personal income tax. For 2026, three progressive brackets apply to taxable income: 23% up to €28,000, 33% from €28,001 to €50,000 (reduced from 35% in 2025), and 43% above €50,000. Detrazioni per lavoro dipendente significantly reduce the effective rate for lower and middle incomes.",
+      "L'IRPEF è il sistema di tassazione sul reddito in Italia. Generalmente viene applicato tramite scaglioni di reddito. Le aliquote comunemente utilizzate in questo calcolatore sono il 23% per i redditi più bassi, il 35% per i redditi medi e il 43% per i redditi più alti.",
   },
   {
-    question: "Does region affect my net salary?",
+    question: "D3: Qual è la differenza tra stipendio lordo e netto?",
     answer:
-      "Yes. Each region charges an addizionale regionale (typically 1.23%–2.03% of taxable income) plus a municipal surcharge (~0.8% average). A worker in Campania or Calabria pays more local tax than one in Piemonte or Veneto. Over a career, regional differences can total thousands of euros.",
+      "Lo stipendio lordo è l'importo totale ricevuto dal datore di lavoro prima che vengano detratte le tasse e i contributi previdenziali. Lo stipendio netto è l'importo che ricevi effettivamente sul tuo conto bancario dopo tutte le detrazioni.",
   },
   {
-    question: "Is INPS mandatory for all employees?",
+    question: "D4: Quanto è il contributo INPS sul mio stipendio?",
     answer:
-      "Yes. INPS (Istituto Nazionale della Previdenza Sociale) contributions are mandatory for all dependent workers in Italy. The employee share is 9.19% of gross salary for private-sector workers (5.84% for apprentices, 8.80% for public sector). These fund pension, healthcare, maternity, and unemployment benefits.",
+      "Per la maggior parte dei dipendenti, la quota del lavoratore di contributi INPS è approssimativamente 9,19% dello stipendio lordo. La percentuale potrebbe variare leggermente a seconda del settore lavorativo, del tipo di contratto e della zona specifica in cui si vive.",
   },
   {
-    question: "Is this calculator accurate?",
+    question: "D5: Cosa sono le detrazioni per lavoro dipendente (Art. 13 TUIR)?",
     answer:
-      "Our calculator follows 2026 Legge di Bilancio rules: IRPEF brackets, art. 13 TUIR work deductions, structural cuneo fiscale, and average regional/municipal rates. Results are reliable estimates for standard private-sector contracts. Actual payslips may differ due to CCNL-specific contributions, conguagli, fringe benefits, or additional deductions declared in your tax return.",
+      "Le detrazioni fiscali dei dipendenti sono previste dall'articolo 13 del TUIR. Questo articolo aiuta a ridurre l'importo delle imposte dovute dai dipendenti. L'obiettivo è alleggerire il carico fiscale sul reddito da lavoro, con un importo di detrazione che diminuisce all'aumentare del reddito.",
   },
   {
-    question: "What is the cuneo fiscale 2026?",
+    question: "D6: Come funziona il bonus 100€ (Trattamento Integrativo / Renzi)?",
     answer:
-      "The 2026 structural cuneo fiscale reduces the tax wedge on employment income. For imponibile up to €20,000, an exempt amount (7.1%–4.8%) is added to net pay. For €20,000–€32,000, a €1,000 IRPEF deduction applies. Between €32,000 and €40,000 it phases out gradually. Above €40,000, no cuneo benefit applies.",
+      "Questo trattamento supplementare è un beneficio fiscale disponibile per i dipendenti che soddisfano i requisiti. Se questi vengono rispettati, il bonus viene erogato tramite busta paga. Ciò contribuisce ad aumentare lo stipendio netto mensile.",
   },
   {
-    question: "How many mensilità should I select?",
+    question: "D7: Qual è la no tax area per i lavoratori dipendenti?",
     answer:
-      "Most CCNL contracts use 13 or 14 monthly payments. Commerce and tertiary sectors typically pay 14 mensilità (13th in December, 14th in June/July). Metalworkers and banking use 13. Select the number matching your contract , it affects monthly net but not annual net.",
+      "La zona esente da tasse è la soglia di reddito al di sotto della quale i dipendenti non devono pagare l'IRPEF. Per i dipendenti, questa soglia è comunemente indicata a circa 8.500 euro all'anno.",
   },
   {
-    question: "What's the difference between RAL and net?",
+    question: "Le addizionali regionali e comunali variano per regione?",
     answer:
-      "RAL is your total gross annual compensation before any deduction. Net is what lands in your bank account after INPS, IRPEF, regional/municipal taxes, minus benefits like cuneo fiscale and bonus €100. As a rule of thumb, net is roughly 65–75% of RAL for typical middle incomes.",
+      "Sì. Entrambi gli addizionali regionali IRPEF e addizionali comunali IRPEF variano a seconda del luogo di residenza del dipendente. A causa delle diverse aliquote fiscali nelle diverse regioni, lo stipendio netto finale varia anche quando lo stipendio lordo è lo stesso.",
+  },
+  {
+    question: "Come si calcola lo stipendio in apprendistato (5,84% INPS)?",
+    answer:
+      "I dipendenti assunti sotto un contratto di apprendistato spesso beneficiano di contributi previdenziali ridotti. In molti casi, l'aliquota contributiva del dipendente è approssimativamente 5,84%, che è inferiore al tasso INPS standard per i dipendenti.",
+  },
+  {
+    question: "Cosa sono i buoni pasto e fino a quale importo sono esentasse?",
+    answer:
+      "I buoni pasto sono benefit aziendali offerti da molti datori di lavoro per coprire le spese dei pasti. Secondo le normative vigenti, sono generalmente esenti da imposte fino a: 8 euro al giorno per buoni pasto elettronici; 4 euro al giorno per buoni pasto cartacei. Gli importi che superano questi limiti potrebbero essere soggetti a tassazione.",
+  },
+  {
+    question: "Cos'è il cuneo fiscale del 2026?",
+    answer:
+      "Il cuneo fiscale si riferisce alla differenza tra il costo totale del lavoro per il datore di lavoro e lo stipendio netto del dipendente. Il governo mira a ridurre il cuneo fiscale e ad alleggerire il carico di imposte e contributi previdenziali.",
+  },
+  {
+    question: "Lo stipendio è uguale in tutte le regioni d'Italia?",
+    answer:
+      "No. Lo stipendio netto finale può variare a causa delle differenze nelle imposte regionali e comunali. Questo è dovuto alle detrazioni fiscali, che differiscono da regione a regione.",
   },
 ] as const;
 

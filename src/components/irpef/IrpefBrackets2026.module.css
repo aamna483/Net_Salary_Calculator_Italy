@@ -1,0 +1,131 @@
+.section {
+  background: var(--color-surface);
+  position: relative;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin: 0 auto 36px;
+}
+
+.cardWrap {
+  height: 100%;
+}
+
+.rateCard {
+  --card-accent: var(--color-irpef);
+  height: 100%;
+  padding: 28px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.rateCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-lg);
+}
+
+.rateCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--card-accent);
+}
+
+.rateCardFeatured {
+  border-color: transparent;
+  background: linear-gradient(155deg, #0f1e1a 0%, #0b7a5e 100%);
+  box-shadow: 0 16px 40px rgba(11, 122, 94, 0.28);
+  transform: scale(1.02);
+}
+
+.rateCardFeatured:hover {
+  transform: scale(1.02) translateY(-2px);
+}
+
+.rateCardFeatured::before {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.rateValue {
+  font-size: clamp(36px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--card-accent);
+  line-height: 1;
+}
+
+.rateCardFeatured .rateValue {
+  color: #ffffff;
+}
+
+.rateRange {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.rateCardFeatured .rateRange {
+  color: #ffffff;
+}
+
+.rateCard p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.rateCardFeatured p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.tableBlock {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.footnote {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .rateCardFeatured {
+    transform: none;
+  }
+
+  .rateCardFeatured:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 768px) {
+  .footnote {
+    text-align: left;
+  }
+}

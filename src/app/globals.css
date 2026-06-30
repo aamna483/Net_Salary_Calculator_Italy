@@ -1,3 +1,8 @@
+@tailwind components;
+@tailwind utilities;
+
+@import "../styles/motion.css";
+
 :root {
   /* ── Verde Trust: Surfaces ── */
   --color-bg: #fbfaf7;
@@ -82,6 +87,7 @@
 
   --font-primary: var(--font-inter, "Inter"), "Roboto", system-ui, sans-serif;
   --max-content: 1200px;
+  --shell-max-width: 1360px;
   --max-prose: 680px;
   --header-height: 88px;
   --section-padding-y: 56px;
@@ -95,6 +101,11 @@
   --bg-how: var(--color-surface-subtle);
   --bg-breakdown: #edeae3;
   --bg-faq: var(--color-surface-subtle);
+
+  /* Step process timeline — swap for blue: e.g. #2563eb */
+  --process-accent: var(--color-irpef);
+  --process-accent-glow: rgba(14, 159, 110, 0.22);
+  --brand-green: var(--color-irpef);
 }
 
 *,
@@ -309,6 +320,16 @@ select {
   border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: var(--card-shadow);
+  transition:
+    transform var(--motion-duration-base, 0.32s) var(--motion-ease-out, ease),
+    box-shadow var(--motion-duration-base, 0.32s) ease,
+    border-color var(--motion-duration-fast, 0.2s) ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-shadow-lg);
+  border-color: var(--color-border-strong);
 }
 
 .form-group {
@@ -478,4 +499,29 @@ select {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   border: 0;
+}
+
+.section table tbody tr {
+  transition: background var(--motion-duration-fast, 0.2s) ease;
+}
+
+.section table tbody tr:hover td,
+.section table tbody tr:hover th {
+  background: var(--color-surface-subtle);
+}
+
+.legal-table tbody tr {
+  transition: background var(--motion-duration-fast, 0.2s) ease;
+}
+
+.legal-table tbody tr:hover td {
+  background: var(--color-surface-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover,
+  .btn-outline:hover,
+  .card:hover {
+    transform: none;
+  }
 }

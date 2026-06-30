@@ -131,11 +131,17 @@
   box-shadow: none;
 }
 
+.faq .questionHeading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .faq .trigger {
   padding: 24px 28px;
   min-height: 44px;
-  font-size: 15px;
-  font-weight: 600;
+  font: inherit;
   line-height: normal;
   align-items: center;
   color: var(--text-primary);
@@ -243,9 +249,12 @@
     padding: 0 18px 16px;
   }
 
+  .faq .questionHeading {
+    font-size: 14px;
+  }
+
   .faq .trigger {
     padding: 20px;
-    font-size: 14px;
   }
 
   .faq .content,

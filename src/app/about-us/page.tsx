@@ -1,127 +1,135 @@
+import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
+import { HOME_SLUG, SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "Chi Siamo",
   description:
-    "Learn about NetPay Italia , our mission to make Italian salary calculations transparent and accessible.",
+    "Scopri NetPay Italia: la nostra missione per rendere trasparenti e accessibili i calcoli dello stipendio netto in Italia.",
+  alternates: {
+    canonical: `${SITE_URL}/about-us`,
+  },
 };
 
 export default function AboutUsPage() {
   return (
     <LegalLayout>
-      <h1>About NetPay Italia</h1>
+      <Heading level={1}>{`Chi Siamo — ${SITE_NAME}`}</Heading>
       <p>
-        NetPay Italia was founded with a simple belief: every worker in Italy
-        deserves to understand exactly how much of their gross salary becomes
-        take-home pay , without needing a degree in tax law or hours with a
-        spreadsheet.
+        {SITE_NAME} nasce da una convinzione semplice: ogni lavoratore in Italia merita di
+        capire esattamente quanto del proprio stipendio lordo diventa retribuzione netta,
+        senza dover avere una laurea in diritto tributario o passare ore su un foglio di
+        calcolo.
       </p>
 
-      <h2>Our Mission</h2>
+      <Heading level={2}>La Nostra Missione</Heading>
       <p>
-        The Italian payroll system is among the most complex in Europe. Between
-        progressive IRPEF brackets, INPS contributions, regional addizionali,
-        municipal surcharges, work deductions, the cuneo fiscale, and the ever-changing
-        bonus €100 rules, even experienced professionals struggle to estimate net
-        salary from a job offer RAL. Our mission is to demystify this process by
-        providing a fast, accurate, and beautifully designed calculator that anyone
-        can use , for free, without registration, with complete privacy.
+        Il sistema retributivo italiano è tra i più complessi d&apos;Europa. Tra scaglioni
+        IRPEF progressivi, contributi INPS, addizionali regionali, addizionali comunali,
+        detrazioni per lavoro dipendente, cuneo fiscale e le regole in continua evoluzione
+        del bonus da € 100, anche i professionisti esperti faticano a stimare lo stipendio
+        netto a partire dalla RAL di un&apos;offerta di lavoro. La nostra missione è
+        rendere questo processo chiaro e accessibile, offrendo un calcolatore veloce,
+        accurato e ben progettato che chiunque possa usare gratuitamente, senza registrazione
+        e con piena riservatezza.
       </p>
 
-      <h2>What We Do</h2>
+      <Heading level={2}>Cosa Facciamo</Heading>
       <p>
-        NetPay Italia operates calcolostipendionetto.it, an advanced gross-to-net
-        salary calculator updated for the 2026 tax year. Our tool accepts your RAL,
-        contract type, region of residence, and monthly payment schedule, then
-        applies the full chain of Italian payroll logic: INPS deduction, imponibile
-        calculation, progressive IRPEF at 23%/33%/43%, Article 13 TUIR work
-        deductions, the structural cuneo fiscale, regional and municipal
-        addizionali, and the IRPEF bonus where applicable. Results are presented
-        with animated breakdowns , donut charts, progress bars, and line-by-line
-        detail , so you see not just the number, but how it was computed.
+        {SITE_NAME} gestisce icalcolostipendionetto.it, un calcolatore avanzato da lordo a
+        netto aggiornato per l&apos;anno fiscale 2026. Il nostro strumento accetta RAL,
+        tipo di contratto, regione di residenza e numero di mensilità, quindi applica
+        l&apos;intera catena della busta paga italiana: contributi INPS, calcolo
+        dell&apos;imponibile, IRPEF progressiva al 23%/33%/43%, detrazioni per lavoro
+        dipendente (art. 13 TUIR), cuneo fiscale strutturale, addizionali regionali e
+        comunali e bonus IRPEF ove applicabile. I risultati sono presentati con
+        breakdown animati, grafici a ciambella, barre di progresso e dettaglio riga per
+        riga, così da vedere non solo il numero finale, ma anche come è stato calcolato.
       </p>
 
-      <h2>Our Methodology</h2>
+      <Heading level={2}>La Nostra Metodologia</Heading>
       <p>
-        Accuracy is our top priority. Our calculation engine is built directly from
-        primary sources: the Legge di Bilancio 2026, the Testo Unico delle Imposte
-        sui Redditi (TUIR), INPS circulars on employee contribution rates, and MEF
-        tables for regional IRPEF surcharges. We verify results against real payslips
-        across multiple RAL levels, regions, and contract types. When legislation
-        changes , as it did with the IRPEF second bracket reduction from 35% to 33%
-        in 2026 , we update our engine promptly and document the changes transparently.
+        La precisione è la nostra priorità assoluta. Il motore di calcolo è costruito
+        direttamente su fonti primarie: Legge di Bilancio 2026, Testo Unico delle Imposte
+        sui Redditi (TUIR), circolari INPS sulle aliquote contributive dei dipendenti e
+        tabelle MEF per le addizionali regionali IRPEF. Verifichiamo i risultati rispetto a
+        buste paga reali su diversi livelli di RAL, regioni e tipologie contrattuali. Quando
+        la normativa cambia — come la riduzione della seconda aliquota IRPEF dal 35% al 33%
+        nel 2026 — aggiorniamo tempestivamente il motore e documentiamo le modifiche in
+        modo trasparente.
       </p>
 
-      <h3>What Makes Us Different</h3>
+      <Heading level={3}>Cosa Ci Distingue</Heading>
       <p>
-        Unlike simplified calculators that apply a flat percentage to RAL, we follow
-        the exact sequence of a real Italian payslip. We correctly compute imponibile
-        (RAL minus INPS) before applying IRPEF brackets , a common error in inferior
-        tools. We include the 2026 structural cuneo fiscale with its dual mechanism:
-        exempt amounts for lower incomes and fixed deductions for middle incomes. We
-        apply region-specific addizionali rather than a national average. And we do
-        all of this client-side , your salary data never leaves your browser.
+        A differenza dei calcolatori semplificati che applicano una percentuale fissa alla
+        RAL, seguiamo la sequenza esatta di una busta paga italiana reale. Calcoliamo
+        correttamente l&apos;imponibile (RAL meno INPS) prima di applicare gli scaglioni
+        IRPEF — un errore frequente negli strumenti meno accurati. Includiamo il cuneo
+        fiscale strutturale 2026 con il suo doppio meccanismo: importi esenti per i redditi
+        più bassi e detrazioni fisse per i redditi medi. Applichiamo addizionali specifiche
+        per regione anziché una media nazionale. E facciamo tutto questo lato client: i
+        tuoi dati retributivi non lasciano mai il browser.
       </p>
 
-      <h2>Who We Serve</h2>
+      <Heading level={2}>A Chi Ci Rivolgiamo</Heading>
       <p>
-        Our users include job seekers evaluating offers, employees negotiating raises,
-        HR professionals benchmarking compensation, expats relocating to Italy, students
-        entering the workforce, and journalists covering labor market trends. Whether
-        you are comparing a €28,000 offer in Milano with a €32,000 offer in Roma, or
-        simply wondering why your net seems lower in December (hint: the tredicesima
-        is taxed at marginal rates), NetPay Italia gives you the clarity you need.
+        I nostri utenti includono chi cerca lavoro e valuta le offerte, dipendenti in fase
+        di negoziazione, professionisti HR che confrontano le retribuzioni, expat che si
+        trasferiscono in Italia, studenti che entrano nel mondo del lavoro e giornalisti che
+        seguono il mercato del lavoro. Che tu stia confrontando un&apos;offerta da € 28.000
+        a Milano con una da € 32.000 a Roma, o che ti chieda perché il netto a dicembre
+        sembri più basso (suggerimento: la tredicesima è tassata con aliquote marginali),{" "}
+        {SITE_NAME} ti offre la chiarezza di cui hai bisogno.
       </p>
 
-      <h2>Transparency and Limitations</h2>
+      <Heading level={2}>Trasparenza E Limiti</Heading>
       <p>
-        We are honest about what our calculator can and cannot do. It provides
-        reliable estimates for standard private-sector employment but cannot account
-        for every CCNL-specific contribution, fringe benefit arrangement, or tax
-        return deduction. We are not a substitute for a commercialista or consulente
-        del lavoro. We publish a detailed{" "}
-        <Link href="/disclaimer">Disclaimer</Link> and encourage users to verify
-        results against their official payslip. When discrepancies are reported, we
-        investigate and improve our models.
+        Siamo chiari su ciò che il calcolatore può e non può fare. Fornisce stime
+        affidabili per l&apos;impiego standard nel settore privato, ma non può coprire
+        ogni contributo specifico di CCNL, benefit aziendale o detrazione in dichiarazione
+        dei redditi. Non sostituisce un commercialista o un consulente del lavoro.
+        Pubblichiamo un <Link href="/disclaimer">Avvertenze Legali</Link> dettagliato e
+        incoraggiamo gli utenti a verificare i risultati con la busta paga ufficiale. Quando
+        vengono segnalate discrepanze, le analizziamo e miglioriamo i nostri modelli.
       </p>
 
-      <h2>Privacy by Design</h2>
+      <Heading level={2}>Privacy By Design</Heading>
       <p>
-        Financial data is sensitive. Our calculator runs entirely in your browser, 
-        no RAL, region, or personal information is sent to our servers during
-        calculation. We use privacy-respecting analytics (Google Analytics with IP
-        anonymization, Microsoft Clarity) only to understand aggregate usage patterns
-        and improve the user experience. Read our full{" "}
-        <Link href="/privacy-policy">Privacy Policy</Link> for details.
+        I dati finanziari sono sensibili. Il calcolatore funziona interamente nel tuo
+        browser: nessuna RAL, regione o informazione personale viene inviata ai nostri
+        server durante il calcolo. Utilizziamo analytics rispettosi della privacy (Google
+        Analytics con anonimizzazione IP, Microsoft Clarity) solo per comprendere
+        l&apos;utilizzo aggregato e migliorare l&apos;esperienza utente. Leggi la nostra{" "}
+        <Link href="/privacy-policy">Informativa sulla Privacy</Link> per i dettagli.
       </p>
 
-      <h2>The Team</h2>
+      <Heading level={2}>Il Team</Heading>
       <p>
-        NetPay Italia is built by a small team of developers and fiscal policy
-        enthusiasts based in Italy. We combine software engineering expertise with
-        deep research into Italian tax law to create tools that are both technically
-        precise and genuinely easy to use. We are independent , not affiliated with
-        any employer, union, accounting firm, or government agency.
+        {SITE_NAME} è sviluppato da un piccolo team di sviluppatori e appassionati di
+        fiscalità con sede in Italia. Uniamo competenze di ingegneria del software a una
+        ricerca approfondita sulla normativa fiscale italiana per creare strumenti
+        tecnicamente precisi e davvero semplici da usare. Siamo indipendenti: non siamo
+        affiliati a datori di lavoro, sindacati, studi professionali o enti pubblici.
       </p>
 
-      <h2>Looking Ahead</h2>
+      <Heading level={2}>Prossimi Sviluppi</Heading>
       <p>
-        We are continuously improving NetPay Italia. Planned enhancements include
-        CCNL-specific presets (Commercio, Metalmeccanici, Edilizia), municipal-level
-        addizionale lookup, part-time day-based pro-rata, reverse calculation (net
-        to gross), public sector INPS rates, and an Italian-language interface. If
-        you have suggestions, we want to hear them , visit our{" "}
-        <Link href="/contact">Contact page</Link>.
+        Miglioriamo continuamente {SITE_NAME}. Tra gli sviluppi previsti: preset specifici
+        per CCNL (Commercio, Metalmeccanici, Edilizia), ricerca dell&apos;addizionale
+        comunale, pro-rata part-time su base giornaliera, calcolo inverso (da netto a
+        lordo), aliquote INPS del settore pubblico e ulteriori ottimizzazioni
+        dell&apos;interfaccia in italiano. Se hai suggerimenti, scrivici dalla pagina{" "}
+        <Link href="/contact">Contattaci</Link>.
       </p>
 
-      <h2>Get Started</h2>
+      <Heading level={2}>Inizia Ora</Heading>
       <p>
-        Ready to discover your net salary? Head to our{" "}
-        <Link href="/#calculator">Calculator</Link> and enter your RAL. It takes less
-        than a minute, costs nothing, and requires no signup. Welcome to transparent
-        Italian salary calculation.
+        Pronto a scoprire il tuo stipendio netto? Vai al nostro{" "}
+        <Link href={`${HOME_SLUG}#calculator`}>Calcolatore</Link> e inserisci la tua RAL.
+        Ci vogliono meno di un minuto, è gratuito e non richiede registrazione. Benvenuto
+        nel calcolo trasparente dello stipendio in Italia.
       </p>
     </LegalLayout>
   );

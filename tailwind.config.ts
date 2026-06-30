@@ -34,6 +34,9 @@ const config = {
         irpef: "#0B7A5E",
         inps: "#5B8DEF",
         "local-tax": "#E0A93F",
+        process: {
+          accent: "var(--process-accent)",
+        },
       },
       boxShadow: {
         focus: "0 0 0 3px rgba(14, 159, 110, 0.35)",

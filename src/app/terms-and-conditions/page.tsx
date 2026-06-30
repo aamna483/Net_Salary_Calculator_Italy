@@ -1,167 +1,171 @@
+import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/layout/LegalLayout";
+import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions",
+  title: "Termini e Condizioni",
   description:
-    "Terms and Conditions governing use of the NetPay Italia salary calculator and website.",
+    "Termini e Condizioni che regolano l'uso del calcolatore di stipendio e del sito web NetPay Italia.",
 };
 
 export default function TermsPage() {
   return (
     <LegalLayout>
-      <h1>Terms and Conditions</h1>
+      <Heading level={1}>Termini e Condizioni</Heading>
       <p>
-        <strong>Last updated:</strong> May 21, 2026
+        <strong>Ultimo aggiornamento:</strong> 21 maggio 2026
       </p>
 
       <p>
-        Welcome to NetPay Italia. These Terms and Conditions (&quot;Terms&quot;) govern your
-        access to and use of the website calcolostipendionetto.it and all related
-        services, including our Italian gross-to-net salary calculator (collectively,
-        the &quot;Service&quot;). By accessing or using the Service, you agree to be bound
-        by these Terms. If you do not agree to all of these Terms, you must not use
-        the Service.
+        Benvenuto su NetPay Italia. I presenti Termini e Condizioni (&quot;Termini&quot;)
+        regolano il tuo accesso e l&apos;uso del sito web{" "}
+        {SITE_URL.replace("https://", "")} e di tutti i servizi correlati, incluso
+        il nostro calcolatore italiano da stipendio lordo a netto (collettivamente,
+        il &quot;Servizio&quot;). Accedendo o utilizzando il Servizio, accetti di essere
+        vincolato da questi Termini. Se non accetti integralmente questi Termini, non
+        devi utilizzare il Servizio.
       </p>
 
-      <h2>1. Acceptance of Terms</h2>
+      <Heading level={2}>1. Accettazione dei Termini</Heading>
       <p>
-        By using our website and calculator, you confirm that you are at least 18
-        years of age, or the age of legal majority in your jurisdiction, and that
-        you have the legal capacity to enter into these Terms. If you are using the
-        Service on behalf of an organization, you represent that you have authority
-        to bind that organization to these Terms.
+        Utilizzando il nostro sito web e il calcolatore, confermi di avere almeno 18
+        anni, o l&apos;età della maggiore età legale nella tua giurisdizione, e di avere
+        la capacità giuridica di accettare questi Termini. Se utilizzi il Servizio
+        per conto di un&apos;organizzazione, dichiari di avere l&apos;autorità per vincolare
+        tale organizzazione a questi Termini.
       </p>
 
-      <h2>2. Description of Service</h2>
+      <Heading level={2}>2. Descrizione del Servizio</Heading>
       <p>
-        NetPay Italia provides an online tool that estimates Italian net salary
-        (stipendio netto) based on user-provided inputs including RAL, contract
-        type, region of residence, and other parameters. The Service applies
-        publicly available tax rules, including IRPEF brackets, INPS contribution
-        rates, regional and municipal surcharges, work deductions (detrazioni), and
-        the 2026 cuneo fiscale provisions. The Service is provided free of charge
-        for personal, non-commercial informational use.
+        NetPay Italia fornisce uno strumento online che stima lo stipendio netto
+        italiano (stipendio netto) in base ai dati forniti dall&apos;utente, tra cui
+        RAL, tipo di contratto, regione di residenza e altri parametri. Il Servizio
+        applica norme fiscali pubblicamente disponibili, inclusi gli scaglioni IRPEF,
+        le aliquote contributive INPS, le addizionali regionali e comunali, le
+        detrazioni per lavoro dipendente e le disposizioni del cuneo fiscale 2026.
+        Il Servizio è fornito gratuitamente per uso personale e informativo non
+        commerciale.
       </p>
 
-      <h2>3. No Professional Advice</h2>
+      <Heading level={2}>3. Nessuna consulenza professionale</Heading>
       <p>
-        The information and calculations provided by NetPay Italia are for general
-        informational and educational purposes only. They do not constitute tax,
-        legal, financial, or accounting advice. The Service is not a substitute
-        for professional consultation with a qualified commercialista (accountant),
-        tax advisor, or labor consultant (consulente del lavoro). You should not
-        rely solely on our calculator results when making employment, financial, or
-        tax decisions. Always verify calculations against your official payslip
-        (cedolino/busta paga) and consult a professional for your specific
-        situation.
+        Le informazioni e i calcoli forniti da NetPay Italia hanno esclusivamente
+        scopi informativi e didattici generali. Non costituiscono consulenza fiscale,
+        legale, finanziaria o contabile. Il Servizio non sostituisce la consulenza
+        professionale di un commercialista qualificato, consulente fiscale o consulente
+        del lavoro. Non dovresti fare affidamento esclusivamente sui risultati del
+        nostro calcolatore per decisioni lavorative, finanziarie o fiscali. Verifica
+        sempre i calcoli rispetto al tuo cedolino/busta paga ufficiale e consulta un
+        professionista per la tua situazione specifica.
       </p>
 
-      <h2>4. Accuracy and Limitations</h2>
+      <Heading level={2}>4. Accuratezza e limitazioni</Heading>
       <p>
-        While we strive to maintain accurate and up-to-date calculations based on
-        current Italian tax legislation (Legge di Bilancio 2026, TUIR, INPS
-        regulations), we make no warranties regarding the accuracy, completeness,
-        or reliability of any calculation results. Actual net salary may differ due
-        to factors including but not limited to: specific CCNL (collective bargaining
-        agreement) provisions, additional INPS contributions, fringe benefits,
-        welfare payments, conguagli (year-end adjustments), other income sources,
-        medical expense deductions, mortgage deductions, family situation changes,
-        and municipal tax rate variations. We update our calculator periodically but
-        cannot guarantee real-time alignment with every legislative change.
+        Pur impegnandoci a mantenere calcoli accurati e aggiornati sulla base della
+        legislazione fiscale italiana vigente (Legge di Bilancio 2026, TUIR,
+        normativa INPS), non forniamo garanzie in merito all&apos;accuratezza, completezza
+        o affidabilità dei risultati del calcolo. Lo stipendio netto effettivo può
+        differire per fattori tra cui, a titolo esemplificativo: specifiche
+        disposizioni CCNL (contratti collettivi), contributi INPS aggiuntivi, fringe
+        benefit, erogazioni welfare, conguagli, altre fonti di reddito, detrazioni
+        per spese mediche o mutui, variazioni della situazione familiare e diverse
+        aliquote comunali. Aggiorniamo periodicamente il calcolatore ma non possiamo
+        garantire l&apos;allineamento in tempo reale con ogni modifica legislativa.
       </p>
 
-      <h2>5. User Responsibilities</h2>
-      <p>You agree to:</p>
+      <Heading level={2}>5. Responsabilità dell&apos;utente</Heading>
+      <p>L&apos;utente si impegna a:</p>
       <ul>
-        <li>Provide accurate information when using the calculator and contact forms</li>
-        <li>Use the Service only for lawful purposes and in compliance with applicable laws</li>
-        <li>Not attempt to gain unauthorized access to our systems or networks</li>
-        <li>Not use automated tools (bots, scrapers) to access the Service without permission</li>
-        <li>Not reproduce, duplicate, copy, or resell any part of the Service without written consent</li>
-        <li>Not use the Service to provide commercial payroll or tax advisory services without authorization</li>
+        <li>Fornire informazioni accurate quando utilizza il calcolatore e i moduli di contatto</li>
+        <li>Utilizzare il Servizio solo per scopi leciti e in conformità con le leggi applicabili</li>
+        <li>Non tentare di ottenere accesso non autorizzato ai nostri sistemi o reti</li>
+        <li>Non utilizzare strumenti automatizzati (bot, scraper) per accedere al Servizio senza autorizzazione</li>
+        <li>Non riprodurre, duplicare, copiare o rivendere alcuna parte del Servizio senza consenso scritto</li>
+        <li>Non utilizzare il Servizio per fornire servizi commerciali di payroll o consulenza fiscale senza autorizzazione</li>
       </ul>
 
-      <h2>6. Intellectual Property</h2>
+      <Heading level={2}>6. Proprietà intellettuale</Heading>
       <p>
-        All content on the Service , including text, graphics, logos, icons, images,
-        software, calculation algorithms, and design , is the property of NetPay
-        Italia or its licensors and is protected by Italian and international
-        copyright, trademark, and intellectual property laws. You may not modify,
-        reproduce, distribute, or create derivative works from our content without
-        prior written permission. Limited personal use for non-commercial purposes
-        is permitted.
+        Tutti i contenuti del Servizio, inclusi testi, grafica, loghi, icone, immagini,
+        software, algoritmi di calcolo e design, sono di proprietà di NetPay Italia o
+        dei suoi licenzianti e sono protetti dalle leggi italiane e internazionali
+        sul diritto d&apos;autore, sui marchi e sulla proprietà intellettuale. Non è
+        consentito modificare, riprodurre, distribuire o creare opere derivate dai
+        nostri contenuti senza previa autorizzazione scritta. È consentito un uso
+        personale limitato per scopi non commerciali.
       </p>
 
-      <h2>7. Third-Party Links and Services</h2>
+      <Heading level={2}>7. Link e servizi di terze parti</Heading>
       <p>
-        Our Service may contain links to third-party websites or services (e.g.,
-        INPS, Agenzia delle Entrate, MEF) that are not owned or controlled by NetPay
-        Italia. We have no control over and assume no responsibility for the
-        content, privacy policies, or practices of any third-party sites. We also
-        use third-party analytics services (Google Analytics, Microsoft Clarity)
-        subject to their respective terms of service.
+        Il Servizio può contenere link a siti web o servizi di terze parti (ad es.
+        INPS, Agenzia delle Entrate, MEF) non di proprietà o controllati da NetPay
+        Italia. Non abbiamo alcun controllo e non ci assumiamo responsabilità per i
+        contenuti, le informative sulla privacy o le pratiche di siti di terze parti.
+        Utilizziamo inoltre servizi analitici di terze parti (Google Analytics,
+        Microsoft Clarity) soggetti ai rispettivi termini di servizio.
       </p>
 
-      <h2>8. Disclaimer of Warranties</h2>
+      <Heading level={2}>8. Esclusione di garanzie</Heading>
       <p>
-        THE SERVICE IS PROVIDED ON AN &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; BASIS WITHOUT
-        WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-        TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
-        NON-INFRINGEMENT, AND ACCURACY. WE DO NOT WARRANT THAT THE SERVICE WILL BE
-        UNINTERRUPTED, ERROR-FREE, SECURE, OR FREE OF VIRUSES OR OTHER HARMFUL
-        COMPONENTS.
+        IL SERVIZIO È FORNITO &quot;COSÌ COM&apos;È&quot; E &quot;COME DISPONIBILE&quot; SENZA GARANZIE DI
+        ALCUN TIPO, ESPLICITE O IMPLICITE, INCLUSE MA NON LIMITATE A GARANZIE
+        IMPLICITE DI COMMERCIABILITÀ, IDONEITÀ A UN PARTICOLARE SCOPO, NON VIOLAZIONE
+        E ACCURATEZZA. NON GARANTIAMO CHE IL SERVIZIO SARÀ ININTERROTTO, ESENTE DA
+        ERRORI, SICURO O PRIVO DI VIRUS O ALTRI COMPONENTI DANNOSI.
       </p>
 
-      <h2>9. Limitation of Liability</h2>
+      <Heading level={2}>9. Limitazione di responsabilità</Heading>
       <p>
-        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, NETPAY ITALIA AND ITS
-        OFFICERS, DIRECTORS, EMPLOYEES, AND AGENTS SHALL NOT BE LIABLE FOR ANY
-        INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING
-        LOSS OF PROFITS, DATA, OR GOODWILL, ARISING FROM YOUR USE OF THE SERVICE OR
-        RELIANCE ON CALCULATION RESULTS. OUR TOTAL LIABILITY FOR ANY CLAIM ARISING
-        FROM THESE TERMS OR THE SERVICE SHALL NOT EXCEED €100 (ONE HUNDRED EUROS).
-        Some jurisdictions do not allow limitation of liability for certain damages;
-        in such cases, our liability is limited to the fullest extent permitted by law.
+        NELLA MISURA MASSIMA CONSENTITA DALLA LEGGE APPLICABILE, NETPAY ITALIA E I
+        SUOI AMMINISTRATORI, DIRETTORI, DIPENDENTI E AGENTI NON SARANNO RESPONSABILI
+        PER DANNI INDIRETTI, INCIDENTALI, SPECIALI, CONSEQUENZIALI O PUNITIVI,
+        INCLUSI PERDITA DI PROFITTI, DATI O AVVIAMENTO, DERIVANTI DALL&apos;USO DEL
+        SERVIZIO O DALL&apos;AFFIDAMENTO SUI RISULTATI DEL CALCOLO. LA NOSTRA
+        RESPONSABILITÀ TOTALE PER QUALSIASI RECLAMO DERIVANTE DA QUESTI TERMINI O DAL
+        SERVIZIO NON SUPERERÀ €100 (CENTO EURO). Alcune giurisdizioni non consentono
+        la limitazione di responsabilità per determinati danni; in tali casi, la
+        nostra responsabilità è limitata nella misura massima consentita dalla legge.
       </p>
 
-      <h2>10. Indemnification</h2>
+      <Heading level={2}>10. Manleva</Heading>
       <p>
-        You agree to indemnify, defend, and hold harmless NetPay Italia and its
-        affiliates from any claims, damages, losses, liabilities, and expenses
-        (including reasonable legal fees) arising from your use of the Service,
-        violation of these Terms, or infringement of any third-party rights.
+        L&apos;utente si impegna a manlevare, difendere e tenere indenne NetPay Italia e
+        le sue affiliate da qualsiasi reclamo, danno, perdita, responsabilità e spesa
+        (incluse ragionevoli spese legali) derivanti dall&apos;uso del Servizio, dalla
+        violazione di questi Termini o dalla violazione di diritti di terze parti.
       </p>
 
-      <h2>11. Modifications to Terms</h2>
+      <Heading level={2}>11. Modifiche ai Termini</Heading>
       <p>
-        We reserve the right to modify these Terms at any time. We will provide
-        notice of material changes by updating the &quot;Last updated&quot; date and, where
-        appropriate, posting a notice on our website. Your continued use of the
-        Service after changes constitutes acceptance of the modified Terms.
+        Ci riserviamo il diritto di modificare questi Termini in qualsiasi momento.
+        Forniremo avviso di modifiche sostanziali aggiornando la data di &quot;Ultimo
+        aggiornamento&quot; e, ove appropriato, pubblicando un avviso sul nostro sito web.
+        L&apos;uso continuato del Servizio dopo le modifiche costituisce accettazione dei
+        Termini modificati.
       </p>
 
-      <h2>12. Governing Law and Jurisdiction</h2>
+      <Heading level={2}>12. Legge applicabile e foro competente</Heading>
       <p>
-        These Terms shall be governed by and construed in accordance with the laws
-        of the Italian Republic, without regard to conflict of law principles. Any
-        disputes arising from these Terms or the Service shall be subject to the
-        exclusive jurisdiction of the courts of Italy, without prejudice to mandatory
-        consumer protection provisions that may apply in your country of residence
-        within the European Union.
+        I presenti Termini sono regolati e interpretati in conformità con le leggi
+        della Repubblica Italiana, senza riguardo ai principi sul conflitto di leggi.
+        Qualsiasi controversia derivante da questi Termini o dal Servizio sarà di
+        competenza esclusiva dei tribunali italiani, fatti salvi i diritti obbligatori
+        di tutela del consumatore previsti nel Paese di residenza dell&apos;utente
+        all&apos;interno dell&apos;Unione Europea.
       </p>
 
-      <h2>13. Severability</h2>
+      <Heading level={2}>13. Clausola di separabilità</Heading>
       <p>
-        If any provision of these Terms is found to be unenforceable or invalid, that
-        provision shall be limited or eliminated to the minimum extent necessary,
-        and the remaining provisions shall remain in full force and effect.
+        Se una disposizione di questi Termini risultasse inapplicabile o invalida,
+        tale disposizione sarà limitata o eliminata nella misura minima necessaria, e
+        le restanti disposizioni rimarranno pienamente efficaci.
       </p>
 
-      <h2>14. Contact</h2>
+      <Heading level={2}>14. Contatti</Heading>
       <p>
-        For questions regarding these Terms, please contact us at legal@netpayitalia.it
-        or visit our <a href="/contact">Contact page</a>.
+        Per domande relative a questi Termini, contattaci a legal@netpayitalia.it
+        o visita la nostra <a href="/contact">pagina Contatti</a>.
       </p>
     </LegalLayout>
   );

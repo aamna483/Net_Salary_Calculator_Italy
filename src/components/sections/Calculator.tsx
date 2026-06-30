@@ -1,12 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ExportActions } from "@/components/calculator/ExportActions";
-import { BreakdownChart } from "@/components/calculator/BreakdownChart";
-import { DetailBreakdown } from "@/components/calculator/DetailBreakdown";
-import { ProgressBars } from "@/components/calculator/ProgressBars";
-import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { AdvancedResults } from "@/components/calculator/AdvancedResults";
+import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { toHeadingCase } from "@/lib/heading-case";
 import {
   BONUS100_MODES,
   Bonus100Mode,
@@ -14,7 +12,6 @@ import {
   ContractType,
   MONTHLY_PAYMENTS,
 } from "@/lib/constants";
-import { formatCurrency, formatPercent } from "@/lib/format";
 import { REGIONS } from "@/lib/regions";
 import {
   calculateNetSalary,
@@ -46,7 +43,7 @@ function FormSection({
     <div className={styles.formSection}>
       <div className={styles.sectionHeader}>
         <span className={styles.sectionNumber}>{step}</span>
-        <h3>{title}</h3>
+        <h3>{toHeadingCase(title)}</h3>
       </div>
       <div className={styles.sectionBody}>{children}</div>
     </div>
@@ -169,29 +166,25 @@ export function CalculatorSection() {
     <section id="calculator" className={`section ${styles.section}`}>
       <div className="container">
         <FadeIn className={styles.header}>
-          <span className="section-label">Calcolatore stipendio</span>
-          <h2>Stipendio Da Lordo a Netto Calcolo</h2>
+          <Heading level={2}>Calcolatore Stipendio Netto</Heading>
           <p>
-            La conversione da stipendio lordo a netto è molto importante da comprendere,
-            poiché ti aiuterà a calcolare l&apos;importo lordo rimanente dopo le detrazioni
-            fiscali. Lo stipendio lordo è l&apos;importo che il dipendente guadagna dal
-            datore di lavoro, mentre lo stipendio netto è l&apos;importo che il dipendente
-            riceve sul proprio conto bancario. I calcoli dello stipendio lordo-netto sono
-            molto importanti e dipendono da vari fattori, come l&apos;imposta IRPEF, i
-            contributi INPS, le detrazioni fiscali dei dipendenti e le sovrattasse regionali
-            e comunali.
+            Inserisci la tua RAL e i dati fiscali per ottenere una stima immediata dello
+            stipendio netto mensile e annuo.
           </p>
         </FadeIn>
 
-        <div className={styles.wrapper}>
+        <div
+          className={`${styles.calculatorShell} ${
+            loading || result ? styles.shellSplit : styles.shellSingle
+          }`}
+        >
           <FadeIn delay={0.05} className={styles.formArea}>
-            <div className={styles.formGrid}>
-              <div className={styles.formColumn}>
-                <FormSection step={1} title="Compensation">
+            <div className={styles.formStack}>
+              <FormSection step={1} title="Retribuzione">
               <div className={styles.field}>
                 <label htmlFor="ral">
-                  RAL (Annual Gross Salary)
-                  <InfoTip text="Your total annual gross salary before any deductions." />
+                  RAL (Retribuzione annua lorda)
+                  <InfoTip text="La retribuzione annua lorda totale prima di detrazioni e contributi." />
                 </label>
                 <div className={styles.inputWithPrefix}>
                   <span>€</span>
@@ -202,17 +195,17 @@ export function CalculatorSection() {
                     className={fieldErrors.ral ? styles.inputError : ""}
                     value={ralInput}
                     onChange={(e) => handleRalInput(e.target.value)}
-                    placeholder="e.g. 30000"
+                    placeholder="es. 30000"
                   />
                 </div>
               </div>
 
               <div className={styles.field}>
                 <label>
-                  Monthly Payments
-                  <InfoTip text="Number of monthly payments in your employment contract (12, 13, or 14)." />
+                  Mensilità
+                  <InfoTip text="Numero di mensilità previste dal contratto (12, 13 o 14)." />
                 </label>
-                <div className={styles.segmented} role="group" aria-label="Monthly payments">
+                <div className={styles.segmented} role="group" aria-label="Mensilità">
                   {MONTHLY_PAYMENTS.map((m) => (
                     <button
                       key={m}
@@ -231,8 +224,8 @@ export function CalculatorSection() {
 
               <div className={styles.field}>
                 <label htmlFor="contract">
-                  Contract Type
-                  <InfoTip text="Contract type affects INPS contribution rate." />
+                  Tipo di contratto
+                  <InfoTip text="Il tipo di contratto influisce sull'aliquota contributiva INPS." />
                 </label>
                 <select
                   id="contract"
@@ -251,11 +244,11 @@ export function CalculatorSection() {
               </div>
             </FormSection>
 
-            <FormSection step={2} title="Taxes & Contributions">
+            <FormSection step={2} title="Tasse e contributi">
               <div className={styles.field}>
                 <label htmlFor="region">
-                  Region of Residence
-                  <InfoTip text="Regional IRPEF surcharge varies by region." />
+                  Regione di residenza
+                  <InfoTip text="L'addizionale regionale IRPEF varia in base alla regione." />
                 </label>
                 <select
                   id="region"
@@ -263,7 +256,7 @@ export function CalculatorSection() {
                   value={regionId}
                   onChange={(e) => setRegionId(e.target.value)}
                 >
-                  <option value="">Select region</option>
+                  <option value="">Seleziona regione</option>
                   {REGIONS.map((r) => (
                     <option key={r.id} value={r.id}>
                       {r.name}
@@ -275,8 +268,8 @@ export function CalculatorSection() {
               <div className={styles.fieldRow}>
                 <div className={styles.field}>
                   <label htmlFor="municipal">
-                    Municipal Surcharge
-                    <InfoTip text="Average municipal IRPEF surcharge (~0.8%)." />
+                    Addizionale comunale
+                    <InfoTip text="Addizionale comunale IRPEF media (~0,8%)." />
                   </label>
                   <div className={styles.inputWithSuffix}>
                     <input
@@ -292,8 +285,8 @@ export function CalculatorSection() {
 
                 <div className={styles.field}>
                   <label htmlFor="inps">
-                    INPS Rate
-                    <InfoTip text="Standard employee INPS rate is 9.19%; apprenticeship is 5.84%." />
+                    Aliquota INPS
+                    <InfoTip text="L'aliquota INPS standard del dipendente è 9,19%; per l'apprendistato è 5,84%." />
                   </label>
                   <div className={styles.inputWithSuffix}>
                     <input
@@ -311,7 +304,7 @@ export function CalculatorSection() {
               <div className={styles.field}>
                 <label htmlFor="bonus">
                   Bonus €100
-                  <InfoTip text="Automatic applies eligibility rules; force yes/no to override." />
+                  <InfoTip text="Automatico applica le regole di eleggibilità; forza Sì/No per sovrascrivere." />
                 </label>
                 <select
                   id="bonus"
@@ -328,16 +321,14 @@ export function CalculatorSection() {
                 </select>
               </div>
             </FormSection>
-              </div>
 
-              <div className={styles.formColumn}>
-            <FormSection step={3} title="Family Deductions">
+              <FormSection step={3} title="Detrazioni familiari">
               <div className={styles.field}>
                 <label>
-                  Dependent Spouse
-                  <InfoTip text="Dependent spouse deduction applied to IRPEF." />
+                  Coniuge a carico
+                  <InfoTip text="Detrazione per coniuge a carico applicata all'IRPEF." />
                 </label>
-                <div className={styles.toggle} role="group" aria-label="Dependent spouse">
+                <div className={styles.toggle} role="group" aria-label="Coniuge a carico">
                   <button
                     type="button"
                     className={!hasSpouse ? styles.toggleActive : ""}
@@ -352,20 +343,20 @@ export function CalculatorSection() {
                     onClick={() => setHasSpouse(true)}
                     aria-pressed={hasSpouse}
                   >
-                    Yes
+                    Sì
                   </button>
                 </div>
               </div>
 
               <div className={styles.field}>
                 <label>
-                  Dependent Children (21–30)
-                  <InfoTip text="Number of dependent children aged 21–30." />
+                  Figli a carico (21–30)
+                  <InfoTip text="Numero di figli a carico di età compresa tra 21 e 30 anni." />
                 </label>
                 <div className={styles.stepper}>
                   <button
                     type="button"
-                    aria-label="Decrease children"
+                    aria-label="Diminuisci figli a carico"
                     onClick={() =>
                       setDependentChildren((n) => Math.max(0, n - 1))
                     }
@@ -375,7 +366,7 @@ export function CalculatorSection() {
                   <span>{dependentChildren}</span>
                   <button
                     type="button"
-                    aria-label="Increase children"
+                    aria-label="Aumenta figli a carico"
                     onClick={() =>
                       setDependentChildren((n) => Math.min(10, n + 1))
                     }
@@ -395,7 +386,7 @@ export function CalculatorSection() {
               >
                 <div className={styles.sectionHeader}>
                   <span className={styles.sectionNumber}>4</span>
-                  <h3>Benefits & Company Welfare</h3>
+                  <Heading level={3}>Benefit e welfare aziendale</Heading>
                 </div>
                 <svg
                   width="18"
@@ -418,8 +409,8 @@ export function CalculatorSection() {
                 <div className={styles.sectionBody}>
                   <div className={styles.field}>
                     <label htmlFor="welfare">
-                      Welfare / Annual Fringe Benefit
-                      <InfoTip text="Annual company welfare or fringe benefits added to net pay." />
+                      Welfare / benefit annuo
+                      <InfoTip text="Welfare aziendale o fringe benefit annuali aggiunti al netto." />
                     </label>
                     <div className={styles.inputWithPrefix}>
                       <span>€</span>
@@ -436,7 +427,6 @@ export function CalculatorSection() {
                 </div>
               )}
             </div>
-              </div>
             </div>
 
             <div className={styles.formActions}>
@@ -451,7 +441,7 @@ export function CalculatorSection() {
               {loading ? (
                 <>
                   <span className={styles.spinner} />
-                  Calculating…
+                  Calcolo in corso…
                 </>
               ) : (
                 <>
@@ -459,13 +449,21 @@ export function CalculatorSection() {
                     <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" strokeWidth="1.5" />
                     <path d="M8 7H16M8 11H14M8 15H12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
-                  Calculate Net Salary
+                  Calcola stipendio netto
                 </>
               )}
             </button>
             </div>
+
+            {!loading && !result && (
+              <p className={styles.formHint}>
+                Seleziona la regione e premi <strong>Calcola stipendio netto</strong> per aprire
+                il pannello risultati con grafici e dettaglio busta paga.
+              </p>
+            )}
           </FadeIn>
 
+          {(loading || result) && (
           <div className={styles.resultsArea}>
           {loading && (
             <div className={styles.outputPanel}>
@@ -485,118 +483,11 @@ export function CalculatorSection() {
 
           {!loading && result && (
             <FadeIn delay={0.1} className={styles.outputPanel}>
-              <div className={styles.resultsHero}>
-                <div className={styles.resultsHeroTop}>
-                  <span className={styles.resultsBadge}>Calculation Result</span>
-                  <span className={styles.resultsRegion}>
-                    {result.regionName} · {result.monthlyPayments} monthly payments
-                  </span>
-                </div>
-
-                <div className={styles.resultsHeroMain}>
-                  <div className={styles.resultsPrimary}>
-                    <span>Monthly Net Salary</span>
-                    <AnimatedCounter
-                      value={result.netMonthly}
-                      prefix="€"
-                      decimals={0}
-                      className={styles.resultsMonthly}
-                    />
-                  </div>
-                  <div className={styles.resultsDivider} aria-hidden />
-                  <div className={styles.resultsSecondary}>
-                    <span>Annual Net Salary</span>
-                    <AnimatedCounter
-                      value={result.netAnnual}
-                      prefix="€"
-                      decimals={0}
-                      className={styles.resultsAnnual}
-                    />
-                  </div>
-                </div>
-
-                <div className={styles.resultsProgress}>
-                  <div className={styles.progressLabels}>
-                    <span>Deductions {formatPercent(result.totalDeductions / result.ral)}</span>
-                    <span>Take-home {formatPercent(result.netAnnual / result.ral)}</span>
-                  </div>
-                  <div className={styles.progressTrack}>
-                    <div
-                      className={styles.progressNet}
-                      style={{ width: `${(result.netAnnual / result.ral) * 100}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.summaryGrid}>
-                <div className={`${styles.summaryCard} ${styles.summaryGross}`}>
-                  <span className={styles.summaryLabel}>Gross RAL</span>
-                  <strong>{formatCurrency(result.ral)}</strong>
-                  <span className={styles.summaryHint}>Annual gross</span>
-                </div>
-                <div className={`${styles.summaryCard} ${styles.summaryDeduction}`}>
-                  <span className={styles.summaryLabel}>Total Deductions</span>
-                  <strong>{formatCurrency(result.totalDeductions)}</strong>
-                  <span className={styles.summaryHint}>Taxes + INPS</span>
-                </div>
-                <div className={`${styles.summaryCard} ${styles.summaryNet}`}>
-                  <span className={styles.summaryLabel}>Net % of RAL</span>
-                  <strong>{formatPercent(result.netAnnual / result.ral, 1)}</strong>
-                  <span className={styles.summaryHint}>Take-home ratio</span>
-                </div>
-                <div className={`${styles.summaryCard} ${styles.summaryTax}`}>
-                  <span className={styles.summaryLabel}>IRPEF Taxable Base</span>
-                  <strong>{formatCurrency(result.imponibile)}</strong>
-                  <span className={styles.summaryHint}>
-                    {result.imponibile <= 28000 ? "1st bracket · 23%" : "Multi-bracket"}
-                  </span>
-                </div>
-              </div>
-
-              <DetailBreakdown breakdown={result} />
-
-              <div className={styles.chartsRow}>
-                <div className={styles.chartBox}>
-                  <h4>Salary Composition</h4>
-                  <BreakdownChart breakdown={result} />
-                </div>
-                <div className={styles.chartBox}>
-                  <h4>Share of RAL</h4>
-                  <ProgressBars breakdown={result} />
-                </div>
-              </div>
-
-              <div className={styles.quickExample}>
-                <strong>Quick example:</strong> With a RAL of{" "}
-                {formatCurrency(result.ral)}, your net salary is approximately{" "}
-                <strong>{formatCurrency(result.netMonthly)} per month</strong> across{" "}
-                {result.monthlyPayments} monthly payments
-                {result.imponibile <= 28000
-                  ? " , taxable income stays in the first IRPEF bracket at 23%."
-                  : "."}
-              </div>
-
-              <ExportActions breakdown={result} />
+              <AdvancedResults breakdown={result} />
             </FadeIn>
           )}
-
-          {!loading && !result && hasCalculated === false && (
-            <div className={styles.resultsPlaceholder}>
-              <div className={styles.placeholderIcon} aria-hidden>
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                  <rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" strokeWidth="1.5" />
-                  <path d="M8 8H16M8 12H14M8 16H12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </div>
-              <h3>Your Results Appear Here</h3>
-              <p>
-                Fill in the form above and click <strong>Calculate Net Salary</strong> to
-                see your full payslip breakdown, charts, and net salary.
-              </p>
-            </div>
-          )}
           </div>
+          )}
         </div>
       </div>
     </section>

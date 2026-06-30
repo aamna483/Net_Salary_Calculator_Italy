@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/ui/Heading";
 import { SalaryBreakdown } from "@/lib/salary-calculator";
 import { formatCurrency, formatPercent } from "@/lib/format";
 import styles from "./DetailBreakdown.module.css";
@@ -21,52 +22,52 @@ function buildRows(b: SalaryBreakdown): DetailRow[] {
   const addizionali = b.regionalTax + b.municipalTax;
 
   return [
-    { label: "RAL (Gross Annual)", value: b.ral, type: "base" },
+    { label: "RAL (lordo annuo)", value: b.ral, type: "base" },
     {
-      label: "INPS Employee Contributions",
+      label: "Contributi INPS dipendente",
       sublabel: formatPercent(b.inpsRate),
       value: -b.inps,
       type: "deduction",
     },
-    { label: "IRPEF Taxable Base", value: b.imponibile, type: "base" },
+    { label: "Imponibile IRPEF", value: b.imponibile, type: "base" },
     {
-      label: "Gross IRPEF (23% · 33% · 43%)",
+      label: "IRPEF lorda (23% · 33% · 43%)",
       value: b.irpefLorda,
       type: "base",
     },
     {
-      label: "Regional + Municipal Surcharges",
+      label: "Addizionali regionali e comunali",
       value: -addizionali,
       type: "deduction",
     },
     {
-      label: "Work Deduction (Art. 13 TUIR)",
+      label: "Detrazione lavoro dipendente (art. 13 TUIR)",
       value: -b.detrazioneLavoro,
       type: "benefit",
     },
     {
-      label: "Cuneo Fiscale Deduction",
+      label: "Detrazione cuneo fiscale",
       value: -b.cuneoDeduction,
       type: "benefit",
     },
     {
-      label: "Family Deductions",
+      label: "Detrazioni familiari",
       value: -b.detrazioniFamiliari,
       type: "benefit",
     },
-    { label: "Net IRPEF", value: -b.irpefNetta, type: "deduction" },
+    { label: "IRPEF netta", value: -b.irpefNetta, type: "deduction" },
     {
-      label: "Cuneo Exempt Sum (≤ €20k)",
+      label: "Somma esente cuneo (≤ €20k)",
       value: b.cuneoExempt,
       type: "benefit",
     },
-    { label: "IRPEF Bonus €100", value: b.bonus100, type: "benefit" },
+    { label: "Bonus IRPEF €100", value: b.bonus100, type: "benefit" },
     {
-      label: "Welfare / Fringe Benefit",
+      label: "Welfare / fringe benefit",
       value: b.welfareBenefit,
       type: "benefit",
     },
-    { label: "Net Annual Salary", value: b.netAnnual, type: "total" },
+    { label: "Stipendio netto annuo", value: b.netAnnual, type: "total" },
   ];
 }
 
@@ -83,14 +84,14 @@ export function DetailBreakdown({ breakdown }: DetailBreakdownProps) {
   return (
     <div className={styles.wrapper}>
       <div className={styles.header}>
-        <h4>Calculation Breakdown</h4>
-        <p>Line by line , same sequence as an Italian payslip</p>
+        <Heading level={4}>Dettaglio del calcolo</Heading>
+        <p>Riga per riga, nella stessa sequenza di una busta paga italiana</p>
       </div>
 
       <div className={styles.table}>
         <div className={styles.tableHead}>
-          <span>Item</span>
-          <span>Annual Amount</span>
+          <span>Voce</span>
+          <span>Importo annuo</span>
         </div>
 
         {rows.map((row) => (
@@ -112,9 +113,9 @@ export function DetailBreakdown({ breakdown }: DetailBreakdownProps) {
       </div>
 
       <p className={styles.note}>
-        Monthly net:{" "}
+        Netto mensile:{" "}
         <strong>{formatCurrency(breakdown.netMonthly)}</strong> ÷{" "}
-        {breakdown.monthlyPayments} mensilità · Region:{" "}
+        {breakdown.monthlyPayments} mensilità · Regione:{" "}
         <strong>{breakdown.regionName}</strong>
       </p>
     </div>

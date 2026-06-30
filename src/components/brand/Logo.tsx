@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BRAND_NAME } from "@/lib/constants";
 import styles from "./Logo.module.css";
 
 interface LogoProps {
@@ -52,8 +53,7 @@ export function Logo({
         aria-hidden
       />
       <span className={wordmarkClass}>
-        <span className={styles.title}>NetPay</span>
-        <span className={styles.subtitle}>ITALIA</span>
+        <span className={styles.title}>{BRAND_NAME}</span>
       </span>
     </span>
   );

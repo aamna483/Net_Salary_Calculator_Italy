@@ -1,168 +1,179 @@
+import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Disclaimer",
+  title: "Avvertenze Legali",
   description:
-    "Important disclaimer regarding the accuracy and limitations of the NetPay Italia salary calculator.",
+    "Importante avvertenza sull'accuratezza e sulle limitazioni del calcolatore di stipendio NetPay Italia.",
+  alternates: {
+    canonical: `${SITE_URL}/disclaimer`,
+  },
 };
 
 export default function DisclaimerPage() {
   return (
     <LegalLayout>
-      <h1>Disclaimer</h1>
+      <Heading level={1}>Avvertenze Legali</Heading>
       <p>
-        <strong>Last updated:</strong> May 21, 2026
+        <strong>Ultimo aggiornamento:</strong> 21 maggio 2026
       </p>
 
       <p>
-        Please read this Disclaimer carefully before using the NetPay Italia website
-        (calcolostipendionetto.it) and our Italian gross-to-net salary calculator.
-        By accessing and using this Service, you acknowledge that you have read,
-        understood, and agree to be bound by the terms of this Disclaimer.
+        Ti invitiamo a leggere attentamente le presenti Avvertenze Legali prima di utilizzare
+        il sito web {SITE_NAME} ({SITE_URL.replace("https://", "")}) e il nostro
+        calcolatore italiano da stipendio lordo a netto. Accedendo e utilizzando questo
+        Servizio, riconosci di aver letto, compreso e accettato i termini delle presenti
+        Avvertenze.
       </p>
 
-      <h2>1. General Information Only</h2>
+      <Heading level={2}>1. Solo informazioni generali</Heading>
       <p>
-        The content provided on NetPay Italia, including all salary calculations,
-        tax breakdowns, educational articles, and informational sections, is
-        intended for general informational and educational purposes only. Nothing on
-        this website constitutes professional tax advice, legal advice, financial
-        advice, or employment law guidance. The Service is designed to help users
-        understand the approximate relationship between gross salary (RAL) and net
-        take-home pay in Italy, but it should never be treated as an official
-        payroll document or tax determination.
+        I contenuti forniti su {SITE_NAME}, inclusi tutti i calcoli retributivi, le
+        ripartizioni fiscali, gli articoli didattici e le sezioni informative, hanno
+        esclusivamente scopi informativi e didattici generali. Nulla su questo sito
+        costituisce consulenza fiscale, legale, finanziaria o in materia di diritto
+        del lavoro. Il Servizio è progettato per aiutare gli utenti a comprendere la
+        relazione approssimativa tra stipendio lordo (RAL) e netto in busta in Italia,
+        ma non deve mai essere considerato un documento ufficiale di busta paga o una
+        determinazione fiscale.
       </p>
 
-      <h2>2. Estimates, Not Guarantees</h2>
+      <Heading level={2}>2. Stime, non garanzie</Heading>
       <p>
-        All calculation results displayed by our calculator are estimates based on
-        simplified models of the Italian tax and social security system. While we
-        apply current 2026 legislation including IRPEF progressive brackets (23%,
-        33%, 43%), INPS employee contribution rates (9.19% standard, 5.84%
-        apprenticeship), work deductions under Article 13 of the TUIR, the structural
-        cuneo fiscale, regional IRPEF surcharges, average municipal addizionali, and
-        the €100 IRPEF bonus, the actual amount on your payslip may differ
-        significantly. We expressly disclaim any guarantee that our calculations
-        will match your official cedolino (payslip) or your annual CU (Certificazione
-        Unica).
+        Tutti i risultati del calcolo mostrati dal nostro calcolatore sono stime basate
+        su modelli semplificati del sistema fiscale e previdenziale italiano. Pur
+        applicando la legislazione 2026 vigente, inclusi gli scaglioni progressivi
+        IRPEF (23%, 33%, 43%), le aliquote contributive INPS del dipendente (9,19%
+        standard, 5,84% apprendistato), le detrazioni per lavoro dipendente ai sensi
+        dell&apos;articolo 13 del TUIR, il cuneo fiscale strutturale, le addizionali
+        regionali IRPEF, le addizionali comunali medie e il bonus IRPEF da € 100,
+        l&apos;importo effettivo sulla busta paga può differire in modo significativo.
+        Decliniamo espressamente qualsiasi garanzia che i nostri calcoli corrispondano
+        al cedolino ufficiale o alla Certificazione Unica (CU) annuale.
       </p>
 
-      <h2>3. Factors That May Cause Discrepancies</h2>
+      <Heading level={2}>3. Fattori che possono causare discrepanze</Heading>
       <p>
-        Italian payroll is complex and highly individualized. The following factors
-        can cause our estimates to differ from your actual net salary:
+        L&apos;elaborazione paghe in Italia è complessa e altamente individualizzata. I
+        seguenti fattori possono far differire le nostre stime dallo stipendio netto
+        effettivo:
       </p>
       <ul>
         <li>
-          <strong>CCNL variations:</strong> Different collective bargaining agreements
-          (Commercio, Metalmeccanici, Edilizia, etc.) may include additional
-          contributions to sector funds, different INPS aliquote, or supplementary
-          pension schemes.
+          <strong>Variazioni CCNL:</strong> Diversi contratti collettivi (Commercio,
+          Metalmeccanici, Edilizia, ecc.) possono prevedere contributi aggiuntivi a
+          fondi di settore, diverse aliquote INPS o forme pensionistiche
+          complementari.
         </li>
         <li>
-          <strong>Company size:</strong> Companies with more than 15 employees may
-          apply a 9.49% INPS rate instead of 9.19%.
+          <strong>Dimensione aziendale:</strong> Le imprese con più di 15 dipendenti
+          possono applicare un&apos;aliquota INPS del 9,49% anziché del 9,19%.
         </li>
         <li>
-          <strong>Public sector:</strong> Public employees typically pay 8.80% INPS
-          rather than 9.19%.
+          <strong>Settore pubblico:</strong> I dipendenti pubblici generalmente
+          versano l&apos;8,80% INPS anziché il 9,19%.
         </li>
         <li>
-          <strong>Part-time and pro-rata:</strong> Part-time workers may have
-          deductions calculated on actual days worked, affecting monthly variations.
+          <strong>Part-time e pro-rata:</strong> I lavoratori part-time possono avere
+          detrazioni calcolate sui giorni effettivamente lavorati, con variazioni
+          mensili.
         </li>
         <li>
-          <strong>13th and 14th mensilità:</strong> Extra monthly payments are taxed
-          at marginal rates with limited deductions, producing different net amounts
-          than ordinary months.
+          <strong>13ª e 14ª mensilità:</strong> Le mensilità aggiuntive sono tassate
+          con aliquote marginali e detrazioni limitate, producendo importi netti
+          diversi rispetto ai mesi ordinari.
         </li>
         <li>
-          <strong>Fringe benefits and welfare:</strong> Non-taxable benefits up to
-          €1,000–€2,000/year affect the overall compensation picture.
+          <strong>Benefit e welfare aziendale:</strong> Benefit non tassabili fino a
+          € 1.000–€ 2.000/anno incidono sul quadro complessivo della retribuzione.
         </li>
         <li>
-          <strong>Other income:</strong> Additional employment, rental income, or
-          investments affect your overall tax position and are not captured by our
-          calculator.
+          <strong>Altri redditi:</strong> Ulteriori rapporti di lavoro, redditi da
+          locazione o investimenti influenzano la posizione fiscale complessiva e non
+          sono considerati dal calcolatore.
         </li>
         <li>
-          <strong>Tax return deductions:</strong> Medical expenses, mortgage interest,
-          donations, and other deductions applied in the 730 or Modello Redditi are
-          not included in monthly payroll calculations.
+          <strong>Detrazioni in dichiarazione:</strong> Spese mediche, interessi
+          passivi su mutui, donazioni e altre detrazioni applicate nel 730 o nel
+          Modello Redditi non sono incluse nei calcoli mensili della busta paga.
         </li>
         <li>
-          <strong>Municipal tax rates:</strong> We use average municipal surcharge
-          rates; your specific comune may charge more or less.
+          <strong>Aliquote comunali:</strong> Utilizziamo aliquote medie di addizionale
+          comunale; il tuo comune specifico può applicare aliquote diverse.
         </li>
         <li>
-          <strong>Legislative changes:</strong> Tax rules may change during the year
-          through decrees, circulari, or budget amendments before we update our engine.
+          <strong>Modifiche legislative:</strong> Le norme fiscali possono cambiare
+          durante l&apos;anno con decreti, circolari o emendamenti di bilancio prima che
+          aggiorniamo il motore di calcolo.
         </li>
       </ul>
 
-      <h2>4. No Professional Relationship</h2>
+      <Heading level={2}>4. Nessun rapporto professionale</Heading>
       <p>
-        Use of NetPay Italia does not create any professional relationship between you
-        and NetPay Italia, including but not limited to accountant-client,
-        advisor-client, or fiduciary relationships. We are not licensed as
-        commercialisti, consulenti del lavoro, or financial advisors. For official
-        tax planning, payroll verification, or dispute resolution with your employer
-        or the Agenzia delle Entrate, consult a qualified professional.
+        L&apos;uso di {SITE_NAME} non crea alcun rapporto professionale tra te e{" "}
+        {SITE_NAME}, inclusi ma non limitati a rapporti commercialista-cliente,
+        consulente-cliente o fiduciari. Non siamo abilitati come commercialisti,
+        consulenti del lavoro o consulenti finanziari. Per pianificazione fiscale
+        ufficiale, verifica del cedolino o risoluzione di controversie con il datore di
+        lavoro o l&apos;Agenzia delle Entrate, consulta un professionista qualificato.
       </p>
 
-      <h2>5. External Links</h2>
+      <Heading level={2}>5. Link esterni</Heading>
       <p>
-        Our website may link to external resources such as INPS, MEF, and Agenzia
-        delle Entrate official publications. These links are provided for convenience
-        and reference. We do not endorse, control, or assume responsibility for the
-        content, accuracy, or availability of external websites. Official tax
-        guidance should always be verified directly with the relevant authority.
+        Il nostro sito web può contenere link a risorse esterne come pubblicazioni
+        ufficiali di INPS, MEF e Agenzia delle Entrate. Tali link sono forniti per
+        comodità e riferimento. Non approviamo, controlliamo o ci assumiamo
+        responsabilità per i contenuti, l&apos;accuratezza o la disponibilità di siti web
+        esterni. Le indicazioni fiscali ufficiali devono sempre essere verificate
+        direttamente con l&apos;autorità competente.
       </p>
 
-      <h2>6. No Liability for Decisions</h2>
+      <Heading level={2}>6. Nessuna responsabilità per le decisioni</Heading>
       <p>
-        NetPay Italia shall not be held liable for any decisions you make based on
-        information or calculations from this Service, including but not limited to:
-        job offer negotiations, salary comparisons, relocation decisions, loan
-        applications, rental agreements, or tax planning strategies. Any financial
-        or career decisions made in reliance on our estimates are solely at your own
-        risk.
+        {SITE_NAME} non sarà ritenuta responsabile per decisioni prese sulla base
+        di informazioni o calcoli forniti da questo Servizio, inclusi ma non limitati
+        a: negoziazioni di offerte di lavoro, confronti retributivi, decisioni di
+        trasferimento, richieste di prestito, contratti di locazione o strategie di
+        pianificazione fiscale. Eventuali decisioni finanziarie o di carriera basate
+        sulle nostre stime sono interamente a tuo rischio.
       </p>
 
-      <h2>7. Service Availability</h2>
+      <Heading level={2}>7. Disponibilità del Servizio</Heading>
       <p>
-        We strive to keep the Service available and accurate, but we do not
-        guarantee uninterrupted access. The website may be temporarily unavailable
-        due to maintenance, technical issues, or circumstances beyond our control. We
-        reserve the right to modify, suspend, or discontinue any part of the Service
-        without prior notice.
+        Ci impegniamo a mantenere il Servizio disponibile e accurato, ma non
+        garantiamo un accesso ininterrotto. Il sito web può essere temporaneamente
+        non disponibile per manutenzione, problemi tecnici o circostanze al di fuori
+        del nostro controllo. Ci riserviamo il diritto di modificare, sospendere o
+        interrompere qualsiasi parte del Servizio senza preavviso.
       </p>
 
-      <h2>8. Regulatory Compliance</h2>
+      <Heading level={2}>8. Conformità normativa</Heading>
       <p>
-        Tax and social security regulations in Italy are subject to frequent updates.
-        While we monitor legislative changes including the Legge di Bilancio and
-        relevant Agenzia delle Entrate circulari, there may be delays between legal
-        enactment and calculator updates. Users are responsible for verifying current
-        rules with official sources.
+        Le normative fiscali e previdenziali in Italia sono soggette a frequenti
+        aggiornamenti. Pur monitorando le modifiche legislative, inclusa la Legge di
+        Bilancio e le circolari dell&apos;Agenzia delle Entrate, possono esserci ritardi tra
+        l&apos;entrata in vigore delle norme e l&apos;aggiornamento del calcolatore. Gli utenti
+        sono responsabili di verificare le regole vigenti presso fonti ufficiali.
       </p>
 
-      <h2>9. Acknowledgment</h2>
+      <Heading level={2}>9. Riconoscimento</Heading>
       <p>
-        By using NetPay Italia, you acknowledge that: (a) calculation results are
-        estimates only; (b) you will not rely on them as the sole basis for financial
-        or tax decisions; (c) you will consult qualified professionals for official
-        advice; and (d) NetPay Italia bears no liability for discrepancies between
-        estimated and actual net salary.
+        Utilizzando {SITE_NAME}, riconosci che: (a) i risultati del calcolo sono
+        solo stime; (b) non farai affidamento su di essi come unica base per
+        decisioni finanziarie o fiscali; (c) consulterai professionisti qualificati
+        per pareri ufficiali; e (d) {SITE_NAME} non è responsabile per discrepanze
+        tra stipendio netto stimato e effettivo.
       </p>
 
-      <h2>10. Contact</h2>
+      <Heading level={2}>10. Contatti</Heading>
       <p>
-        If you have questions about this Disclaimer or believe you have found an
-        error in our calculations, please contact us at info@netpayitalia.it or
-        through our <a href="/contact">Contact page</a>. We welcome feedback to
-        improve our Service.
+        Per domande sulle presenti Avvertenze Legali o se ritieni di aver trovato un
+        errore nei nostri calcoli, contattaci a info@netpayitalia.it o tramite la
+        pagina <Link href="/contact">Contattaci</Link>. Accogliamo con piacere le
+        segnalazioni per migliorare il Servizio.
       </p>
     </LegalLayout>
   );

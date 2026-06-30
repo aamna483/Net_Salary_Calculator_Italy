@@ -203,25 +203,25 @@ export function calculateNetSalary(input: SalaryInput): SalaryBreakdown {
 
 export function validateSalaryInput(input: Partial<SalaryInput>): string | null {
   if (!input.ral || input.ral <= 0) {
-    return "Please enter a valid annual gross salary (RAL).";
+    return "Inserisci una retribuzione annua lorda (RAL) valida.";
   }
   if (input.ral > 500000) {
-    return "RAL exceeds maximum supported amount (€500,000).";
+    return "La RAL supera l'importo massimo supportato (€500.000).";
   }
   if (!input.regionId) {
-    return "Please select your region of residence.";
+    return "Seleziona la regione di residenza.";
   }
   if (!input.contractType) {
-    return "Please select a contract type.";
+    return "Seleziona un tipo di contratto.";
   }
   if (input.inpsRate !== undefined && (input.inpsRate < 0 || input.inpsRate > 0.15)) {
-    return "INPS rate must be between 0% and 15%.";
+    return "L'aliquota INPS deve essere tra 0% e 15%.";
   }
   if (
     input.municipalRate !== undefined &&
     (input.municipalRate < 0 || input.municipalRate > 0.05)
   ) {
-    return "Municipal surcharge must be between 0% and 5%.";
+    return "L'addizionale comunale deve essere tra 0% e 5%.";
   }
   return null;
 }

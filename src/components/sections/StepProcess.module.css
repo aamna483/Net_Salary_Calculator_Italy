@@ -1,0 +1,431 @@
+.desktopLayout {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 8px 0 12px;
+}
+
+.hubSpokes {
+  position: absolute;
+  inset: 5% 2% 5%;
+  width: calc(100% - 4%);
+  height: calc(100% - 10%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spokeLine {
+  stroke: rgba(14, 159, 110, 0.16);
+  stroke-width: 0.35;
+  stroke-linecap: round;
+  stroke-dasharray: 1.4 1.6;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
+}
+
+.spokeLineActive {
+  stroke: rgba(14, 159, 110, 0.45);
+  stroke-width: 0.5;
+  stroke-dasharray: none;
+}
+
+.hubSpokeRing {
+  fill: none;
+  stroke: rgba(14, 159, 110, 0.14);
+  stroke-width: 0.35;
+  stroke-dasharray: 1.2 1.4;
+}
+
+.hubSlot {
+  display: flex;
+  justify-content: center;
+  margin: 16px auto;
+  z-index: 2;
+}
+
+.stepsRowTop {
+  align-items: end;
+}
+
+.stepsRowBottom {
+  align-items: start;
+}
+
+.gridItemCenterTop {
+  padding-bottom: 4px;
+}
+
+.gridItemCenterBottom {
+  padding-top: 4px;
+}
+
+.mobileHub {
+  margin-bottom: 28px;
+}
+
+.stepsRow,
+.stepsGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 20px;
+  width: 100%;
+}
+
+.gridItem {
+  min-width: 0;
+}
+
+.gridItemInner {
+  height: 100%;
+}
+
+.stepCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  padding: 16px 14px 18px;
+  background: linear-gradient(180deg, var(--color-surface) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow:
+    0 10px 28px rgba(15, 30, 26, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease,
+    border-color 0.32s ease,
+    background 0.32s ease;
+}
+
+.stepCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgba(14, 159, 110, 0.07) 0%, transparent 52%);
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+
+.stepCardHovered,
+.stepCardHighlighted {
+  transform: translateY(-4px);
+  border-color: rgba(14, 159, 110, 0.32);
+  box-shadow:
+    0 18px 40px rgba(15, 30, 26, 0.1),
+    0 0 0 1px rgba(14, 159, 110, 0.08);
+}
+
+.stepCardHovered::before,
+.stepCardHighlighted::before {
+  opacity: 1;
+}
+
+.stepCardHighlighted {
+  background: linear-gradient(180deg, #ffffff 0%, rgba(231, 244, 238, 0.55) 100%);
+}
+
+.stepBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-irpef);
+  background: rgba(14, 159, 110, 0.1);
+  border: 1px solid rgba(14, 159, 110, 0.18);
+  border-radius: 999px;
+  transition:
+    background 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.stepCardHovered .stepBadge,
+.stepCardHighlighted .stepBadge {
+  color: var(--color-surface);
+  background: var(--color-irpef);
+  border-color: var(--color-irpef);
+}
+
+.iconShape {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  background: var(--step-bg, var(--color-net-tint));
+  border: 2px solid rgba(15, 30, 26, 0.07);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(15, 30, 26, 0.08);
+  transition:
+    transform 0.32s ease,
+    box-shadow 0.32s ease,
+    background 0.32s ease,
+    color 0.32s ease;
+}
+
+.iconShapeHighlighted {
+  color: var(--color-surface);
+  background: linear-gradient(145deg, #0e9f6e 0%, #0b7a5e 100%);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 0 0 6px var(--process-accent-glow),
+    0 12px 28px rgba(11, 122, 94, 0.24);
+  animation: iconPulse 2.8s ease-in-out infinite;
+}
+
+.stepCardHovered .iconShape:not(.iconShapeHighlighted),
+.gridItemInner:hover .iconShape:not(.iconShapeHighlighted) {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 26px rgba(11, 122, 94, 0.16);
+}
+
+.stepCardHighlighted .iconShapeHighlighted {
+  transform: scale(1.04);
+}
+
+.stepConnector {
+  display: none;
+}
+
+.stepCopy {
+  width: 100%;
+}
+
+.stepCopy h3 {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text);
+  transition: color 0.28s ease;
+}
+
+.stepCopy p {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.58;
+  color: var(--color-text-secondary);
+}
+
+.stepCardHovered .stepCopy h3,
+.stepCardHighlighted .stepCopy h3 {
+  color: var(--color-irpef);
+}
+
+.mobileList {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-left: 4px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.mobileStep {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.mobileLine {
+  position: absolute;
+  left: 33px;
+  top: 72px;
+  width: 2px;
+  height: calc(100% - 48px);
+  background: linear-gradient(180deg, var(--color-irpef), rgba(14, 159, 110, 0.15));
+  border-radius: 2px;
+}
+
+.mobileIconWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.mobileStepBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--color-surface);
+  background: var(--color-irpef);
+  border: 2px solid var(--color-surface);
+  border-radius: 999px;
+}
+
+.mobileShape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  color: var(--color-primary);
+  background: var(--step-bg, var(--color-net-tint));
+  border: 2px solid rgba(15, 30, 26, 0.06);
+  box-shadow: 0 8px 20px rgba(15, 30, 26, 0.08);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.mobileStep:hover .mobileShape {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(11, 122, 94, 0.16);
+}
+
+.mobileShapeHighlighted {
+  color: var(--color-surface);
+  background: linear-gradient(145deg, #0e9f6e 0%, #0b7a5e 100%);
+  border-color: var(--color-irpef);
+  box-shadow: 0 0 0 6px var(--process-accent-glow);
+}
+
+.mobileCopy h3 {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.mobileCopy p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+@keyframes iconPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 6px var(--process-accent-glow),
+      0 12px 28px rgba(11, 122, 94, 0.24);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(14, 159, 110, 0.12),
+      0 16px 32px rgba(11, 122, 94, 0.28);
+  }
+}
+
+@media (max-width: 1023px) {
+  .desktopLayout {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobileList {
+    display: none;
+  }
+
+  .stepsRow,
+  .stepsGrid {
+    gap: 28px 24px;
+  }
+
+  .hubSlot {
+    margin: 36px auto 58px;
+  }
+
+  .gridItemCenterTop {
+    padding-bottom: 10px;
+  }
+
+  .gridItemCenterBottom {
+    padding-top: 28px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hubSlot {
+    margin: 40px auto 68px;
+  }
+
+  .gridItemCenterBottom {
+    padding-top: 36px;
+  }
+
+  .gridItemCenterTop {
+    padding-bottom: 12px;
+  }
+
+  .stepCopy h3 {
+    font-size: 13px;
+  }
+
+  .stepCopy p {
+    font-size: 12px;
+  }
+
+  .iconShape {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .stepsRow,
+  .stepsGrid {
+    gap: 20px 14px;
+  }
+
+  .iconShape {
+    width: 56px;
+    height: 56px;
+  }
+
+  .stepCopy h3 {
+    font-size: 11.5px;
+  }
+
+  .stepCopy p {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepCardHovered,
+  .stepCardHighlighted,
+  .gridItemInner:hover .iconShape:not(.iconShapeHighlighted) {
+    transform: none;
+  }
+
+  .iconShapeHighlighted {
+    animation: none;
+  }
+
+  .mobileStep:hover .mobileShape {
+    transform: none;
+  }
+}

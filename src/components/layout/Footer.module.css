@@ -7,10 +7,14 @@
   max-width: 100%;
 }
 
+.footer :global(.container) {
+  max-width: var(--shell-max-width);
+}
+
 .grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr));
+  gap: 32px;
   padding-bottom: 40px;
   border-bottom: 1px solid var(--teal-100);
 }
@@ -56,11 +60,13 @@
 .column a {
   font-size: 14px;
   color: var(--text-secondary);
-  transition: color 0.2s;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
 }
 
 .column a:hover {
   color: var(--teal-500);
+  transform: translateX(3px);
 }
 
 .socialText {
@@ -72,25 +78,156 @@
 
 .social {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 10px;
+  max-width: 100%;
 }
 
 .socialLink {
+  --social-brand: var(--teal-500);
+  --social-glow: rgba(46, 139, 130, 0.35);
+  position: relative;
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--white);
   border: 1px solid var(--teal-100);
-  border-radius: 10px;
-  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+.socialLink[data-platform="youtube"] {
+  --social-brand: #ff0000;
+  --social-glow: rgba(255, 0, 0, 0.42);
+}
+
+.socialLink[data-platform="facebook"] {
+  --social-brand: #1877f2;
+  --social-glow: rgba(24, 119, 242, 0.42);
+}
+
+.socialLink[data-platform="instagram"] {
+  --social-brand: #e4405f;
+  --social-glow: rgba(228, 64, 95, 0.42);
+}
+
+.socialLink[data-platform="x"] {
+  --social-brand: #000000;
+  --social-glow: rgba(0, 0, 0, 0.35);
+}
+
+.socialLink[data-platform="reddit"] {
+  --social-brand: #ff4500;
+  --social-glow: rgba(255, 69, 0, 0.42);
+}
+
+.socialLink[data-platform="quora"] {
+  --social-brand: #b92b27;
+  --social-glow: rgba(185, 43, 39, 0.42);
+}
+
+.socialLink[data-platform="pinterest"] {
+  --social-brand: #e60023;
+  --social-glow: rgba(230, 0, 35, 0.42);
+}
+
+.socialGlow {
+  position: absolute;
+  inset: 0;
+  background: var(--social-brand);
+  opacity: 0;
+  transform: scale(0.65);
+  transition:
+    opacity 0.4s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.socialLink[data-platform="instagram"] .socialGlow {
+  background: linear-gradient(
+    135deg,
+    #feda75 0%,
+    #fa7e1e 28%,
+    #d62976 62%,
+    #962fbf 100%
+  );
+}
+
+.socialRing {
+  position: absolute;
+  inset: -2px;
+  border-radius: 16px;
+  border: 2px solid var(--social-brand);
+  opacity: 0;
+  transform: scale(0.82);
+  transition:
+    opacity 0.4s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.socialIcon {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  color: #5a6b66;
+  transition:
+    color 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease;
 }
 
 .socialLink:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(46, 139, 130, 0.12);
+  transform: translateY(-5px) scale(1.06);
+  border-color: transparent;
+  box-shadow:
+    0 14px 32px var(--social-glow),
+    0 4px 12px rgba(15, 30, 26, 0.08);
+}
+
+.socialLink:hover .socialGlow {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.socialLink:hover .socialRing {
+  opacity: 0.55;
+  transform: scale(1.14);
+}
+
+.socialLink:hover .socialIcon {
+  color: #ffffff;
+  transform: scale(1.12) rotate(-4deg);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+}
+
+.socialLink:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socialLink:hover {
+    transform: none;
+  }
+
+  .socialLink:hover .socialIcon {
+    transform: none;
+  }
+
+  .socialLink:hover .socialRing {
+    transform: scale(1);
+  }
 }
 
 .bottom {
@@ -113,6 +250,17 @@
   color: var(--text-secondary);
 }
 
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1.2fr repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 960px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -127,5 +275,20 @@
 @media (max-width: 560px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .social {
+    gap: 8px;
+  }
+
+  .socialLink {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .socialIcon {
+    width: 18px;
+    height: 18px;
   }
 }

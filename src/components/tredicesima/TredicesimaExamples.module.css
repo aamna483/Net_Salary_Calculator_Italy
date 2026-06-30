@@ -1,0 +1,92 @@
+.section {
+  background: var(--color-surface);
+}
+
+.header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+
+.header h2 {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.primaryCard,
+.secondaryCard {
+  padding: 28px 26px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  box-shadow: var(--card-shadow);
+}
+
+.primaryCard {
+  border-color: rgba(14, 159, 110, 0.25);
+  background: linear-gradient(160deg, var(--color-net-tint) 0%, var(--color-bg) 55%);
+}
+
+.scenario {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.calcBlock {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.calcLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.calcFormula {
+  margin: 0;
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.calcFormula strong {
+  color: var(--color-irpef);
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 768px) {
+  .header {
+    text-align: left;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,12 +1,14 @@
 "use client";
 
+import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { toHeadingCase } from "@/lib/heading-case";
 import styles from "./SalaryExamples.module.css";
 
 const EXAMPLES = [
   {
     amount: "€1.500",
-    title: "€1.500 lordo netto",
+    title: "€1.500 Lordo Netto",
     description:
       "Uno stipendio mensile lordo di 1.500 euro si traduce in genere in un importo netto inferiore dopo la detrazione dei contributi previdenziali e delle imposte. Questa fascia salariale è comune per le posizioni di livello base e a tempo parziale.",
   },
@@ -39,10 +41,13 @@ const EXAMPLES = [
 export function SalaryExamples() {
   return (
     <section id="salary-examples" className={`section ${styles.section}`}>
+      <div className={styles.backdrop} aria-hidden>
+        <div className={styles.backdropOverlay} />
+      </div>
       <div className="container">
         <FadeIn className={styles.header}>
-          <span className="section-label">Esempi pratici</span>
-          <h2>Esempi Di Calcolo Dello Stipendio Lordo-Netto</h2>
+          <span className="section-label">Esempi Pratici</span>
+          <Heading level={2}>Esempi Di Calcolo Dello Stipendio Lordo-Netto</Heading>
           <p>
             Gli esempi aiutano a comprendere il concetto di calcolo dello stipendio
             lordo-netto. Sebbene i risultati finali possano variare leggermente a seconda
@@ -51,13 +56,21 @@ export function SalaryExamples() {
           </p>
         </FadeIn>
 
-        <div className={styles.grid}>
+        <div className={styles.honeycomb} role="list">
           {EXAMPLES.map((example, index) => (
-            <FadeIn key={example.title} delay={index * 0.06} className={styles.gridItem}>
-              <article className={styles.card}>
-                <span className={styles.amount}>{example.amount}</span>
-                <h3>{example.title}</h3>
-                <p>{example.description}</p>
+            <FadeIn
+              key={example.title}
+              delay={index * 0.07}
+              className={styles.hexCell}
+            >
+              <article className={styles.hexCard} role="listitem">
+                <div className={styles.hexBorder}>
+                  <div className={styles.hexInner}>
+                    <span className={styles.amount}>{example.amount}</span>
+                    <h3>{toHeadingCase(example.title)}</h3>
+                    <p>{example.description}</p>
+                  </div>
+                </div>
               </article>
             </FadeIn>
           ))}

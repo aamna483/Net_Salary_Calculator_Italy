@@ -1,122 +1,123 @@
+import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 import { ContactForm } from "@/components/contact/ContactForm";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contattaci",
   description:
-    "Contact NetPay Italia for calculator support, feedback, partnerships, and privacy requests.",
+    "Contatta NetPay Italia per supporto al calcolatore, feedback, partnership e richieste sulla privacy.",
 };
 
 export default function ContactPage() {
   return (
     <LegalLayout>
-      <h1>Contact Us</h1>
+      <Heading level={1}>Contattaci</Heading>
       <p>
-        We welcome questions about our Italian net salary calculator, feedback on
-        accuracy, partnership inquiries, and privacy-related requests. NetPay Italia
-        is built to help workers, recruiters, and HR teams understand take-home pay
-        from RAL using transparent 2026 tax rules.
+        Accogliamo domande sul nostro calcolatore italiano di stipendio netto, feedback
+        sull&apos;accuratezza, richieste di partnership e richieste relative alla privacy.
+        NetPay Italia è pensato per aiutare lavoratori, recruiter e team HR a comprendere
+        il netto in busta a partire dalla RAL, con regole fiscali 2026 trasparenti.
       </p>
 
-      <h2>How We Can Help</h2>
+      <Heading level={2}>Come possiamo aiutarti</Heading>
       <p>
-        Our team monitors messages related to calculator results, regional tax rates,
-        municipal addizionali, INPS contribution logic, IRPEF brackets, cuneo fiscale
-        benefits, and export features such as PDF and email reports. If your payslip
-        differs from our estimate, include your region, contract type, mensilità, and
-        a anonymized breakdown so we can investigate whether rates or assumptions need
-        updating.
+        Il nostro team monitora i messaggi relativi ai risultati del calcolatore, alle
+        aliquote fiscali regionali, alle addizionali comunali, alla logica dei contributi
+        INPS, agli scaglioni IRPEF, ai benefici del cuneo fiscale e alle funzioni di
+        esportazione come report PDF ed email. Se la tua busta paga differisce dalla
+        nostra stima, indica regione, tipo di contratto, mensilità e un riepilogo
+        anonimizzato così possiamo verificare se aliquote o ipotesi di calcolo vanno
+        aggiornate.
       </p>
       <p>
-        We also respond to media requests, educational collaborations, and suggestions
-        for new calculator fields such as part-time schedules, CCNL presets, or
-        additional welfare benefits. While we cannot provide personalized tax or legal
-        advice, we can explain how our formulas work and point you toward qualified
-        professionals when appropriate.
+        Rispondiamo anche a richieste media, collaborazioni didattiche e suggerimenti per
+        nuovi campi del calcolatore, come orari part-time, preset CCNL o ulteriori benefit
+        welfare. Pur non potendo fornire consulenza fiscale o legale personalizzata,
+        possiamo spiegare come funzionano le nostre formule e indirizzarti verso
+        professionisti qualificati quando opportuno.
       </p>
 
       <div className={styles.grid}>
         <ContactForm />
 
         <div className={styles.info}>
-          <h2>Get in Touch</h2>
+          <Heading level={2}>Mettiti in contatto</Heading>
           <div className={styles.infoItem}>
-            <strong>General Inquiries</strong>
+            <strong>Richieste generali</strong>
             <a href="mailto:info@netpayitalia.it">info@netpayitalia.it</a>
           </div>
           <div className={styles.infoItem}>
-            <strong>Privacy & Data</strong>
+            <strong>Privacy e dati</strong>
             <a href="mailto:privacy@netpayitalia.it">privacy@netpayitalia.it</a>
           </div>
           <div className={styles.infoItem}>
-            <strong>Legal</strong>
+            <strong>Legale</strong>
             <a href="mailto:legal@netpayitalia.it">legal@netpayitalia.it</a>
           </div>
           <div className={styles.infoItem}>
-            <strong>Response Time</strong>
-            <span>We typically respond within 2 business days.</span>
+            <strong>Tempi di risposta</strong>
+            <span>Di solito rispondiamo entro 2 giorni lavorativi.</span>
           </div>
 
-          <h3>Frequently Contacted About</h3>
+          <Heading level={3}>Argomenti più frequenti</Heading>
           <ul>
-            <li>Calculator accuracy vs. payslip differences</li>
-            <li>Regional and municipal tax rate updates</li>
-            <li>Feature requests (part-time days, CCNL presets)</li>
-            <li>Partnership and media inquiries</li>
-            <li>Bug reports and technical issues</li>
-            <li>GDPR data access or deletion requests</li>
+            <li>Accuratezza del calcolatore rispetto alla busta paga</li>
+            <li>Aggiornamenti delle aliquote regionali e comunali</li>
+            <li>Richieste di funzionalità (giorni part-time, preset CCNL)</li>
+            <li>Partnership e richieste media</li>
+            <li>Segnalazioni di bug e problemi tecnici</li>
+            <li>Richieste GDPR di accesso o cancellazione dati</li>
           </ul>
 
-          <h3>Before You Write</h3>
+          <Heading level={3}>Prima di scriverci</Heading>
           <p>
-            The calculator runs entirely in your browser for standard calculations.
-            We do not store your salary inputs on our servers unless you explicitly
-            submit them through the contact form. For faster support, describe the
-            scenario you tested, the expected result, and what you observed. Screenshots
-            of exported PDF reports are helpful when reporting formatting issues.
+            Per i calcoli standard, il calcolatore funziona interamente nel tuo browser.
+            Non memorizziamo i dati retributivi inseriti sui nostri server, salvo invio
+            esplicito tramite modulo di contatto. Per un supporto più rapido, descrivi lo
+            scenario testato, il risultato atteso e quello ottenuto. Gli screenshot dei
+            report PDF esportati sono utili per segnalare problemi di formattazione.
           </p>
 
-          <h3>Professional Advice</h3>
+          <Heading level={3}>Consulenza professionale</Heading>
           <p>
-            NetPay Italia provides estimates for informational purposes only. Tax law,
-            collective agreements, and payroll practices can vary. For binding guidance
-            on your employment contract, deductions, or filing obligations, consult a
-            qualified commercialista or consulente del lavoro.
+            NetPay Italia fornisce stime a scopo informativo. Normativa fiscale, contratti
+            collettivi e prassi payroll possono variare. Per indicazioni vincolanti sul
+            contratto di lavoro, detrazioni o obblighi dichiarativi, consulta un
+            commercialista o un consulente del lavoro qualificato.
           </p>
 
-          <h3>Office Hours & Language</h3>
+          <Heading level={3}>Orari e lingua</Heading>
           <p>
-            We read messages Monday through Friday during Central European Time
-            business hours. Support is provided in English and Italian. Automated
-            replies may confirm receipt when volume is high; a team member will
-            follow up on substantive inquiries as soon as possible.
+            Leggiamo i messaggi dal lunedì al venerdì negli orari lavorativi dell&apos;ora
+            dell&apos;Europa centrale. Il supporto è disponibile in italiano e inglese. In
+            caso di alto volume, potresti ricevere una conferma automatica di ricezione; un
+            membro del team risponderà alle richieste sostanziali il prima possibile.
           </p>
 
-          <h3>Reporting Technical Issues</h3>
+          <Heading level={3}>Segnalazione problemi tecnici</Heading>
           <p>
-            If a page fails to load, a chart does not render, or PDF export produces
-            unexpected output, include your browser name, device type, and steps to
-            reproduce the issue. Clearing cache or trying a private window often
-            resolves local display problems, but we still appreciate reports so we
-            can improve compatibility across Chrome, Firefox, Safari, and Edge on
-            desktop and mobile.
+            Se una pagina non si carica, un grafico non viene visualizzato o l&apos;esportazione
+            PDF produce output inattesi, indica browser, tipo di dispositivo e i passaggi
+            per riprodurre il problema. Svuotare la cache o usare una finestra privata spesso
+            risolve problemi locali di visualizzazione, ma apprezziamo comunque le segnalazioni
+            per migliorare la compatibilità su Chrome, Firefox, Safari ed Edge, desktop e mobile.
           </p>
 
-          <h3>Partnerships & Press</h3>
+          <Heading level={3}>Partnership e stampa</Heading>
           <p>
-            HR platforms, payroll providers, and media outlets may contact us for
-            collaboration, data licensing discussions, or expert commentary on
-            Italian payroll reform. Provide a brief overview of your organization,
-            audience, and proposed timeline so we can route your message to the
-            appropriate contact.
+            Piattaforme HR, provider payroll e testate media possono contattarci per
+            collaborazioni, licenze dati o commenti sulle riforme del payroll italiano.
+            Fornisci una breve panoramica dell&apos;organizzazione, del pubblico e della
+            tempistica proposta, così possiamo inoltrare il messaggio al referente corretto.
           </p>
 
           <p className={styles.note}>
-            By submitting the contact form, you agree that we may use your message to
-            improve the Service. See our{" "}
-            <a href="/privacy-policy">Privacy Policy</a> for details on data handling.
+            Inviando il modulo di contatto, accetti che possiamo utilizzare il tuo messaggio
+            per migliorare il Servizio. Consulta la nostra{" "}
+            <a href="/privacy-policy">Informativa sulla Privacy</a> per i dettagli sul
+            trattamento dei dati.
           </p>
         </div>
       </div>

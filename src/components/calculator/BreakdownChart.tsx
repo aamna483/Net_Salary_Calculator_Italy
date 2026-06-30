@@ -20,10 +20,10 @@ export function BreakdownChart({ breakdown }: BreakdownChartProps) {
   const localTax = breakdown.regionalTax + breakdown.municipalTax;
 
   const data = [
-    { name: "Net Income", value: Math.max(0, breakdown.netAnnual), color: COLORS.net },
+    { name: "Reddito netto", value: Math.max(0, breakdown.netAnnual), color: COLORS.net },
     { name: "INPS", value: breakdown.inps, color: COLORS.inps },
     { name: "IRPEF", value: breakdown.irpefNetta, color: COLORS.irpef },
-    { name: "Local Taxes", value: localTax, color: COLORS.local },
+    { name: "Tasse locali", value: localTax, color: COLORS.local },
   ].filter((d) => d.value > 0);
 
   const total = data.reduce((sum, d) => sum + d.value, 0);
@@ -45,7 +45,7 @@ export function BreakdownChart({ breakdown }: BreakdownChartProps) {
         <div className={styles.donut} style={{ background: gradient }} />
         <div className={styles.hole} />
         <div className={styles.center}>
-          <span className={styles.centerLabel}>Total</span>
+          <span className={styles.centerLabel}>Totale</span>
           <span className={styles.centerValue}>{formatCurrency(total)}</span>
         </div>
       </div>

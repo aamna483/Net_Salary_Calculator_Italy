@@ -1,0 +1,132 @@
+.section {
+  background: var(--color-bg);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: center;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.content h2 {
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.content > p {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.78;
+  color: var(--color-text-secondary);
+}
+
+.calcBlock {
+  margin-bottom: 20px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--color-surface);
+  border: 1px solid rgba(14, 159, 110, 0.25);
+  box-shadow: var(--card-shadow);
+}
+
+.calcLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.calcFormula {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.calcFormula strong {
+  color: var(--color-irpef);
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.visualCard {
+  padding: 26px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--card-shadow-lg);
+}
+
+.visualHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.visualHeader svg {
+  color: var(--color-irpef);
+}
+
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.month {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.monthInactive {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+}
+
+.monthActive {
+  background: var(--color-net-tint);
+  color: var(--color-irpef);
+  border: 1px solid rgba(14, 159, 110, 0.3);
+}
+
+.visualNote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

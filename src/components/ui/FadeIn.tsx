@@ -1,6 +1,7 @@
 "use client";
 
 import { useInView } from "@/lib/useInView";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import styles from "./FadeIn.module.css";
 
 interface FadeInProps {
@@ -17,12 +18,14 @@ export function FadeIn({
   className = "",
 }: FadeInProps) {
   const { ref, isInView } = useInView();
+  const reducedMotion = useReducedMotion();
+  const visible = reducedMotion || isInView;
 
   return (
     <div
       ref={ref}
-      className={`${styles.fadeIn} ${styles[direction]} ${isInView ? styles.visible : ""} ${className}`}
-      style={{ transitionDelay: `${delay}s` }}
+      className={`${styles.fadeIn} ${reducedMotion ? styles.reducedMotion : styles[direction]} ${visible ? styles.visible : ""} ${className}`}
+      style={reducedMotion ? undefined : { transitionDelay: `${delay}s` }}
     >
       {children}
     </div>

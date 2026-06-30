@@ -1,58 +1,80 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { toHeadingCase } from "@/lib/heading-case";
+import { HOME_SLUG } from "@/lib/constants";
+import { IRPEF_HERO_STATS } from "@/lib/irpef-page-data";
 import styles from "./IrpefPageHero.module.css";
+
+const ANCHORS = [
+  { href: "#scaglioni-2026", label: "Scaglioni 2026" },
+  { href: "#residenza-fiscale", label: "Residenza" },
+  { href: "#confronto-anni", label: "Confronto anni" },
+  { href: "#come-calcolare", label: "Come calcolare" },
+  { href: "#faq", label: "FAQ" },
+] as const;
+
+const FEATURED_STAT_INDEX = 1;
 
 export function IrpefPageHero() {
   return (
     <section className={styles.hero}>
       <div className={styles.heroBackdrop} aria-hidden>
         <div className={styles.heroGlow} />
-        <div className={styles.glowArc}>
-          <svg
-            className={styles.arcSvg}
-            viewBox="0 0 1440 560"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="xMidYMax meet"
-          >
-            <defs>
-              <linearGradient id="irpefArcFill" x1="720" y1="40" x2="720" y2="560" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="rgba(14, 159, 110, 0.38)" />
-                <stop offset="35%" stopColor="rgba(14, 159, 110, 0.2)" />
-                <stop offset="70%" stopColor="rgba(14, 159, 110, 0.07)" />
-                <stop offset="100%" stopColor="rgba(14, 159, 110, 0)" />
-              </linearGradient>
-              <linearGradient id="irpefArcFadeX" x1="0" y1="280" x2="1440" y2="280" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="white" stopOpacity="0" />
-                <stop offset="10%" stopColor="white" stopOpacity="1" />
-                <stop offset="90%" stopColor="white" stopOpacity="1" />
-                <stop offset="100%" stopColor="white" stopOpacity="0" />
-              </linearGradient>
-              <mask id="irpefArcSideMask" maskUnits="userSpaceOnUse">
-                <rect x="0" y="0" width="1440" height="560" fill="url(#irpefArcFadeX)" />
-              </mask>
-            </defs>
-            <g mask="url(#irpefArcSideMask)">
-              <path d="M-100 560 C 200 20, 1240 20, 1520 560 Z" fill="url(#irpefArcFill)" />
-            </g>
-          </svg>
-        </div>
       </div>
 
       <div className="container">
         <FadeIn direction="none" className={styles.inner}>
-          <h1>
-            IRPEF (imposta sul reddito in Italia) –{" "}
-            <span className={styles.headlineAccent}>scaglioni e aliquote fiscali</span> in Italia
+          <span className={styles.yearBadge}>Guida aggiornata 2026</span>
+
+          <h1 className={styles.headline}>
+            {toHeadingCase("IRPEF (imposta sul reddito in Italia)")}
+            <br />
+            <span className={styles.headlineAccent}>
+              {toHeadingCase("scaglioni e aliquote fiscali 2026")}
+            </span>
           </h1>
-          <p>
-            L&apos;IRPEF è l&apos;imposta nazionale sul reddito delle persone fisiche in Italia,
-            che opera secondo un modello di tassazione progressiva. In base a questo sistema,
-            diverse porzioni del reddito di un contribuente sono tassate con aliquote diverse a
-            seconda dei suoi guadagni. Le persone fisiche residenti in Italia o che percepiscono
-            un reddito in Italia sono tenute a versare gli scaglioni IRPEF nelle aliquote previste.
+
+          <p className={styles.lead}>
+            L&apos;imposta progressiva sul reddito delle persone fisiche in Italia. Scopri
+            gli scaglioni aggiornati, le detrazioni e come calcolare l&apos;IRPEF sul tuo
+            stipendio netto.
           </p>
+
+          <div className={styles.statRow}>
+            {IRPEF_HERO_STATS.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={`${styles.statCard} ${
+                  index === FEATURED_STAT_INDEX ? styles.statCardFeatured : ""
+                }`}
+              >
+                <span className={styles.statValue}>{stat.value}</span>
+                <span className={styles.statLabel}>{toHeadingCase(stat.label)}</span>
+                <span className={styles.statSub}>{stat.sub}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.actions}>
+            <Link href="#scaglioni-2026" className={styles.primaryBtn}>
+              Vedi scaglioni 2026
+              <ArrowRight size={18} aria-hidden />
+            </Link>
+            <Link href={HOME_SLUG} className={styles.secondaryBtn}>
+              Calcola stipendio netto
+            </Link>
+          </div>
+
+          <nav className={styles.anchorNav} aria-label="Sezioni della pagina">
+            {ANCHORS.map((link) => (
+              <Link key={link.href} href={link.href} className={styles.anchorLink}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </FadeIn>
       </div>
     </section>

@@ -12,7 +12,7 @@
 
 .floatingBar {
   pointer-events: auto;
-  max-width: min(1140px, calc(100% - 36px));
+  max-width: min(var(--shell-max-width), calc(100% - 36px));
   margin: 0 auto;
   min-height: 54px;
   display: grid;
@@ -98,13 +98,14 @@
   font-weight: 500;
   color: var(--color-text-secondary);
   border-radius: 999px;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
 }
 
 .navLink:hover {
   color: var(--color-text);
   background: rgba(243, 241, 235, 0.9);
+  transform: translateY(-1px);
 }
 
 .navLink.active {
@@ -370,6 +371,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .headerCta:hover {
+    transform: none;
+  }
+
+  .navLink:hover {
     transform: none;
   }
 }

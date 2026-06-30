@@ -12,6 +12,7 @@ interface AccordionProps {
   items: readonly AccordionItem[];
   variant?: "default" | "faq";
   fillHeight?: boolean;
+  defaultOpenIndex?: number | null;
 }
 
 function Chevron({ open }: { open: boolean }) {
@@ -35,8 +36,13 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-export function Accordion({ items, variant = "default", fillHeight = false }: AccordionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+export function Accordion({
+  items,
+  variant = "default",
+  fillHeight = false,
+  defaultOpenIndex = 0,
+}: AccordionProps) {
+  const [openIndex, setOpenIndex] = useState<number | null>(defaultOpenIndex);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const isFaq = variant === "faq";
 
@@ -54,25 +60,43 @@ export function Accordion({ items, variant = "default", fillHeight = false }: Ac
             onMouseEnter={isFaq ? () => setHoverIndex(index) : undefined}
             onMouseLeave={isFaq ? () => setHoverIndex(null) : undefined}
           >
-            <button
-              type="button"
-              className={`${styles.trigger} ${isOpen ? styles.active : ""}`}
-              onClick={() => setOpenIndex(isOpen ? null : index)}
-              aria-expanded={isOpen}
-            >
-              <span className={isFaq ? styles.question : undefined}>{item.question}</span>
-              {isFaq ? (
-                <span className={styles.chevronWrap}>
-                  <Chevron open={isOpen} />
-                </span>
-              ) : (
+            {isFaq ? (
+              <h3 className={styles.questionHeading}>
+                <button
+                  type="button"
+                  className={`${styles.trigger} ${isOpen ? styles.active : ""}`}
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  aria-expanded={isOpen}
+                  id={`accordion-trigger-${index}`}
+                >
+                  <span className={styles.question}>{item.question}</span>
+                  <span className={styles.chevronWrap}>
+                    <Chevron open={isOpen} />
+                  </span>
+                </button>
+              </h3>
+            ) : (
+              <button
+                type="button"
+                className={`${styles.trigger} ${isOpen ? styles.active : ""}`}
+                onClick={() => setOpenIndex(isOpen ? null : index)}
+                aria-expanded={isOpen}
+              >
+                {item.question}
                 <span className={`${styles.icon} ${isOpen ? styles.iconOpen : ""}`}>
                   +
                 </span>
-              )}
-            </button>
+              </button>
+            )}
             <div
               className={`${styles.contentWrapper} ${isOpen ? styles.contentOpen : ""}`}
+              {...(isFaq
+                ? {
+                    id: `accordion-panel-${index}`,
+                    role: "region",
+                    "aria-labelledby": `accordion-trigger-${index}`,
+                  }
+                : {})}
             >
               <div className={styles.content}>
                 <p>{item.answer}</p>

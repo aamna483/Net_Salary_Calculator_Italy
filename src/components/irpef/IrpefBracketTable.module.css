@@ -1,0 +1,83 @@
+.wrap {
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.wrapCompact {
+  box-shadow: none;
+  border-radius: 14px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table th,
+.table td {
+  padding: 14px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table th {
+  background: linear-gradient(180deg, #0f1e1a 0%, #0b7a5e 100%);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover td {
+  background: var(--color-net-tint);
+}
+
+.table td {
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.rateBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--color-net-tint);
+  color: var(--color-irpef);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+
+.tableWide {
+  min-width: 720px;
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+}

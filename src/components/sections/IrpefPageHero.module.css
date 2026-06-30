@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  padding: calc(var(--header-height) + 48px) 0 56px;
+  padding: calc(var(--header-height) + 40px) 0 56px;
   background: var(--color-bg);
   overflow: hidden;
 }
@@ -10,43 +10,23 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  overflow: hidden;
 }
 
 .heroGlow {
   position: absolute;
   left: 50%;
-  top: 62%;
+  top: 42%;
   transform: translate(-50%, -50%);
-  width: min(900px, 120vw);
-  height: min(480px, 65vw);
+  width: min(760px, 95vw);
+  height: 360px;
   background: radial-gradient(
-    ellipse 75% 55% at 50% 55%,
-    rgba(14, 159, 110, 0.24) 0%,
-    rgba(14, 159, 110, 0.1) 40%,
+    ellipse 70% 60% at 50% 50%,
+    rgba(14, 159, 110, 0.14) 0%,
+    rgba(14, 159, 110, 0.05) 45%,
     transparent 72%
   );
-  filter: blur(36px);
-  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-}
-
-.glowArc {
-  position: absolute;
-  left: 50%;
-  bottom: -4%;
-  transform: translateX(-50%);
-  width: min(1240px, 135vw);
-  height: min(420px, 50vw);
-  pointer-events: none;
-  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-}
-
-.arcSvg {
-  display: block;
-  width: 100%;
-  height: 100%;
+  filter: blur(28px);
+  animation: motion-glow-pulse 6s ease-in-out infinite;
 }
 
 .hero .container {
@@ -60,11 +40,27 @@
   text-align: center;
 }
 
-.inner h1 {
-  margin: 0 0 24px;
-  font-size: clamp(28px, 4vw, 44px);
+.yearBadge {
+  display: inline-flex;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--color-net-tint);
+  border: 1px solid rgba(14, 159, 110, 0.22);
+  font-size: 11px;
   font-weight: 800;
-  line-height: 1.16;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-irpef);
+}
+
+.headline {
+  margin: 0 0 20px;
+  max-width: 760px;
+  margin-inline: auto;
+  font-size: clamp(26px, 3.8vw, 40px);
+  font-weight: 800;
+  line-height: 1.18;
   letter-spacing: -0.03em;
   color: var(--color-text);
   text-wrap: balance;
@@ -77,20 +73,204 @@
   -webkit-text-fill-color: transparent;
 }
 
-.inner p {
-  margin: 0 auto;
-  max-width: 760px;
-  font-size: clamp(15px, 1.8vw, 16px);
-  line-height: 1.78;
+.lead {
+  margin: 0 auto 28px;
+  max-width: 620px;
+  font-size: clamp(15px, 1.7vw, 16px);
+  line-height: 1.72;
   color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+
+.statCard {
+  padding: 22px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.statCardFeatured {
+  border-color: transparent;
+  background: linear-gradient(155deg, #0f1e1a 0%, #0b7a5e 100%);
+  box-shadow: 0 16px 40px rgba(11, 122, 94, 0.28);
+}
+
+.statValue {
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-irpef);
+  line-height: 1;
+}
+
+.statCardFeatured .statValue {
+  color: #ffffff;
+}
+
+.statLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.statCardFeatured .statLabel {
+  color: #ffffff;
+}
+
+.statSub {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.statCardFeatured .statSub {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 24px rgba(11, 122, 94, 0.22);
+}
+
+.primaryBtn:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.secondaryBtn:hover {
+  border-color: var(--color-irpef);
+  background: var(--color-net-tint);
+}
+
+.anchorNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.anchorLink {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.anchorLink:hover {
+  background: var(--color-net-tint);
+  border-color: rgba(14, 159, 110, 0.25);
+  color: var(--color-irpef);
 }
 
 @media (max-width: 768px) {
   .hero {
-    padding: calc(var(--header-height) + 32px) 0 40px;
+    padding: calc(var(--header-height) + 28px) 0 44px;
   }
 
-  .inner p {
+  .headline {
+    font-size: clamp(24px, 6.5vw, 32px);
     text-align: left;
+  }
+
+  .lead {
+    text-align: left;
+    margin-bottom: 24px;
+  }
+
+  .statRow {
+    grid-template-columns: 1fr;
+    max-width: none;
+    gap: 10px;
+  }
+
+  .statCard {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 8px 12px;
+    padding: 16px 18px;
+    text-align: left;
+  }
+
+  .statValue {
+    min-width: 64px;
+  }
+
+  .statSub {
+    width: 100%;
+  }
+
+  .actions {
+    justify-content: stretch;
+    flex-direction: column;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .anchorNav {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .statRow {
+    max-width: 560px;
   }
 }
