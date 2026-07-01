@@ -3,9 +3,27 @@
   position: relative;
 }
 
+.mediaSplit {
+  align-items: flex-start;
+}
+
+.mediaFrame {
+  align-self: flex-start;
+  width: 100%;
+  min-height: 320px;
+  max-height: 460px;
+  height: auto;
+  transform: none;
+  background: linear-gradient(160deg, #ffffff 0%, var(--color-net-tint) 100%);
+  border-color: rgba(14, 159, 110, 0.16);
+}
+
+.mediaImage {
+  object-fit: cover;
+  object-position: center;
+}
+
 .inner {
-  max-width: 720px;
-  margin: 0 auto;
   padding: 40px 36px;
   text-align: center;
   background: var(--color-surface);
@@ -48,6 +66,13 @@
   font-size: 16px;
   line-height: 1.8;
   color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .mediaFrame {
+    min-height: 260px;
+    max-height: none;
+  }
 }
 
 @media (max-width: 600px) {

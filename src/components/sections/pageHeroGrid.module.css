@@ -1,0 +1,46 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.mesh {
+  position: absolute;
+  inset: 0;
+  background-color: #f3faf7;
+  background-image:
+    linear-gradient(rgba(14, 159, 110, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 159, 110, 0.09) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 38%, black 24%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 38%, black 24%, transparent 82%);
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  width: min(920px, 115vw);
+  height: 480px;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 50%,
+    rgba(14, 159, 110, 0.14) 0%,
+    transparent 68%
+  );
+  filter: blur(40px);
+  animation: motion-glow-pulse 6s ease-in-out infinite;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(231, 244, 238, 0.35) 55%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+}

@@ -1,13 +1,25 @@
 "use client";
 
+import Image from "next/image";
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { CCNL_IMAGES } from "@/lib/ccnl-images";
 import {
   CCNL_CAREER_PROGRESSION,
   CCNL_CLASSIFICATION_FACTORS,
   CCNL_LEVEL_DETAIL_2026,
 } from "@/lib/ccnl-page-data";
 import styles from "./CcnlLevels.module.css";
+
+function levelBadgeLabel(level: string): string {
+  if (/quadro/i.test(level)) return "Q";
+  const match = level.match(/(\d+)/);
+  return match ? match[1] : "·";
+}
+
+function isQuadroLevel(level: string): boolean {
+  return /quadro/i.test(level);
+}
 
 export function CcnlLevels() {
   return (
@@ -24,37 +36,70 @@ export function CcnlLevels() {
         </FadeIn>
 
         <FadeIn delay={0.06}>
+          <div className={styles.tableBlock}>
           <div className={styles.tableWrap}>
+            <div className={styles.tableBanner}>
+              <Image
+                src={CCNL_IMAGES.levels}
+                alt="Livelli e progressione di carriera CCNL commercio"
+                fill
+                sizes="(max-width: 1180px) 100vw, 1180px"
+                className={styles.bannerImage}
+              />
+              <div className={styles.bannerFade} aria-hidden />
+            </div>
+            <div className={styles.tableScroll}>
             <table className={styles.detailTable}>
               <thead>
                 <tr>
-                  <th>Livello</th>
-                  <th>RAL annuale (€)</th>
-                  <th>Retribuzione base mensile lorda (€)</th>
-                  <th>Salario lordo totale (€)</th>
-                  <th>Stipendio netto mensile (€)</th>
-                  <th>Ore settimanali</th>
+                  <th scope="col">Livello</th>
+                  <th scope="col">RAL annuale (€)</th>
+                  <th scope="col">Retribuzione base mensile lorda (€)</th>
+                  <th scope="col">Salario lordo totale (€)</th>
+                  <th scope="col">Stipendio netto mensile (€)</th>
+                  <th scope="col">Ore settimanali</th>
                 </tr>
               </thead>
               <tbody>
-                {CCNL_LEVEL_DETAIL_2026.map((row) => (
-                  <tr key={row.level}>
-                    <td>
+                {CCNL_LEVEL_DETAIL_2026.map((row) => {
+                  const quadro = isQuadroLevel(row.level);
+                  return (
+                  <tr
+                    key={row.level}
+                    className={quadro ? styles.featuredRow : undefined}
+                  >
+                    <td className={styles.levelCell}>
+                      <span
+                        className={`${styles.levelBadge} ${
+                          quadro ? styles.levelBadgeTop : ""
+                        }`}
+                      >
+                        {levelBadgeLabel(row.level)}
+                      </span>
                       <strong className={styles.levelName}>{row.level}</strong>
                     </td>
-                    <td>{row.annualRal}</td>
-                    <td>{row.baseMonthlyGross}</td>
+                    <td className={styles.amount}>{row.annualRal}</td>
+                    <td className={styles.amount}>{row.baseMonthlyGross}</td>
                     <td className={styles.gross}>{row.totalMonthlyGross}</td>
-                    <td className={styles.net}>{row.netMonthly}</td>
-                    <td>{row.weeklyHours}</td>
+                    <td className={styles.net}>
+                      <span className={styles.netPill}>{row.netMonthly}</span>
+                    </td>
+                    <td className={styles.hours}>{row.weeklyHours}</td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
+            </div>
+          </div>
+          <p className={styles.tableNote}>
+            <strong>Nota:</strong> gli importi netti sono stime indicative e possono variare in
+            base a detrazioni, addizionali e mensilità.
+          </p>
           </div>
         </FadeIn>
 
-        <FadeIn delay={0.1} className={styles.subBlock}>
+        <FadeIn delay={0.1} className={`${styles.subBlock} ${styles.subBlockCenter}`}>
           <Heading level={3}>Classificazione Dei Dipendenti</Heading>
           <p>
             I dipendenti coperti dal <strong>ccnl commercio</strong> vengono assegnati ai
@@ -103,7 +148,7 @@ export function CcnlLevels() {
           </FadeIn>
         </div>
 
-        <FadeIn delay={0.16} className={styles.subBlock}>
+        <FadeIn delay={0.16} className={`${styles.subBlock} ${styles.subBlockCenter}`}>
           <Heading level={3}>Progressione Salariale Tra i Livelli</Heading>
           <p>
             Uno dei principali vantaggi degli <strong>ccnl commercio livello</strong>. Il

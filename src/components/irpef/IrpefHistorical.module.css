@@ -1,23 +1,51 @@
 .section {
+  padding: 0;
   background: var(--color-surface-subtle);
   position: relative;
+}
+
+.mediaStage {
+  min-height: clamp(560px, 70vw, 820px);
+}
+
+.mediaImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.mediaOverlay {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(251, 250, 247, 0.72) 32%,
+    rgba(255, 255, 255, 0.55) 58%,
+    rgba(251, 250, 247, 0.88) 100%
+  );
 }
 
 .periodStack {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+  max-width: 1180px;
+  margin: 0 auto;
+  min-width: 0;
 }
 
 .periodCard {
-  padding: clamp(20px, 2.5vw, 28px);
+  padding: clamp(18px, 2.2vw, 24px);
+  background: var(--color-surface);
+  border-color: rgba(14, 159, 110, 0.14);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 14px 36px rgba(15, 30, 26, 0.08);
 }
 
 .periodHead {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .periodNum {
@@ -25,20 +53,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   background: linear-gradient(145deg, #0f1e1a 0%, #0b7a5e 100%);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.05em;
-  box-shadow: 0 10px 24px rgba(11, 122, 94, 0.2);
+  box-shadow: 0 8px 20px rgba(11, 122, 94, 0.18);
 }
 
 .periodTitle {
   margin: 0;
-  padding-top: 8px;
+  padding-top: 6px;
   font-size: clamp(16px, 2vw, 18px);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -47,7 +75,7 @@
 }
 
 .periodIntro {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-size: 15px;
   line-height: 1.72;
   color: var(--color-text-secondary);

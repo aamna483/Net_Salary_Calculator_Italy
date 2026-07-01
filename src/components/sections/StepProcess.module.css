@@ -95,7 +95,7 @@
   height: 100%;
   min-height: 100%;
   padding: 16px 14px 18px;
-  background: linear-gradient(180deg, var(--color-surface) 0%, rgba(255, 255, 255, 0.96) 100%);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 18px;
   box-shadow:

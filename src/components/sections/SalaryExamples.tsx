@@ -2,7 +2,9 @@
 
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import { toHeadingCase } from "@/lib/heading-case";
+import { HOME_IMAGES } from "@/lib/home-images";
 import styles from "./SalaryExamples.module.css";
 
 const EXAMPLES = [
@@ -41,41 +43,47 @@ const EXAMPLES = [
 export function SalaryExamples() {
   return (
     <section id="salary-examples" className={`section ${styles.section}`}>
-      <div className={styles.backdrop} aria-hidden>
-        <div className={styles.backdropOverlay} />
-      </div>
-      <div className="container">
-        <FadeIn className={styles.header}>
-          <span className="section-label">Esempi Pratici</span>
-          <Heading level={2}>Esempi Di Calcolo Dello Stipendio Lordo-Netto</Heading>
-          <p>
-            Gli esempi aiutano a comprendere il concetto di calcolo dello stipendio
-            lordo-netto. Sebbene i risultati finali possano variare leggermente a seconda
-            della regione, dei contratti di lavoro e delle detrazioni fiscali, ecco alcuni
-            esempi:
-          </p>
-        </FadeIn>
+      <SectionMediaLayout
+        image={HOME_IMAGES.salaryExamples}
+        alt="Esempi di calcolo stipendio lordo netto"
+        variant="background"
+        className={styles.mediaStage}
+        imageClassName={styles.mediaImage}
+        overlayClassName={styles.mediaOverlay}
+      >
+        <div className="container">
+          <FadeIn className={styles.header}>
+            <span className="section-label">Esempi Pratici</span>
+            <Heading level={2}>Esempi Di Calcolo Dello Stipendio Lordo-Netto</Heading>
+            <p>
+              Gli esempi aiutano a comprendere il concetto di calcolo dello stipendio
+              lordo-netto. Sebbene i risultati finali possano variare leggermente a seconda
+              della regione, dei contratti di lavoro e delle detrazioni fiscali, ecco alcuni
+              esempi:
+            </p>
+          </FadeIn>
 
-        <div className={styles.honeycomb} role="list">
-          {EXAMPLES.map((example, index) => (
-            <FadeIn
-              key={example.title}
-              delay={index * 0.07}
-              className={styles.hexCell}
-            >
-              <article className={styles.hexCard} role="listitem">
-                <div className={styles.hexBorder}>
-                  <div className={styles.hexInner}>
-                    <span className={styles.amount}>{example.amount}</span>
-                    <h3>{toHeadingCase(example.title)}</h3>
-                    <p>{example.description}</p>
+          <div className={styles.honeycomb} role="list">
+            {EXAMPLES.map((example, index) => (
+              <FadeIn
+                key={example.title}
+                delay={index * 0.07}
+                className={styles.hexCell}
+              >
+                <article className={styles.hexCard} role="listitem">
+                  <div className={styles.hexBorder}>
+                    <div className={styles.hexInner}>
+                      <span className={styles.amount}>{example.amount}</span>
+                      <h3>{toHeadingCase(example.title)}</h3>
+                      <p>{example.description}</p>
+                    </div>
                   </div>
-                </div>
-              </article>
-            </FadeIn>
-          ))}
+                </article>
+              </FadeIn>
+            ))}
+          </div>
         </div>
-      </div>
+      </SectionMediaLayout>
     </section>
   );
 }

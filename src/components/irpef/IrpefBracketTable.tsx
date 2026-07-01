@@ -16,7 +16,7 @@ export function IrpefBracketTable({
 }: IrpefBracketTableProps) {
   return (
     <div className={`${styles.wrap} ${variant === "compact" ? styles.wrapCompact : ""}`}>
-      <table className={styles.table}>
+      <table className={`${styles.table} ${styles.tableBracket}`}>
         <thead>
           <tr>
             <th>{incomeHeader}</th>

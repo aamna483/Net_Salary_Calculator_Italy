@@ -34,4 +34,5 @@ export const breakdownColors = {
   irpef: verdeTrust.irpef,
   inps: verdeTrust.inps,
   local: verdeTrust.localTax,
+  benefit: "#4FD9A8",
 } as const;

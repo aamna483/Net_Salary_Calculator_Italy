@@ -37,7 +37,7 @@ export function Hero() {
   return (
     <section className={styles.hero}>
       <div className={styles.heroBackdrop} aria-hidden>
-        <div className={styles.heroArt}>
+        <div className={styles.heroMediaPanel}>
           <Image
             className={styles.heroImage}
             src="/images/hero-background-wide.webp"
@@ -46,8 +46,8 @@ export function Hero() {
             priority
             sizes="100vw"
           />
-          <div className={styles.heroGradient} />
-          <div className={styles.heroOverlay} />
+          <div className={styles.heroOverlayBase} />
+          <div className={styles.heroOverlayVignette} />
         </div>
       </div>
 

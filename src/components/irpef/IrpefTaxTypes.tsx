@@ -10,11 +10,11 @@ import {
   Users,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import { toHeadingCase } from "@/lib/heading-case";
 import { IRPEF_TAX_TYPES } from "@/lib/irpef-page-data";
 import { IRPEF_IMAGES } from "@/lib/irpef-images";
 import { IrpefSectionHeader } from "./IrpefSectionHeader";
-import { IrpefVisualStrip } from "./IrpefVisualStrip";
 import pageStyles from "./irpef-page.module.css";
 import styles from "./IrpefTaxTypes.module.css";
 
@@ -29,19 +29,23 @@ const ICON_MAP: Record<(typeof IRPEF_TAX_TYPES)[number]["icon"], LucideIcon> = {
 
 export function IrpefTaxTypes() {
   return (
-    <section id="tipologie-tasse" className={`section ${styles.section} ${pageStyles.sectionPattern}`}>
-      <div className="container">
-        <IrpefSectionHeader
-          label="Panoramica Fiscale"
-          title="Tipologie Di Tasse in Italia"
-          description="In Italia, le imposte si applicano a persone fisiche, imprenditori e investitori. Le principali tipologie di imposte in Italia sono le seguenti:"
-        />
+    <section id="tipologie-tasse" className={`section ${styles.section}`}>
+      <SectionMediaLayout
+        image={IRPEF_IMAGES.taxTypes}
+        alt="Tipologie di tasse in Italia"
+        variant="background"
+        className={styles.mediaStage}
+        imageClassName={styles.mediaImage}
+        overlayClassName={styles.mediaOverlay}
+      >
+        <div className="container">
+          <IrpefSectionHeader
+            label="Panoramica Fiscale"
+            title="Tipologie Di Tasse in Italia"
+            description="In Italia, le imposte si applicano a persone fisiche, imprenditori e investitori. Le principali tipologie di imposte in Italia sono le seguenti:"
+          />
 
-        <FadeIn>
-          <IrpefVisualStrip image={IRPEF_IMAGES.taxTypes} alt="Tipologie di tasse in Italia" />
-        </FadeIn>
-
-        <div className={styles.grid}>
+          <div className={styles.grid}>
           {IRPEF_TAX_TYPES.map((item, i) => {
             const Icon = ICON_MAP[item.icon];
             return (
@@ -58,8 +62,9 @@ export function IrpefTaxTypes() {
               </FadeIn>
             );
           })}
+          </div>
         </div>
-      </div>
+      </SectionMediaLayout>
     </section>
   );
 }

@@ -35,13 +35,57 @@
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.04em;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
 }
 
 .stepCard {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 56px;
   padding: 18px 22px;
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    background 0.28s ease;
+}
+
+.stepCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgba(14, 159, 110, 0.09) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.timelineItem:hover .stepMarker {
+  transform: scale(1.06);
+  box-shadow: 0 14px 34px rgba(11, 122, 94, 0.34);
+}
+
+.timelineItem:hover .stepCard {
+  transform: translateX(6px);
+  border-color: rgba(14, 159, 110, 0.3);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(236, 249, 243, 0.96) 100%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 20px 48px rgba(15, 30, 26, 0.11),
+    0 0 0 1px rgba(14, 159, 110, 0.08);
+}
+
+.timelineItem:hover .stepCard::before {
+  opacity: 1;
 }
 
 .stepCard h3 {
@@ -51,6 +95,11 @@
   letter-spacing: -0.01em;
   line-height: 1.4;
   color: var(--color-text);
+  transition: color 0.28s ease;
+}
+
+.timelineItem:hover .stepCard h3 {
+  color: #0b7a5e;
 }
 
 .ctaPanel {
@@ -72,5 +121,23 @@
   .stepMarker {
     width: 48px;
     height: 48px;
+  }
+
+  .timelineItem:hover .stepCard {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepMarker,
+  .stepCard,
+  .stepCard h3,
+  .stepCard::before {
+    transition: none;
+  }
+
+  .timelineItem:hover .stepMarker,
+  .timelineItem:hover .stepCard {
+    transform: none;
   }
 }

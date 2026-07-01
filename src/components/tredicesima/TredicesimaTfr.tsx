@@ -1,7 +1,7 @@
 "use client";
 
 import { Heading } from "@/components/ui/Heading";
-import { FileText, PiggyBank, TrendingUp } from "lucide-react";
+import { FileText } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import {
   TFR_CALC_STEPS,
@@ -13,38 +13,35 @@ import styles from "./TredicesimaTfr.module.css";
 
 export function TredicesimaTfr() {
   return (
-    <section id="tfr" className={styles.section}>
+    <section id="tfr" className={`section ${styles.section}`}>
       <div className="container">
-        <FadeIn className={styles.block}>
+        <FadeIn className={styles.intro}>
           <span className="section-label">Fine rapporto</span>
           <Heading level={2}>Che Cos&apos;è il TFR (indennità di fine rapporto)?</Heading>
           <p>
-            Il TFR è un&apos;indennità di fine rapporto che matura durante tutto il rapporto
-            di lavoro e viene corrisposta per intero al termine dello stesso. Sia che il
+            TFR è un&apos;indennità di fine rapporto che matura durante tutto il rapporto di
+            lavoro e viene corrisposta per intero al termine dello stesso. Sia che il
             dipendente si dimetta o venga licenziato, ha generalmente diritto a ricevere
-            l&apos;indennità accumulata.
+            l&apos;indennità accumulata. TFR quantità.
           </p>
           <p>
             Lo scopo del TFR è fornire supporto finanziario alla fine del rapporto di lavoro.
-            Si tratta di un reddito separato dal tuo stipendio mensile che ti viene pagato.
-            I dipendenti possono scegliere di mantenere il loro TFR in azienda o trasferirlo
-            a un fondo pensione TFR come parte di un piano di pensione integrativa. La scelta
-            può influenzare i benefici futuri, la tassazione e i rendimenti degli investimenti.
-            La liquidazione del TFR, ovvero il pagamento finale, avviene in caso di dimissioni,
+            Si tratta di un reddito separato dal tuo stipendio mensile che ti viene pagato. I
+            dipendenti possono scegliere di mantenere il loro TFR in azienda o trasferirlo a
+            un Fondo pensione TFR come parte di un pensione integrativa piano. La scelta può
+            influenzare i benefici futuri, la tassazione e i rendimenti degli investimenti. La
+            liquidazione del TFR, ovvero il pagamento finale, avviene in caso di dimissioni,
             licenziamento o pensionamento.
           </p>
         </FadeIn>
-      </div>
 
-      <div className={styles.stripAlt}>
-        <div className="container">
-          <div id="calcolo-tfr">
-            <FadeIn delay={0.06} className={styles.block}>
+        <div className={styles.panels}>
+          <FadeIn className={styles.panel}>
             <Heading level={2}>Calcolo del TFR</Heading>
             <p>
-              Il calcolo del TFR viene effettuato utilizzando lo stipendio lordo e viene
+              IL Calcolo del TFR viene calcolato utilizzando lo stipendio lordo e viene
               raccolto anno dopo anno fino alla fine del rapporto di lavoro. Lo standard
-              formula TFR è:
+              Formula TFR è:
             </p>
             <div className={styles.formulaCard}>
               <span className={styles.formulaLabel}>{TFR_FORMULA.label}</span>
@@ -66,37 +63,27 @@ export function TredicesimaTfr() {
               <p>{TFR_EXAMPLE.outcome}</p>
             </div>
           </FadeIn>
-          </div>
-        </div>
-      </div>
 
-      <div className="container">
-        <div id="come-calcolare-tfr">
-          <FadeIn delay={0.1} className={styles.block}>
-          <Heading level={2}>Come viene calcolato il TFR</Heading>
-          <p>
-            Per determinare il saldo totale del TFR, i datori di lavoro generalmente seguono
-            questi passaggi:
-          </p>
-          <ol className={styles.steps}>
-            {TFR_CALC_STEPS.map((step, index) => (
-              <li key={step}>
-                <span className={styles.stepNum}>{index + 1}</span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
-        </FadeIn>
-        </div>
-      </div>
+          <FadeIn delay={0.06} className={styles.panel}>
+            <Heading level={2}>Come viene calcolato il TFR</Heading>
+            <p>
+              Per determinare il saldo totale del TFR, i datori di lavoro generalmente seguono
+              questi passaggi:
+            </p>
+            <ol className={styles.steps}>
+              {TFR_CALC_STEPS.map((step, index) => (
+                <li key={step}>
+                  <span className={styles.stepNum}>{index + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </FadeIn>
 
-      <div className={styles.stripAlt}>
-        <div className="container">
-          <div id="busta-paga-tfr">
-            <FadeIn delay={0.14} className={styles.block}>
+          <FadeIn delay={0.1} className={styles.panel}>
             <Heading level={2}>Esempio Di Busta Paga TFR</Heading>
             <p>
-              Comprendere un esempio di busta paga TFR può aiutare i dipendenti a verificare
+              Comprendere un Esempio di busta paga TFR può aiutare i dipendenti a verificare
               che la loro indennità di fine rapporto maturata venga calcolata correttamente.
             </p>
             <p>Una busta paga può includere:</p>
@@ -108,21 +95,14 @@ export function TredicesimaTfr() {
                 </li>
               ))}
             </ul>
-            <div className={styles.noteCard}>
-              <TrendingUp size={22} strokeWidth={1.75} aria-hidden />
-              <p>
-                Molti dipendenti esaminano il TFR mensile sulla busta paga per monitorare la
-                crescita nel tempo del loro diritto alla liquidazione. La rivalutazione del
-                TFR viene calcolata utilizzando un tasso fisso dell&apos;1,5% più il 75%
-                dell&apos;aumento dell&apos;indice del costo della vita ISTAT, che protegge
-                l&apos;importo maturato dall&apos;inflazione.
-              </p>
-            </div>
-            <div className={styles.iconBadge} aria-hidden>
-              <PiggyBank size={28} strokeWidth={1.5} />
-            </div>
+            <p>
+              Molti dipendenti esaminano il TFR mensile sulla busta paga sezione per
+              monitorare la crescita nel tempo del loro diritto alla liquidazione. La
+              rivalutazione del TFR viene calcolata utilizzando un tasso fisso dell&apos;1,5%
+              più il 75% dell&apos;aumento dell&apos;indice del costo della vita ISTAT, che
+              protegge l&apos;importo maturato dall&apos;inflazione.
+            </p>
           </FadeIn>
-          </div>
         </div>
       </div>
     </section>

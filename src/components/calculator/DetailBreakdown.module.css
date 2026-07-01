@@ -7,22 +7,39 @@
 }
 
 .header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
   padding: 20px 24px;
-  background: linear-gradient(135deg, var(--color-net-tint) 0%, rgba(255, 255, 255, 0.9) 100%);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--border);
 }
 
-.header h4 {
+.headerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-net-tint);
+  color: var(--color-irpef);
+  flex-shrink: 0;
+}
+
+.headerTitle {
+  margin: 0 0 4px;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-  margin-bottom: 4px;
 }
 
 .header p {
   font-size: 13px;
   max-width: none;
   margin: 0;
+  color: var(--text-secondary);
 }
 
 .table {
@@ -87,11 +104,11 @@
 }
 
 .deduction .value {
-  color: var(--error);
+  color: #dc2626;
 }
 
 .benefit .value {
-  color: var(--secondary);
+  color: #0b7a5e;
 }
 
 .base .value {
@@ -99,17 +116,21 @@
 }
 
 .total {
-  background: linear-gradient(135deg, rgba(82, 181, 170, 0.12) 0%, rgba(46, 139, 130, 0.08) 100%);
+  background: linear-gradient(135deg, #0f1e1a 0%, #0b7a5e 100%);
+}
+
+.total .label,
+.total .value {
+  color: #fff;
+  font-weight: 700;
 }
 
 .total .label {
-  font-weight: 700;
   font-size: 15px;
 }
 
 .total .value {
   font-size: 18px;
-  color: var(--secondary);
 }
 
 .note {

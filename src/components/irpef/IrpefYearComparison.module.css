@@ -65,13 +65,16 @@
   letter-spacing: -0.02em;
   line-height: 1.3;
   color: var(--color-text);
+  text-align: center;
 }
 
 .intro {
-  margin: 0 0 24px;
+  margin: 0 auto 24px;
+  max-width: 720px;
   font-size: 15px;
   line-height: 1.72;
   color: var(--color-text-secondary);
+  text-align: center;
 }
 
 .progressiveBlock {
@@ -105,5 +108,10 @@
   .panel {
     padding: 22px 18px;
     border-radius: 18px;
+  }
+
+  .panelTitle,
+  .intro {
+    text-align: left;
   }
 }

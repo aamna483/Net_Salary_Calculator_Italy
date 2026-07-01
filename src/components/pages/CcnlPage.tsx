@@ -52,16 +52,6 @@ const CcnlComparison = dynamic(
   { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
 );
 
-const CcnlBenefits = dynamic(
-  () => import("@/components/ccnl/CcnlBenefits").then((m) => m.CcnlBenefits),
-  { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
-);
-
-const CcnlCalculatorCta = dynamic(
-  () => import("@/components/ccnl/CcnlCalculatorCta").then((m) => m.CcnlCalculatorCta),
-  { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
-);
-
 const CcnlFAQ = dynamic(
   () => import("@/components/ccnl/CcnlFAQ").then((m) => m.CcnlFAQ),
   { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
@@ -82,8 +72,6 @@ export function CcnlPage() {
         <CcnlExtraPayments />
         <CcnlApprenticeship />
         <CcnlComparison />
-        <CcnlBenefits />
-        <CcnlCalculatorCta />
         <CcnlFAQ />
       </main>
       <Footer />

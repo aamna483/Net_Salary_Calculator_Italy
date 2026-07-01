@@ -19,10 +19,26 @@
   font-size: 15px;
 }
 
+.tableBracket {
+  table-layout: fixed;
+}
+
+.tableBracket th:first-child,
+.tableBracket td:first-child {
+  width: 68%;
+}
+
+.tableBracket th:last-child,
+.tableBracket td:last-child {
+  width: 32%;
+  white-space: nowrap;
+}
+
 .table th,
 .table td {
   padding: 16px 22px;
   text-align: left;
+  vertical-align: middle;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -50,6 +66,11 @@
 .table td {
   color: var(--color-text);
   line-height: 1.55;
+}
+
+.tableBracket th:last-child,
+.tableBracket td:last-child {
+  text-align: right;
 }
 
 .rateBadge {
@@ -80,6 +101,11 @@
   .wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .tableBracket th:last-child,
+  .tableBracket td:last-child {
+    white-space: normal;
   }
 
   .table th,

@@ -253,31 +253,6 @@ export const CCNL_EXTRA_MONTHLY_PAYMENTS = [
   },
 ] as const;
 
-export const CCNL_HERO_STATS = [
-  { label: "Livelli", value: "1–7", sub: "inquadramento" },
-  { label: "Mensilità", value: "13", sub: "standard commercio" },
-  { label: "Aggiornamento", value: "2026", sub: "tabelle indicative" },
-] as const;
-
-export const CCNL_BENEFITS = [
-  {
-    title: "EDR / Superminimo",
-    text: "Elemento distinto retribuzione che integra il minimo tabellare in base a politiche aziendali e anzianità.",
-  },
-  {
-    title: "Welfare aziendale",
-    text: "Buoni pasto, fringe benefit, rimborsi e piattaforme welfare concordate a livello contrattuale o aziendale.",
-  },
-  {
-    title: "Premi di risultato",
-    text: "Componenti variabili legate a obiettivi individuali o aziendali, con trattamento fiscale dedicato.",
-  },
-  {
-    title: "Formazione e crescita",
-    text: "Percorsi di upskilling, apprendistato professionalizzante e avanzamenti di livello previsti dal CCNL.",
-  },
-] as const;
-
 export const CCNL_APPRENTICESHIP_ROWS = [
   { period: "1°–2° anno", rate: "80% del minimo", inps: "5,84%" },
   { period: "3° anno", rate: "90% del minimo", inps: "5,84%" },

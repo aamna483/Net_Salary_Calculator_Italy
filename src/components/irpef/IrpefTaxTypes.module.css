@@ -1,6 +1,26 @@
 .section {
+  padding: 0;
   background: var(--color-bg);
   position: relative;
+}
+
+.mediaStage {
+  min-height: clamp(520px, 65vw, 720px);
+}
+
+.mediaImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.mediaOverlay {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(251, 250, 247, 0.72) 32%,
+    rgba(255, 255, 255, 0.55) 58%,
+    rgba(251, 250, 247, 0.88) 100%
+  );
 }
 
 .grid {

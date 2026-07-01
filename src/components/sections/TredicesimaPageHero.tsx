@@ -1,23 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Heading } from "@/components/ui/Heading";
-import { BUSTA_PAGA_PAGE_SLUG, HOME_SLUG } from "@/lib/constants";
-import { TREDICESIMA_HERO_STATS } from "@/lib/tredicesima-page-data";
+import { BUSTA_PAGA_PAGE_SLUG } from "@/lib/constants";
+import grid from "./pageHeroGrid.module.css";
 import styles from "./TredicesimaPageHero.module.css";
 
 export function TredicesimaPageHero() {
   return (
     <section className={styles.hero}>
-      <div className={styles.heroBackdrop} aria-hidden>
-        <div className={styles.heroGlow} />
+      <div className={grid.backdrop} aria-hidden>
+        <div className={grid.mesh} />
+        <div className={grid.glow} />
+        <div className={grid.vignette} />
       </div>
 
       <div className="container">
         <FadeIn direction="none" className={styles.inner}>
-          <span className={styles.yearBadge}>Guida aggiornata 2026</span>
           <Heading level={1} className={styles.headline}>Cos&apos;è La Tredicesima?</Heading>
 
           <div className={styles.copy}>
@@ -41,26 +41,6 @@ export function TredicesimaPageHero() {
               lavorato, il che significa che l&apos;importo finale dipende dal periodo di
               impiego e dalla retribuzione lorda del dipendente.
             </p>
-          </div>
-
-          <div className={styles.statRow}>
-            {TREDICESIMA_HERO_STATS.map((stat) => (
-              <div key={stat.label} className={styles.statCard}>
-                <span className={styles.statValue}>{stat.value}</span>
-                <span className={styles.statLabel}>{stat.label}</span>
-                <span className={styles.statSub}>{stat.sub}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className={styles.actions}>
-            <Link href="#diritto-tredicesima" className={styles.primaryBtn}>
-              Chi ha diritto
-              <ArrowRight size={18} aria-hidden />
-            </Link>
-            <Link href={`${HOME_SLUG}#calculator`} className={styles.secondaryBtn}>
-              Calcola stipendio netto
-            </Link>
           </div>
         </FadeIn>
       </div>

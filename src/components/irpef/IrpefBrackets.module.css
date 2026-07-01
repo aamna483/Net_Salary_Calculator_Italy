@@ -7,6 +7,127 @@
   background: var(--color-bg);
 }
 
+.section2026 {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    165deg,
+    #e3f3ec 0%,
+    #f0f9f5 38%,
+    #fbfaf7 72%,
+    #ffffff 100%
+  );
+}
+
+.section2026::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 12% 18%, rgba(14, 159, 110, 0.16) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 40% at 88% 82%, rgba(11, 122, 94, 0.12) 0%, transparent 55%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.55) 0%, transparent 42%);
+}
+
+.section2026 > .container {
+  position: relative;
+  z-index: 1;
+}
+
 .progressiveShell {
   margin-top: 24px;
+}
+
+.cardsColumn {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.cardItem {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.cardPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.cardPanel .tableBlock {
+  width: 100%;
+  align-self: stretch;
+}
+
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sectionBody > * {
+  width: 100%;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 400px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: stretch;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.visual {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.visualFrame {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(14, 159, 110, 0.14);
+  background: var(--color-surface-subtle);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 24px 64px rgba(15, 30, 26, 0.1);
+}
+
+.visualImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.content {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .visualFrame {
+    min-height: 260px;
+    aspect-ratio: 16 / 10;
+    height: auto;
+    flex: none;
+  }
 }

@@ -2,9 +2,7 @@
 
 import { FadeIn } from "@/components/ui/FadeIn";
 import { IRPEF_BRACKETS_2024 } from "@/lib/irpef-page-data";
-import { IRPEF_IMAGES } from "@/lib/irpef-images";
 import { IrpefSectionHeader } from "./IrpefSectionHeader";
-import { IrpefSectionBanner } from "./IrpefSectionBanner";
 import { IrpefBracketTable } from "./IrpefBracketTable";
 import pageStyles from "./irpef-page.module.css";
 import styles from "./IrpefBrackets.module.css";
@@ -12,19 +10,18 @@ import styles from "./IrpefBrackets.module.css";
 export function IrpefBrackets2024() {
   return (
     <section id="scaglioni-2024" className={`section ${styles.section} ${pageStyles.sectionPattern}`}>
-      <div className="container">
+      <div className={`container ${styles.sectionBody}`}>
         <IrpefSectionHeader
           label="Riforma 2024"
           title="Tariffe e Fasce Di Reddito IRPEF per il 2024"
           description="Nell'anno 2024, il governo ha attuato riforme secondo il decreto legge n. 216, progettato per ridurre la complessità e creare una struttura più raffinata per l'imponibile fiscale in Italia."
         />
 
-        <FadeIn className={pageStyles.contentShellNarrow}>
-          <div
-            className={`${pageStyles.contentPanel} ${pageStyles.panelWithBanner} ${pageStyles.proseBlock}`}
-          >
-            <IrpefSectionBanner image={IRPEF_IMAGES.brackets} alt="Scaglioni IRPEF 2024" />
-            <div className={pageStyles.panelBody}>
+        <div className={styles.cardsColumn}>
+          <FadeIn className={styles.cardItem}>
+            <div
+              className={`${pageStyles.contentPanel} ${pageStyles.contentPanelCentered} ${pageStyles.proseBlock} ${styles.cardPanel}`}
+            >
               <p>Le aliquote IRPEF 2024 erano le seguenti:</p>
               <div className={pageStyles.tableBlock}>
                 <IrpefBracketTable rows={IRPEF_BRACKETS_2024} />
@@ -36,8 +33,8 @@ export function IrpefBrackets2024() {
                 fiscali in Italia, in particolare quelle appartenenti alla fascia di reddito media.
               </p>
             </div>
-          </div>
-        </FadeIn>
+          </FadeIn>
+        </div>
       </div>
     </section>
   );

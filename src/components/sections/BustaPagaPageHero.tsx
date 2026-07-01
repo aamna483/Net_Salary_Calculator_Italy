@@ -1,23 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Heading } from "@/components/ui/Heading";
 import { HOME_SLUG } from "@/lib/constants";
-import { BUSTA_PAGA_HERO_STATS } from "@/lib/busta-paga-page-data";
+import grid from "./pageHeroGrid.module.css";
 import styles from "./BustaPagaPageHero.module.css";
 
 export function BustaPagaPageHero() {
   return (
     <section className={styles.hero}>
-      <div className={styles.heroBackdrop} aria-hidden>
-        <div className={styles.heroGlow} />
+      <div className={grid.backdrop} aria-hidden>
+        <div className={grid.mesh} />
+        <div className={grid.glow} />
+        <div className={grid.vignette} />
       </div>
 
       <div className="container">
         <FadeIn direction="none" className={styles.inner}>
-          <span className={styles.yearBadge}>Guida aggiornata 2026</span>
           <Heading level={1} className={styles.headline}>
             Come Leggere Busta Paga: Comprendere Stipendio, Detrazioni E Codici Fiscali
           </Heading>
@@ -51,26 +51,6 @@ export function BustaPagaPageHero() {
               paese, alcune detrazioni e voci fiscali possono differire a seconda del datore di
               lavoro e delle leggi fiscali locali.
             </p>
-          </div>
-
-          <div className={styles.statRow}>
-            {BUSTA_PAGA_HERO_STATS.map((stat) => (
-              <div key={stat.label} className={styles.statCard}>
-                <span className={styles.statValue}>{stat.value}</span>
-                <span className={styles.statLabel}>{stat.label}</span>
-                <span className={styles.statSub}>{stat.sub}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className={styles.actions}>
-            <Link href="#cos-e-busta-paga" className={styles.primaryBtn}>
-              Cos&apos;è la busta paga
-              <ArrowRight size={18} aria-hidden />
-            </Link>
-            <Link href={`${HOME_SLUG}#calculator`} className={styles.secondaryBtn}>
-              Calcola stipendio netto
-            </Link>
           </div>
         </FadeIn>
       </div>

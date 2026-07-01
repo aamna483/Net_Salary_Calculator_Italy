@@ -1,9 +1,3 @@
-export const BUSTA_PAGA_HERO_STATS = [
-  { label: "Lordo vs netto", value: "2 livelli", sub: "retribuzione" },
-  { label: "Detrazioni", value: "IRPEF", sub: "e contributi" },
-  { label: "Voci", value: "CCNL", sub: "e codici fiscali" },
-] as const;
-
 export const BUSTA_PAGA_REQUIRED_SECTIONS = [
   {
     number: 1,

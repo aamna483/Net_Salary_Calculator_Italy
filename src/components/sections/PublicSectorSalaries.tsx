@@ -2,9 +2,11 @@
 
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import type { CSSProperties } from "react";
 import { Building2, GraduationCap, Stethoscope } from "lucide-react";
 import { toHeadingCase } from "@/lib/heading-case";
+import { HOME_IMAGES } from "@/lib/home-images";
 import styles from "./PublicSectorSalaries.module.css";
 
 const TOPICS = [
@@ -37,20 +39,28 @@ const TOPICS = [
 export function PublicSectorSalaries() {
   return (
     <section id="public-sector" className={`section ${styles.section}`}>
-      <div className="container">
-        <FadeIn className={styles.header}>
-          <span className="section-label">Settore Pubblico</span>
-          <Heading level={2}>Stipendio Dell&apos;Amministrazione Pubblica (PA)</Heading>
-          <p>
-            I dipendenti che lavorano nel settore della Pubblica Amministrazione (PA) in
-            Italia: le retribuzioni sono generalmente calcolate in base a contratti
-            collettivi nazionali e tabelle salariali pubbliche. Tali retribuzioni possono
-            variare a seconda dell&apos;istituzione, della categoria professionale,
-            dell&apos;anzianità e della posizione lavorativa.
-          </p>
-        </FadeIn>
+      <SectionMediaLayout
+        image={HOME_IMAGES.publicSector}
+        alt="Stipendi nel settore pubblico italiano"
+        variant="background"
+        className={styles.mediaStage}
+        imageClassName={styles.mediaImage}
+        overlayClassName={styles.mediaOverlay}
+      >
+        <div className="container">
+          <FadeIn className={styles.header}>
+            <span className="section-label">Settore Pubblico</span>
+            <Heading level={2}>Stipendio Dell&apos;Amministrazione Pubblica (PA)</Heading>
+            <p>
+              I dipendenti che lavorano nel settore della Pubblica Amministrazione (PA) in
+              Italia: le retribuzioni sono generalmente calcolate in base a contratti
+              collettivi nazionali e tabelle salariali pubbliche. Tali retribuzioni possono
+              variare a seconda dell&apos;istituzione, della categoria professionale,
+              dell&apos;anzianità e della posizione lavorativa.
+            </p>
+          </FadeIn>
 
-        <div className={styles.grid}>
+          <div className={styles.grid}>
           {TOPICS.map((topic, index) => {
             const Icon = topic.icon;
             return (
@@ -77,7 +87,8 @@ export function PublicSectorSalaries() {
             );
           })}
         </div>
-      </div>
+        </div>
+      </SectionMediaLayout>
     </section>
   );
 }

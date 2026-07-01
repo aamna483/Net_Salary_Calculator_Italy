@@ -3,8 +3,10 @@
 import { Heading } from "@/components/ui/Heading";
 import { Clock, Heart, Palmtree, PiggyBank } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import { toHeadingCase } from "@/lib/heading-case";
 import { BUSTA_PAGA_TERMS } from "@/lib/busta-paga-page-data";
+import { BUSTA_PAGA_IMAGES } from "@/lib/busta-paga-images";
 import styles from "./BustaPagaTerms.module.css";
 
 const TERM_ICONS = [Clock, Palmtree, PiggyBank, Heart] as const;
@@ -12,18 +14,26 @@ const TERM_ICONS = [Clock, Palmtree, PiggyBank, Heart] as const;
 export function BustaPagaTerms() {
   return (
     <section id="termini-busta-paga" className={`section ${styles.section}`}>
-      <div className="container">
-        <FadeIn className={styles.header}>
-          <span className="section-label">Glossario</span>
-          <Heading level={2}>Termini Importanti Che Potresti Trovare Su Una Busta Paga</Heading>
-          <p>
-            Sul tuo assegno o stipendio sono riportati altri termini che dovresti conoscere.
-            Avendo una conoscenza adeguata di questi termini, potrai interpretare meglio il tuo
-            stipendio.
-          </p>
-        </FadeIn>
+      <SectionMediaLayout
+        image={BUSTA_PAGA_IMAGES.terms}
+        alt="Termini comuni sulla busta paga italiana"
+        variant="background"
+        className={styles.mediaStage}
+        imageClassName={styles.mediaImage}
+        overlayClassName={styles.mediaOverlay}
+      >
+        <div className="container">
+          <FadeIn className={styles.header}>
+            <span className="section-label">Glossario</span>
+            <Heading level={2}>Termini Importanti Che Potresti Trovare Su Una Busta Paga</Heading>
+            <p>
+              Sul tuo assegno o stipendio sono riportati altri termini che dovresti conoscere.
+              Avendo una conoscenza adeguata di questi termini, potrai interpretare meglio il tuo
+              stipendio.
+            </p>
+          </FadeIn>
 
-        <div className={styles.grid}>
+          <div className={styles.grid}>
           {BUSTA_PAGA_TERMS.map((term, index) => {
             const Icon = TERM_ICONS[index];
             return (
@@ -41,7 +51,8 @@ export function BustaPagaTerms() {
             );
           })}
         </div>
-      </div>
+        </div>
+      </SectionMediaLayout>
     </section>
   );
 }

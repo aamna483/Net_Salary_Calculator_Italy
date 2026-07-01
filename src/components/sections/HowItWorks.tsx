@@ -1,8 +1,10 @@
 "use client";
 
 import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import { Heading } from "@/components/ui/Heading";
 import { StepProcess } from "@/components/sections/StepProcess";
+import { HOME_IMAGES } from "@/lib/home-images";
 import styles from "./HowItWorks.module.css";
 
 export function HowItWorks() {
@@ -14,7 +16,15 @@ export function HowItWorks() {
         <div className={styles.dotGrid} />
       </div>
 
-      <div className="container">
+      <SectionMediaLayout
+        image={HOME_IMAGES.howItWorks}
+        alt="Come utilizzare il calcolatore dello stipendio netto"
+        variant="background"
+        className={styles.mediaStage}
+        imageClassName={styles.mediaImage}
+        overlayClassName={styles.mediaOverlay}
+      >
+        <div className="container">
         <FadeIn>
           <div className={styles.infographic}>
           <StepProcess
@@ -35,7 +45,8 @@ export function HowItWorks() {
           />
           </div>
         </FadeIn>
-      </div>
+        </div>
+      </SectionMediaLayout>
     </section>
   );
 }

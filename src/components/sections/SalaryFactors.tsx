@@ -2,6 +2,7 @@
 
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import type { CSSProperties } from "react";
 import {
   Briefcase,
@@ -12,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { toHeadingCase } from "@/lib/heading-case";
+import { HOME_IMAGES } from "@/lib/home-images";
 import styles from "./SalaryFactors.module.css";
 
 const FACTORS = [
@@ -36,36 +38,26 @@ const CARD_GREENS = [
 export function SalaryFactors() {
   return (
     <section id="salary-factors" className={`section ${styles.section}`}>
-      <div className={styles.backdrop} aria-hidden>
-        <div className={styles.backdropGlow} />
-        <svg
-          className={styles.backdropArc}
-          viewBox="0 0 1200 200"
-          fill="none"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0 120 Q300 20 600 40 T1200 100"
-            stroke="var(--color-irpef)"
-            strokeWidth="1.5"
-            strokeDasharray="8 10"
-            opacity="0.18"
-          />
-        </svg>
-      </div>
+      <SectionMediaLayout
+        image={HOME_IMAGES.salaryFactors}
+        alt="Fattori che influenzano il calcolo dello stipendio netto"
+        variant="background"
+        className={styles.mediaStage}
+        imageClassName={styles.mediaImage}
+        overlayClassName={styles.mediaOverlay}
+      >
+        <div className="container">
+          <FadeIn className={styles.header}>
+            <span className="section-label">Fattori Chiave</span>
+            <Heading level={2}>Fattori Che Influenzano Il Calcolo Dello Stipendio Netto</Heading>
+            <p>
+              È del tutto possibile che anche i dipendenti con lo stesso stipendio lordo
+              ricevano importi netti diversi a seconda della loro situazione. Nel calcolo dello
+              stipendio netto, ecco alcuni fattori da tenere in considerazione.
+            </p>
+          </FadeIn>
 
-      <div className="container">
-        <FadeIn className={styles.header}>
-          <span className="section-label">Fattori Chiave</span>
-          <Heading level={2}>Fattori Che Influenzano Il Calcolo Dello Stipendio Netto</Heading>
-          <p>
-            È del tutto possibile che anche i dipendenti con lo stesso stipendio lordo
-            ricevano importi netti diversi a seconda della loro situazione. Nel calcolo dello
-            stipendio netto, ecco alcuni fattori da tenere in considerazione.
-          </p>
-        </FadeIn>
-
-        <div className={styles.grid} role="list">
+          <div className={styles.grid} role="list">
           {FACTORS.map((factor, index) => {
             const Icon = FACTOR_ICONS[index];
             return (
@@ -93,7 +85,8 @@ export function SalaryFactors() {
             );
           })}
         </div>
-      </div>
+        </div>
+      </SectionMediaLayout>
     </section>
   );
 }

@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { Heading } from "@/components/ui/Heading";
 import type { CSSProperties } from "react";
 import { Coins, PiggyBank, TrendingUp } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { toHeadingCase } from "@/lib/heading-case";
+import { CCNL_IMAGES } from "@/lib/ccnl-images";
 import styles from "./CcnlSalaryComponents.module.css";
 
 const COMPONENTS = [
@@ -37,30 +39,44 @@ export function CcnlSalaryComponents() {
   return (
     <section id="retribuzione-edr-contingenza" className={`section ${styles.section}`}>
       <div className="container">
-        <FadeIn className={styles.header}>
-          <span className="section-label">Componenti retributive</span>
-          <Heading level={2}>Retribuzione Base, EDR e Contingenza</Heading>
-          <p>
-            Diversi fattori contribuiscono al calcolo dello stipendio lordo. Conoscendo questi
-            elementi, è possibile valutare se la retribuzione percepita è corretta o meno.
-          </p>
-        </FadeIn>
+        <div className={styles.layout}>
+          <FadeIn direction="none" className={styles.leftColumn}>
+            <div className={styles.header}>
+              <span className="section-label">Componenti retributive</span>
+              <Heading level={2}>Retribuzione Base, EDR e Contingenza</Heading>
+              <p>
+                Diversi fattori contribuiscono al calcolo dello stipendio lordo. Conoscendo questi
+                elementi, è possibile valutare se la retribuzione percepita è corretta o meno.
+              </p>
+            </div>
 
-        <div className={styles.grid}>
-          {COMPONENTS.map((item, i) => (
-            <FadeIn key={item.title} delay={0.07 * i}>
-              <article
-                className={styles.card}
-                style={{ "--card-accent": item.accent } as CSSProperties}
-              >
-                <div className={styles.icon} aria-hidden>
-                  <item.icon size={24} strokeWidth={1.75} />
-                </div>
-                <h3>{toHeadingCase(item.title)}</h3>
-                <p>{item.text}</p>
-              </article>
-            </FadeIn>
-          ))}
+            <div className={styles.mediaFrame}>
+              <Image
+                src={CCNL_IMAGES.salaryComponents}
+                alt="Retribuzione base, EDR e contingenza CCNL commercio"
+                fill
+                sizes="(max-width: 900px) 100vw, 44vw"
+                className={styles.mediaImage}
+              />
+            </div>
+          </FadeIn>
+
+          <div className={styles.grid}>
+            {COMPONENTS.map((item, i) => (
+              <FadeIn key={item.title} delay={0.07 * i} className={styles.gridItem}>
+                <article
+                  className={styles.card}
+                  style={{ "--card-accent": item.accent } as CSSProperties}
+                >
+                  <div className={styles.icon} aria-hidden>
+                    <item.icon size={24} strokeWidth={1.75} />
+                  </div>
+                  <h3>{toHeadingCase(item.title)}</h3>
+                  <p>{item.text}</p>
+                </article>
+              </FadeIn>
+            ))}
+          </div>
         </div>
       </div>
     </section>

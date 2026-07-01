@@ -1,17 +1,25 @@
 "use client";
 
 import { Heading } from "@/components/ui/Heading";
-import { Hash } from "lucide-react";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import { BUSTA_PAGA_TAX_CODE_ITEMS } from "@/lib/busta-paga-page-data";
+import { BUSTA_PAGA_IMAGES } from "@/lib/busta-paga-images";
 import styles from "./BustaPagaTaxCode.module.css";
 
 export function BustaPagaTaxCode() {
   return (
     <section id="codice-tributario" className={`section ${styles.section}`}>
       <div className="container">
-        <div className={styles.layout}>
-          <FadeIn className={styles.content}>
+        <SectionMediaLayout
+          image={BUSTA_PAGA_IMAGES.taxCode}
+          alt="Codice fiscale e codice tributario in busta paga"
+          variant="split-right"
+          className={styles.mediaSplit}
+          frameClassName={styles.mediaFrame}
+          imageClassName={styles.mediaImage}
+          fadeDirection="none"
+        >
+          <div className={styles.content}>
             <span className="section-label">Codice fiscale</span>
             <Heading level={2}>Cos&apos;è Un Codice Tributario e Come Funziona?</Heading>
             <p>
@@ -35,14 +43,8 @@ export function BustaPagaTaxCode() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </FadeIn>
-
-          <FadeIn delay={0.08} className={styles.media}>
-            <div className={styles.iconCard} aria-hidden>
-              <Hash size={32} strokeWidth={1.5} />
-            </div>
-          </FadeIn>
-        </div>
+          </div>
+        </SectionMediaLayout>
       </div>
     </section>
   );

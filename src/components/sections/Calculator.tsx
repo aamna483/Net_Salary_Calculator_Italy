@@ -20,7 +20,15 @@ import {
   validateSalaryInput,
 } from "@/lib/salary-calculator";
 import { HERO_RAL_PREFILL_KEY } from "@/components/sections/Hero";
+import {
+  formatRalDisplay,
+  grossMonthlyFromRal,
+  parseRalDigits,
+} from "@/lib/ral-input";
+import { formatCurrency } from "@/lib/format";
 import styles from "./Calculator.module.css";
+
+const QUICK_RAL = ["25000", "30000", "35000", "40000", "50000"] as const;
 
 function InfoTip({ text }: { text: string }) {
   return (
@@ -83,12 +91,13 @@ export function CalculatorSection() {
   };
 
   const handleRalInput = (value: string) => {
-    setRalInput(value);
-    const num = parseInt(value.replace(/\D/g, ""), 10);
-    if (!isNaN(num)) {
-      setRal(Math.min(500000, Math.max(0, num)));
-    }
+    const digits = value.replace(/\D/g, "");
+    setRalInput(digits);
+    setRal(parseRalDigits(digits));
   };
+
+  const grossMonthlyPreview = grossMonthlyFromRal(ral, monthlyPayments);
+  const isFormReady = ral > 0 && Boolean(regionId) && Boolean(contractType);
 
   useEffect(() => {
     const prefill = sessionStorage.getItem(HERO_RAL_PREFILL_KEY);
@@ -130,14 +139,15 @@ export function CalculatorSection() {
       const validationError = validateSalaryInput(input);
 
       if (validationError) {
-        if (!showLoading) return;
         setError(validationError);
         setFieldErrors({
           ral: ral <= 0,
           region: !regionId,
           contract: !contractType,
         });
-        setResult(null);
+        if (showLoading || hasCalculated) {
+          setResult(null);
+        }
         return;
       }
 
@@ -145,7 +155,7 @@ export function CalculatorSection() {
       setError(null);
       setResult(calculateNetSalary(input));
     },
-    [buildInput, ral, regionId, contractType]
+    [buildInput, ral, regionId, contractType, hasCalculated]
   );
 
   useEffect(() => {
@@ -154,9 +164,12 @@ export function CalculatorSection() {
   }, [hasCalculated, runCalculation]);
 
   const handleCalculate = async () => {
+    const isRecalc = hasCalculated && result !== null;
     setLoading(true);
-    setResult(null);
-    await new Promise((r) => setTimeout(r, 500));
+    if (!isRecalc) {
+      setResult(null);
+    }
+    await new Promise((r) => setTimeout(r, isRecalc ? 280 : 500));
     runCalculation(true);
     setHasCalculated(true);
     setLoading(false);
@@ -184,7 +197,7 @@ export function CalculatorSection() {
               <div className={styles.field}>
                 <label htmlFor="ral">
                   RAL (Retribuzione annua lorda)
-                  <InfoTip text="La retribuzione annua lorda totale prima di detrazioni e contributi." />
+                  <InfoTip text="Importo annuo lordo del contratto, già comprensivo di mensilità aggiuntive se previste dal CCNL." />
                 </label>
                 <div className={styles.inputWithPrefix}>
                   <span>€</span>
@@ -192,18 +205,37 @@ export function CalculatorSection() {
                     id="ral"
                     type="text"
                     inputMode="numeric"
+                    autoComplete="off"
                     className={fieldErrors.ral ? styles.inputError : ""}
-                    value={ralInput}
+                    value={formatRalDisplay(ralInput)}
                     onChange={(e) => handleRalInput(e.target.value)}
-                    placeholder="es. 30000"
+                    placeholder="es. 30.000"
                   />
                 </div>
+                <div className={styles.quickAmounts} role="group" aria-label="RAL rapide">
+                  {QUICK_RAL.map((amount) => (
+                    <button
+                      key={amount}
+                      type="button"
+                      className={`${styles.quickBtn} ${ralInput === amount ? styles.quickBtnActive : ""}`}
+                      onClick={() => handleRalInput(amount)}
+                    >
+                      €{(Number(amount) / 1000).toFixed(0)}k
+                    </button>
+                  ))}
+                </div>
+                {ral > 0 && (
+                  <p className={styles.fieldHint}>
+                    Lordo mensile stimato: <strong>{formatCurrency(grossMonthlyPreview)}</strong> su{" "}
+                    {monthlyPayments} mensilità
+                  </p>
+                )}
               </div>
 
               <div className={styles.field}>
                 <label>
-                  Mensilità
-                  <InfoTip text="Numero di mensilità previste dal contratto (12, 13 o 14)." />
+                  Mensilità incluse nella RAL
+                  <InfoTip text="Se la RAL include tredicesima o quattordicesima, seleziona 13 o 14. Il netto mensile viene diviso per questo numero." />
                 </label>
                 <div className={styles.segmented} role="group" aria-label="Mensilità">
                   {MONTHLY_PAYMENTS.map((m) => (
@@ -430,18 +462,49 @@ export function CalculatorSection() {
             </div>
 
             <div className={styles.formActions}>
+            {isFormReady && !hasCalculated && (
+              <div className={styles.readyPill}>
+                <span className={styles.readyDot} aria-hidden />
+                Pronto per il calcolo · Regole fiscali 2026
+              </div>
+            )}
+            {hasCalculated && result && !loading && (
+              <p className={styles.recalcHint}>
+                Hai modificato i dati? Premi <strong>Ricalcola</strong> per aggiornare il
+                risultato.
+              </p>
+            )}
             {error && <p className={styles.formError}>{error}</p>}
 
             <button
               type="button"
-              className={styles.calcBtn}
+              className={`${styles.calcBtn} ${hasCalculated ? styles.calcBtnRecalc : ""}`}
               onClick={handleCalculate}
-              disabled={loading}
+              disabled={loading || !isFormReady}
             >
               {loading ? (
                 <>
                   <span className={styles.spinner} />
-                  Calcolo in corso…
+                  {hasCalculated ? "Ricalcolo in corso…" : "Calcolo in corso…"}
+                </>
+              ) : hasCalculated ? (
+                <>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <path
+                      d="M20 12a8 8 0 1 1-2.34-5.66"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M20 4v6h-6"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  Ricalcola stipendio netto
                 </>
               ) : (
                 <>
@@ -457,8 +520,17 @@ export function CalculatorSection() {
 
             {!loading && !result && (
               <p className={styles.formHint}>
-                Seleziona la regione e premi <strong>Calcola stipendio netto</strong> per aprire
-                il pannello risultati con grafici e dettaglio busta paga.
+                {isFormReady ? (
+                  <>
+                    Premi <strong>Calcola stipendio netto</strong> per aprire il pannello risultati
+                    con lordo/netto mensile, grafici e dettaglio busta paga.
+                  </>
+                ) : (
+                  <>
+                    Inserisci RAL valida e seleziona la <strong>regione</strong> per abilitare il
+                    calcolo.
+                  </>
+                )}
               </p>
             )}
           </FadeIn>
@@ -483,6 +555,37 @@ export function CalculatorSection() {
 
           {!loading && result && (
             <FadeIn delay={0.1} className={styles.outputPanel}>
+              <div className={styles.resultsToolbar}>
+                <div className={styles.resultsToolbarText}>
+                  <span className={styles.resultsToolbarLabel}>Risultato</span>
+                  <span className={styles.resultsToolbarMeta}>
+                    {formatCurrency(result.netMonthly)}/mese · {result.regionName}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className={styles.recalcBtn}
+                  onClick={handleCalculate}
+                  disabled={loading || !isFormReady}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <path
+                      d="M20 12a8 8 0 1 1-2.34-5.66"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M20 4v6h-6"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  Ricalcola
+                </button>
+              </div>
               <AdvancedResults breakdown={result} />
             </FadeIn>
           )}

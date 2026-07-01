@@ -2,19 +2,29 @@
 
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import { TREDICESIMA_EXAMPLES } from "@/lib/tredicesima-page-data";
+import { TREDICESIMA_IMAGES } from "@/lib/tredicesima-images";
 import styles from "./TredicesimaExamples.module.css";
 
 export function TredicesimaExamples() {
   return (
     <section id="esempio-tredicesima" className={`section ${styles.section}`}>
-      <div className="container">
-        <FadeIn className={styles.header}>
-          <span className="section-label">Esempio pratico</span>
-          <Heading level={2}>Esempio</Heading>
-        </FadeIn>
+      <SectionMediaLayout
+        image={TREDICESIMA_IMAGES.examples}
+        alt="Esempi di calcolo della tredicesima mensilità"
+        variant="background"
+        className={styles.mediaStage}
+        imageClassName={styles.mediaImage}
+        overlayClassName={styles.mediaOverlay}
+      >
+        <div className="container">
+          <FadeIn className={styles.header}>
+            <span className="section-label">Esempio pratico</span>
+            <Heading level={2}>Esempio</Heading>
+          </FadeIn>
 
-        <div className={styles.grid}>
+          <div className={styles.grid}>
           {TREDICESIMA_EXAMPLES.map((example, index) => (
             <FadeIn
               key={example.id}
@@ -32,7 +42,8 @@ export function TredicesimaExamples() {
             </FadeIn>
           ))}
         </div>
-      </div>
+        </div>
+      </SectionMediaLayout>
     </section>
   );
 }

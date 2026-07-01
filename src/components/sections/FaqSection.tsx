@@ -4,6 +4,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import type { AccordionItem } from "@/components/ui/Accordion";
 import { FaqGrid } from "@/components/ui/FaqGrid";
 import { toHeadingCase } from "@/lib/heading-case";
+import { FAQ_SECTION_TITLE } from "@/lib/faq-data";
 import styles from "./FAQ.module.css";
 
 type FaqSectionProps = {
@@ -12,7 +13,11 @@ type FaqSectionProps = {
   title?: string;
 };
 
-export function FaqSection({ items, id = "faq", title = "Domande frequenti" }: FaqSectionProps) {
+export function FaqSection({
+  items,
+  id = "faq",
+  title = FAQ_SECTION_TITLE,
+}: FaqSectionProps) {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

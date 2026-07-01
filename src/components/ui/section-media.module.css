@@ -1,0 +1,159 @@
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: stretch;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.splitReverse {
+  direction: rtl;
+}
+
+.splitReverse > * {
+  direction: ltr;
+}
+
+.visual {
+  min-width: 0;
+}
+
+.visualFrame {
+  position: relative;
+  height: 100%;
+  min-height: 320px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(14, 159, 110, 0.14);
+  background: var(--color-surface-subtle);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 28px 60px rgba(15, 30, 26, 0.12);
+}
+
+.visualImage {
+  object-fit: contain;
+  object-position: center;
+}
+
+.visualShine {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 20, 18, 0.02) 0%, rgba(7, 20, 18, 0.28) 100%),
+    linear-gradient(135deg, rgba(110, 240, 192, 0.1) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content > * {
+  flex: 1;
+}
+
+.stage {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(24px, 3.5vw, 40px);
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(14, 159, 110, 0.14);
+  box-shadow: 0 24px 64px rgba(15, 30, 26, 0.08);
+}
+
+.stageFullBleed {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  padding: var(--section-padding-y) 0;
+}
+
+/* Ensure full-bleed wins over .stage card shell when both classes apply */
+.stage.stageFullBleed {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  padding: var(--section-padding-y) 0;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.backdropImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.backdropOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 252, 250, 0.86) 45%, rgba(255, 255, 255, 0.94) 100%),
+    radial-gradient(ellipse 70% 55% at 85% 40%, rgba(14, 159, 110, 0.12) 0%, transparent 62%);
+}
+
+.stageContent {
+  position: relative;
+  z-index: 1;
+}
+
+.strip {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto 28px;
+  height: 200px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(14, 159, 110, 0.12);
+  box-shadow: 0 20px 50px rgba(15, 30, 26, 0.08);
+}
+
+.stripImage {
+  object-fit: cover;
+  object-position: center;
+  background: linear-gradient(165deg, #0b5c4a 0%, #096b52 48%, #0f1e1a 100%);
+}
+
+.stripOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 20, 18, 0.45) 0%,
+    rgba(7, 20, 18, 0.12) 50%,
+    rgba(7, 20, 18, 0.4) 100%
+  );
+}
+
+@media (max-width: 900px) {
+  .split,
+  .splitReverse {
+    grid-template-columns: 1fr;
+    direction: ltr;
+  }
+
+  .visualFrame {
+    min-height: 240px;
+  }
+
+  .strip {
+    height: 170px;
+    margin-bottom: 22px;
+  }
+}

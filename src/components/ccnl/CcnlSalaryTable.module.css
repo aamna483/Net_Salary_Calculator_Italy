@@ -1,5 +1,25 @@
 .section {
+  padding: 0;
   background: var(--color-surface);
+}
+
+.mediaStage {
+  min-height: clamp(520px, 65vw, 720px);
+}
+
+.mediaImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.mediaOverlay {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(251, 250, 247, 0.72) 32%,
+    rgba(255, 255, 255, 0.55) 58%,
+    rgba(251, 250, 247, 0.88) 100%
+  );
 }
 
 .header {
@@ -27,6 +47,12 @@
   flex-direction: column;
   gap: 14px;
   text-align: left;
+  padding: 22px 26px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 32px rgba(15, 30, 26, 0.06);
 }
 
 .intro p {
@@ -41,7 +67,16 @@
   font-weight: 700;
 }
 
+.content {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
 .tableWrap {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
   border-radius: 20px;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
@@ -126,7 +161,8 @@
 }
 
 .note {
-  margin: 20px 0 0;
+  max-width: 1040px;
+  margin: 20px auto 0;
   padding: 16px 20px;
   font-size: 14px;
   line-height: 1.7;

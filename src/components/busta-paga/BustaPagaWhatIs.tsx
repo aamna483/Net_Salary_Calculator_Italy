@@ -1,22 +1,24 @@
 "use client";
 
 import { Heading } from "@/components/ui/Heading";
-import { FileText } from "lucide-react";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
+import { BUSTA_PAGA_IMAGES } from "@/lib/busta-paga-images";
 import styles from "./BustaPagaWhatIs.module.css";
 
 export function BustaPagaWhatIs() {
   return (
     <section id="cos-e-busta-paga" className={`section ${styles.section}`}>
       <div className="container">
-        <div className={styles.layout}>
-          <FadeIn className={styles.media}>
-            <div className={styles.iconCard} aria-hidden>
-              <FileText size={32} strokeWidth={1.5} />
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.08} className={styles.content}>
+        <SectionMediaLayout
+          image={BUSTA_PAGA_IMAGES.whatIs}
+          alt="Documento busta paga italiana"
+          variant="split-left"
+          className={styles.mediaSplit}
+          frameClassName={styles.mediaFrame}
+          imageClassName={styles.mediaImage}
+          fadeDirection="none"
+        >
+          <div className={styles.content}>
             <span className="section-label">Definizione</span>
             <Heading level={2}>Che Cosa Si Intende Per Busta Paga?</Heading>
             <p>
@@ -32,8 +34,8 @@ export function BustaPagaWhatIs() {
               vengono fornite ai dipendenti in formato digitale tramite software di gestione
               paghe.
             </p>
-          </FadeIn>
-        </div>
+          </div>
+        </SectionMediaLayout>
       </div>
     </section>
   );

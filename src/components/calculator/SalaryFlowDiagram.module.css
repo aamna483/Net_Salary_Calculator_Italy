@@ -1,0 +1,188 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.canvas {
+  position: relative;
+  padding: 16px 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f4f7f8 0%, #ffffff 100%);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 340px;
+}
+
+.flowBackdrop {
+  fill: rgba(255, 255, 255, 0.72);
+  stroke: rgba(14, 159, 110, 0.14);
+  stroke-width: 1;
+}
+
+.link {
+  opacity: 0;
+  animation: flowReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: filter 0.2s ease;
+  cursor: pointer;
+}
+
+.link:hover {
+  filter: brightness(1.05) saturate(1.08);
+}
+
+.nodeGroup {
+  opacity: 0;
+  animation: nodeReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  cursor: pointer;
+}
+
+.nodeBar {
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 2;
+  filter: drop-shadow(0 4px 12px rgba(15, 30, 26, 0.16));
+  transition: filter 0.2s ease;
+}
+
+.nodeGroup:hover .nodeBar {
+  filter: drop-shadow(0 8px 20px rgba(15, 30, 26, 0.22)) brightness(1.05);
+}
+
+.nodeLabel {
+  fill: var(--color-text);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.linkLabel {
+  fill: var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -110%);
+  min-width: 160px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 30, 26, 0.94);
+  border: 1px solid rgba(126, 245, 204, 0.25);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.tooltip strong {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tooltip span {
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.tooltipPct {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #6ef0c0 !important;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.stepNum {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-net-tint);
+  color: var(--color-irpef);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.step p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.step strong {
+  color: var(--color-text);
+}
+
+@keyframes flowReveal {
+  from {
+    opacity: 0;
+    transform: scaleX(0.96);
+    transform-origin: left center;
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nodeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .canvas {
+    overflow-x: auto;
+  }
+
+  .svg {
+    min-width: 820px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}

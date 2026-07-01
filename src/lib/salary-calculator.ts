@@ -37,6 +37,8 @@ export interface SalaryBreakdown {
   bonus100: number;
   welfareBenefit: number;
   totalDeductions: number;
+  totalBenefits: number;
+  grossMonthly: number;
   netAnnual: number;
   netMonthly: number;
   monthlyPayments: number;
@@ -175,8 +177,13 @@ export function calculateNetSalary(input: SalaryInput): SalaryBreakdown {
 
   const totalTaxes = inps + irpefNetta + regionalTax + municipalTax;
   const totalBenefits = cuneoExempt + bonus100 + welfareBenefit;
-  const netAnnual = ral - totalTaxes + totalBenefits;
-  const netMonthly = netAnnual / monthlyPayments;
+  const netAnnual = Math.round((ral - totalTaxes + totalBenefits) * 100) / 100;
+  const netMonthly =
+    monthlyPayments > 0
+      ? Math.round((netAnnual / monthlyPayments) * 100) / 100
+      : 0;
+  const grossMonthly =
+    monthlyPayments > 0 ? Math.round((ral / monthlyPayments) * 100) / 100 : 0;
 
   return {
     ral,
@@ -194,6 +201,8 @@ export function calculateNetSalary(input: SalaryInput): SalaryBreakdown {
     bonus100,
     welfareBenefit,
     totalDeductions: totalTaxes - totalBenefits,
+    totalBenefits,
+    grossMonthly,
     netAnnual,
     netMonthly,
     monthlyPayments,

@@ -1,37 +1,26 @@
 .section {
+  padding: 0;
   position: relative;
   overflow: hidden;
   background-color: var(--color-bg);
 }
 
-.backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+.mediaStage {
+  min-height: clamp(560px, 72vw, 820px);
 }
 
-.backdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("/images/salary-examples-bg.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  filter: saturate(1.25) contrast(1.08);
-  transform: scale(1.02);
+.mediaImage {
+  object-fit: cover;
+  object-position: center;
 }
 
-.backdropOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+.mediaOverlay {
   background: linear-gradient(
     180deg,
-    rgba(251, 250, 247, 0.28) 0%,
-    rgba(251, 250, 247, 0.12) 45%,
-    rgba(251, 250, 247, 0.22) 100%
+    rgba(251, 250, 247, 0.82) 0%,
+    rgba(251, 250, 247, 0.55) 42%,
+    rgba(251, 250, 247, 0.48) 58%,
+    rgba(251, 250, 247, 0.78) 100%
   );
 }
 

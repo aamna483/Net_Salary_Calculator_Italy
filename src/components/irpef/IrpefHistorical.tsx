@@ -1,6 +1,7 @@
 "use client";
 
 import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import { toHeadingCase } from "@/lib/heading-case";
 import {
   IRPEF_BRACKETS_2022_FIVE,
@@ -9,7 +10,6 @@ import {
 } from "@/lib/irpef-page-data";
 import { IRPEF_IMAGES } from "@/lib/irpef-images";
 import { IrpefSectionHeader } from "./IrpefSectionHeader";
-import { IrpefSectionSplit } from "./IrpefSectionSplit";
 import { IrpefBracketTable } from "./IrpefBracketTable";
 import pageStyles from "./irpef-page.module.css";
 import styles from "./IrpefHistorical.module.css";
@@ -36,19 +36,22 @@ const HISTORICAL_PERIODS = [
 
 export function IrpefHistorical() {
   return (
-    <section id="storico-irpef" className={`section ${styles.section} ${pageStyles.sectionPattern}`}>
-      <div className="container">
-        <IrpefSectionHeader
-          label="Storico"
-          title="Tassi Storici Di IRPEF in Italia"
-          description="Comprendere l'evoluzione di aliquote fiscali fornisce una preziosa panoramica di come le aliquote fiscali italiane si sono sviluppate nel tempo."
-        />
+    <section id="storico-irpef" className={`section ${styles.section}`}>
+      <SectionMediaLayout
+        image={IRPEF_IMAGES.historical}
+        alt="Evoluzione storica degli scaglioni IRPEF in Italia"
+        variant="background"
+        className={styles.mediaStage}
+        imageClassName={styles.mediaImage}
+        overlayClassName={styles.mediaOverlay}
+      >
+        <div className="container">
+          <IrpefSectionHeader
+            label="Storico"
+            title="Tassi Storici Di IRPEF in Italia"
+            description="Comprendere l'evoluzione di aliquote fiscali fornisce una preziosa panoramica di come le aliquote fiscali italiane si sono sviluppate nel tempo."
+          />
 
-        <IrpefSectionSplit
-          image={IRPEF_IMAGES.historical}
-          alt="Storico aliquote IRPEF in Italia"
-          imagePosition="left"
-        >
           <div className={styles.periodStack}>
             {HISTORICAL_PERIODS.map((period, i) => (
               <FadeIn key={period.id} delay={0.05 * i}>
@@ -62,18 +65,20 @@ export function IrpefHistorical() {
                   {"intro" in period && period.intro ? (
                     <p className={styles.periodIntro}>{period.intro}</p>
                   ) : null}
-                  <IrpefBracketTable
-                    rows={period.rows}
-                    incomeHeader="Reddito annuo (€)"
-                    rateHeader="Aliquota fiscale (%)"
-                    variant="compact"
-                  />
+                  <div className={pageStyles.tableBlock}>
+                    <IrpefBracketTable
+                      rows={period.rows}
+                      incomeHeader="Reddito annuo (€)"
+                      rateHeader="Aliquota fiscale (%)"
+                      variant="compact"
+                    />
+                  </div>
                 </article>
               </FadeIn>
             ))}
           </div>
-        </IrpefSectionSplit>
-      </div>
+        </div>
+      </SectionMediaLayout>
     </section>
   );
 }

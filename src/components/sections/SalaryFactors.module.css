@@ -1,50 +1,45 @@
 .section {
+  padding: 0;
   position: relative;
   background: var(--color-bg);
   overflow: hidden;
 }
 
-.backdrop {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.backdropGlow {
-  position: absolute;
-  left: 50%;
-  top: 42%;
-  width: min(900px, 95vw);
-  height: 420px;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(
-    ellipse 70% 55% at 50% 50%,
-    rgba(14, 159, 110, 0.1) 0%,
-    rgba(14, 159, 110, 0.04) 45%,
-    transparent 72%
-  );
-}
-
-.backdropArc {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 18%;
+.mediaStage {
+  max-width: none;
   width: 100%;
-  height: 140px;
-  opacity: 0.9;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  min-height: clamp(560px, 72vw, 820px);
 }
 
-.section > .container {
-  position: relative;
-  z-index: 1;
+.mediaImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.mediaOverlay {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(255, 255, 255, 0.93) 28%,
+    rgba(255, 255, 255, 0.9) 52%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
 }
 
 .header {
   text-align: center;
   max-width: 760px;
   margin: 0 auto 48px;
+  padding: 22px 26px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 32px rgba(15, 30, 26, 0.08);
 }
 
 .header h2 {
@@ -89,8 +84,8 @@
   border: 1px solid var(--color-border);
   border-radius: 22px;
   box-shadow:
-    0 4px 20px rgba(15, 30, 26, 0.04),
-    0 1px 3px rgba(15, 30, 26, 0.03);
+    0 8px 28px rgba(15, 30, 26, 0.07),
+    0 1px 3px rgba(15, 30, 26, 0.04);
   overflow: hidden;
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),

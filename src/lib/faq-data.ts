@@ -1,3 +1,5 @@
+export const FAQ_SECTION_TITLE = "Domande frequenti";
+
 export const FAQ_ITEMS = [
   {
     question: "D1: Come si calcola lo stipendio netto dal lordo nel 2026?",

@@ -1,13 +1,7 @@
-export const TREDICESIMA_HERO_STATS = [
-  { label: "13ª mensilità", value: "Dicembre", sub: "bonus natalizio" },
-  { label: "14ª mensilità", value: "Estate", sub: "dove prevista" },
-  { label: "TFR", value: "7,41%", sub: "accantonamento annuo" },
-] as const;
-
 export const TREDICESIMA_ELIGIBILITY_ITEMS = [
-  "Dipendenti a tempo pieno",
-  "Dipendenti a tempo parziale",
-  "Apprendisti",
+  "dipendenti a tempo pieno",
+  "dipendenti a tempo parziale",
+  "apprendisti",
   "Lavoratori a tempo determinato",
   "Dipendenti a tempo indeterminato",
   "Lavoratori domestici, a seconda dei termini contrattuali",
@@ -73,7 +67,7 @@ export const QUATTORDICESIMA_FORMULA = {
 } as const;
 
 export const QUATTORDICESIMA_SECTORS = [
-  "Settore commerciale",
+  "settore commerciale",
   "Turismo e ospitalità",
   "Servizi di ristorazione",
   "Alcuni settori dei servizi",
@@ -81,13 +75,13 @@ export const QUATTORDICESIMA_SECTORS = [
 
 export const QUATTORDICESIMA_PAYMENT_NOTES = [
   "Molti dipendenti del settore privato ricevono la quattordicesima mensilità a giugno.",
-  "Altri la riceveranno a luglio, secondo il loro CCNL.",
+  "Altri lo riceveranno a luglio, secondo il loro CCNL.",
   "I pensionati che ne hanno diritto possono ricevere la pensione secondo il calendario stabilito dalle autorità previdenziali.",
 ] as const;
 
 export const QUATTORDICESIMA_EXAMPLE = {
   scenario:
-    "Se un dipendente percepisce uno stipendio lordo mensile di 2.200 € e matura i diritti in tutti i 12 mesi:",
+    "Se un dipendente percepisce uno stipendio lordo mensile di 2.200 € e matura i diritti maturati in tutti i 12 mesi:",
   calculation: "€2.200 × 12 ÷ 12",
   result: "€2.200",
   outcome:
@@ -110,7 +104,7 @@ export const TFR_EXAMPLE = {
 export const TFR_CALC_STEPS = [
   "Calcola l'accantonamento annuale per TFR utilizzando lo stipendio lordo del dipendente.",
   "Aggiungere l'accantonamento annuale al saldo TFR esistente.",
-  "Applicare la rivalutazione annuale del TFR.",
+  "Applicare l'annualeRivalutazione del TFR valutare.",
   "Ripetere il processo per ogni anno di impiego.",
 ] as const;
 

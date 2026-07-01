@@ -72,12 +72,6 @@ export const IRPEF_BRACKETS_2023: IrpefBracketRow[] = [
   { range: "Oltre 50.000 euro", rate: "43%" },
 ];
 
-export const IRPEF_HERO_STATS = [
-  { label: "Prima fascia", value: "23%", sub: "fino a € 28.000" },
-  { label: "Seconda fascia", value: "33%", sub: "€ 28.001 – 50.000" },
-  { label: "Terza fascia", value: "43%", sub: "oltre € 50.000" },
-] as const;
-
 export const IRPEF_RESIDENT_CRITERIA = [
   "Sono iscritti nell'anagrafe della popolazione italiana",
   "La loro residenza abituale si trova in Italia",

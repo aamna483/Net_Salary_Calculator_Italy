@@ -1,4 +1,9 @@
 import { verdeTrust } from "@/lib/design-tokens";
+import {
+  buildCalculationDetailRows,
+  formatDetailRowValue,
+  type DetailRowType,
+} from "@/lib/calculation-detail-rows";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { BRAND_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
@@ -73,7 +78,7 @@ function formatPdfAmount(value: number): string {
   return `${Math.round(Math.abs(value)).toLocaleString("en-US")} EUR`;
 }
 
-function formatSigned(value: number, type: ReportRow["type"], forPdf = false): string {
+function formatSigned(value: number, type: DetailRowType, forPdf = false): string {
   if (forPdf) {
     const amount = formatPdfAmount(value);
     if (type === "base" || type === "total") return amount;
@@ -81,67 +86,46 @@ function formatSigned(value: number, type: ReportRow["type"], forPdf = false): s
     return value < 0 ? `- ${amount}` : `+ ${amount}`;
   }
 
-  const formatted = formatCurrency(Math.abs(value));
-  if (type === "base" || type === "total") return formatted;
-  if (value === 0) return formatted;
-  return value < 0 ? `- ${formatted}` : `+ ${formatted}`;
+  return formatDetailRowValue(value, type);
 }
 
 function buildReportRows(b: SalaryBreakdown, forPdf = false): ReportRow[] {
-  const addizionali = b.regionalTax + b.municipalTax;
-  const pct = forPdf
-    ? `${(b.inpsRate * 100).toFixed(1)}%`
-    : formatPercent(b.inpsRate);
-
-  return [
-    { label: "RAL (Gross Annual)", value: formatSigned(b.ral, "base", forPdf), type: "base" },
-    {
-      label: `INPS Employee Contributions (${pct})`,
-      value: formatSigned(-b.inps, "deduction", forPdf),
-      type: "deduction",
-    },
-    { label: "IRPEF Taxable Base", value: formatSigned(b.imponibile, "base", forPdf), type: "base" },
-    {
-      label: forPdf
-        ? "Gross IRPEF (23% / 33% / 43%)"
-        : "Gross IRPEF (23% · 33% · 43%)",
-      value: formatSigned(b.irpefLorda, "base", forPdf),
-      type: "base",
-    },
-    {
-      label: "Regional + Municipal Surcharges",
-      value: formatSigned(-addizionali, "deduction", forPdf),
-      type: "deduction",
-    },
-    {
-      label: "Work Deduction (Art. 13 TUIR)",
-      value: formatSigned(-b.detrazioneLavoro, "benefit", forPdf),
-      type: "benefit",
-    },
-    {
-      label: "Cuneo Fiscale Deduction",
-      value: formatSigned(-b.cuneoDeduction, "benefit", forPdf),
-      type: "benefit",
-    },
-    {
-      label: "Family Deductions",
-      value: formatSigned(-b.detrazioniFamiliari, "benefit", forPdf),
-      type: "benefit",
-    },
-    { label: "Net IRPEF", value: formatSigned(-b.irpefNetta, "deduction", forPdf), type: "deduction" },
-    {
-      label: forPdf ? "Cuneo Exempt Sum (up to EUR 20k)" : "Cuneo Exempt Sum (≤ €20k)",
-      value: formatSigned(b.cuneoExempt, "benefit", forPdf),
-      type: "benefit",
-    },
-    { label: "IRPEF Bonus EUR 100", value: formatSigned(b.bonus100, "benefit", forPdf), type: "benefit" },
-    {
-      label: "Welfare / Fringe Benefit",
-      value: formatSigned(b.welfareBenefit, "benefit", forPdf),
-      type: "benefit",
-    },
-    { label: "Net Annual Salary", value: formatSigned(b.netAnnual, "total", forPdf), type: "total" },
-  ];
+  return buildCalculationDetailRows(b).map((row) => ({
+    label:
+      row.label === "RAL (lordo annuo)"
+        ? "RAL (Gross Annual)"
+        : row.label === "Contributi INPS dipendente"
+          ? `INPS Employee Contributions (${forPdf ? `${(b.inpsRate * 100).toFixed(1)}%` : formatPercent(b.inpsRate)})`
+          : row.label === "Imponibile IRPEF"
+            ? "IRPEF Taxable Base"
+            : row.label === "IRPEF lorda (23% · 33% · 43%)"
+              ? forPdf
+                ? "Gross IRPEF (23% / 33% / 43%)"
+                : "Gross IRPEF (23% · 33% · 43%)"
+              : row.label === "Addizionali regionali e comunali"
+                ? "Regional + Municipal Surcharges"
+                : row.label === "Detrazioni lavoro dipendente (art. 13 TUIR)"
+                  ? "Work Deduction (Art. 13 TUIR)"
+                  : row.label === "Detrazione cuneo fiscale"
+                    ? "Cuneo Fiscale Deduction"
+                    : row.label === "Detrazioni familiari"
+                      ? "Family Deductions"
+                      : row.label === "IRPEF netta"
+                        ? "Net IRPEF"
+                        : row.label === "Somma esente cuneo (≤ €20k)"
+                          ? forPdf
+                            ? "Cuneo Exempt Sum (up to EUR 20k)"
+                            : "Cuneo Exempt Sum (≤ €20k)"
+                          : row.label === "Bonus IRPEF €100"
+                            ? "IRPEF Bonus EUR 100"
+                            : row.label === "Welfare / fringe benefit"
+                              ? "Welfare / Fringe Benefit"
+                              : row.label === "Stipendio netto annuo"
+                                ? "Net Annual Salary"
+                                : row.label,
+    value: formatSigned(row.value, row.type, forPdf),
+    type: row.type,
+  }));
 }
 
 export function buildReportSummary(b: SalaryBreakdown): string {

@@ -2,23 +2,24 @@
 
 import { Heading } from "@/components/ui/Heading";
 import Link from "next/link";
-import { FileText } from "lucide-react";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import { HOME_SLUG } from "@/lib/constants";
+import { CCNL_IMAGES } from "@/lib/ccnl-images";
 import styles from "./CcnlWhatIs.module.css";
 
 export function CcnlWhatIs() {
   return (
     <section id="cos-e-ccnl" className={`section ${styles.section}`}>
       <div className="container">
-        <div className={styles.layout}>
-          <FadeIn className={styles.media}>
-            <div className={styles.iconCard} aria-hidden>
-              <FileText size={32} strokeWidth={1.5} />
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.08} className={styles.content}>
+        <SectionMediaLayout
+          image={CCNL_IMAGES.whatIs}
+          alt="Contratto collettivo nazionale di lavoro commercio e terziario"
+          variant="split-left"
+          className={styles.splitLayout}
+          frameClassName={styles.visualFrame}
+          imageClassName={styles.visualImage}
+        >
+          <div className={styles.content}>
             <span className="section-label">Definizione</span>
             <Heading level={2}>Che Cos&apos;è il CCNL Commercio ?</Heading>
             <p>
@@ -34,8 +35,8 @@ export function CcnlWhatIs() {
               , come salari minimi, orari di lavoro, norme sugli straordinari, contratti di
               apprendistato e periodi di preavviso per le dimissioni.
             </p>
-          </FadeIn>
-        </div>
+          </div>
+        </SectionMediaLayout>
       </div>
     </section>
   );
