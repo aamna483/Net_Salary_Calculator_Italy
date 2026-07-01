@@ -8,6 +8,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/constants";
+import "../styles/motion.css";
 import "./globals.css";
 
 const inter = Inter({

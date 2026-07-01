@@ -98,6 +98,18 @@
   font-weight: 700;
 }
 
+.inlineLink {
+  color: var(--color-irpef);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.inlineLink:hover {
+  color: var(--color-net);
+}
+
 .statRow {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

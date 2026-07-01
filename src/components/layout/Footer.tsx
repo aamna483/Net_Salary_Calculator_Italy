@@ -37,7 +37,7 @@ const SOCIAL_ICONS: Record<SocialPlatform, IconType> = {
 
 function SocialIcon({ platform }: { platform: SocialPlatform }) {
   const Icon = SOCIAL_ICONS[platform];
-  return <Icon className={styles.socialIcon} aria-hidden />;
+  return <Icon className={styles.socialIcon} size={16} aria-hidden />;
 }
 
 export function Footer() {
@@ -85,7 +85,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className={styles.column}>
+          <div className={`${styles.column} ${styles.socialColumn}`}>
             <Heading level={4}>Seguici</Heading>
             <p className={styles.socialText}>
               Resta aggiornato su stipendio, tasse e novità fiscali 2026.
@@ -101,8 +101,6 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className={styles.socialGlow} aria-hidden />
-                  <span className={styles.socialRing} aria-hidden />
                   <SocialIcon platform={s.platform} />
                 </a>
               ))}

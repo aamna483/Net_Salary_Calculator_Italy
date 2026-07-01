@@ -1,58 +1,53 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight, Calculator } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { toHeadingCase } from "@/lib/heading-case";
-import { HOME_SLUG } from "@/lib/constants";
 import { IRPEF_CALC_STEPS } from "@/lib/irpef-page-data";
+import { IRPEF_IMAGES } from "@/lib/irpef-images";
 import { IrpefSectionHeader } from "./IrpefSectionHeader";
+import { IrpefSectionSplit } from "./IrpefSectionSplit";
+import pageStyles from "./irpef-page.module.css";
 import styles from "./IrpefCalculationGuide.module.css";
 
 export function IrpefCalculationGuide() {
   return (
-    <section id="come-calcolare" className={`section ${styles.section}`}>
+    <section id="come-calcolare" className={`section ${styles.section} ${pageStyles.sectionPattern}`}>
       <div className="container">
         <IrpefSectionHeader
           label="Guida Pratica"
           title="Come Calcolare Il Reddito Imponibile IRPEF"
-          description="Per stimare correttamente l'imposta sul reddito segui questi passaggi in ordine. Ogni fase riduce o trasforma il reddito lordo fino all'applicazione degli scaglioni."
+          description="Per calcolare il tuo reddito imponibile, segui questi passaggi."
         />
 
-        <div className={styles.steps}>
-          {IRPEF_CALC_STEPS.map((step, i) => (
-            <FadeIn key={step.step} delay={0.07 * i} className={styles.stepWrap}>
-              <article className={styles.stepCard}>
-                <span className={styles.stepNum}>{step.step}</span>
-                <h3>{toHeadingCase(step.title)}</h3>
-                <p>{step.text}</p>
-              </article>
-              {i < IRPEF_CALC_STEPS.length - 1 && (
-                <div className={styles.connector} aria-hidden>
-                  <ArrowRight size={18} />
-                </div>
-              )}
-            </FadeIn>
-          ))}
-        </div>
+        <IrpefSectionSplit
+          image={IRPEF_IMAGES.calculation}
+          alt="Calcolo del reddito imponibile IRPEF"
+          imagePosition="right"
+        >
+          <div className={styles.stack}>
+            <div className={styles.timeline}>
+              {IRPEF_CALC_STEPS.map((step, i) => (
+                <FadeIn key={step.step} delay={0.05 * i} className={styles.timelineItem}>
+                  <div className={styles.stepMarker} aria-hidden>
+                    {step.step}
+                  </div>
+                  <article className={`${pageStyles.contentPanel} ${styles.stepCard}`}>
+                    <h3>{toHeadingCase(step.title)}</h3>
+                  </article>
+                </FadeIn>
+              ))}
+            </div>
 
-        <FadeIn delay={0.2} className={styles.cta}>
-          <div className={styles.ctaIcon} aria-hidden>
-            <Calculator size={24} strokeWidth={1.75} />
+            <FadeIn delay={0.2}>
+              <div className={`${pageStyles.contentPanel} ${pageStyles.proseBlock} ${styles.ctaPanel}`}>
+                <p>
+                  Utilizza il nostro calcolatore IRPEF (calcolatore IRPEF) per calcolare
+                  l&apos;IRPEF (calcola IRPEF) per il tuo livello di reddito.
+                </p>
+              </div>
+            </FadeIn>
           </div>
-          <div className={styles.ctaBody}>
-            <strong>Calcola automaticamente</strong>
-            <p>
-              Usa il nostro{" "}
-              <Link href={HOME_SLUG}>calcolatore stipendio netto</Link> per stimare IRPEF,
-              detrazioni e netto in busta paga con i dati del 2026.
-            </p>
-            <Link href={`${HOME_SLUG}#calculator`} className={styles.ctaBtn}>
-              Vai al calcolatore
-              <ArrowRight size={16} aria-hidden />
-            </Link>
-          </div>
-        </FadeIn>
+        </IrpefSectionSplit>
       </div>
     </section>
   );

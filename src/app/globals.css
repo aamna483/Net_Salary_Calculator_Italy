@@ -1,8 +1,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import "../styles/motion.css";
-
 :root {
   /* ── Verde Trust: Surfaces ── */
   --color-bg: #fbfaf7;

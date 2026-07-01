@@ -1,0 +1,12 @@
+.section {
+  background: var(--color-surface);
+  position: relative;
+}
+
+.sectionAlt {
+  background: var(--color-bg);
+}
+
+.progressiveShell {
+  margin-top: 24px;
+}

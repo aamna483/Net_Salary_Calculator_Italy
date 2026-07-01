@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   padding: calc(var(--header-height) + 48px) 0 88px;
-  background: #0a1210;
+  background: #0d2822;
   overflow: hidden;
 }
 
@@ -13,12 +13,10 @@
   overflow: hidden;
 }
 
-.heroMediaPanel {
+.heroArt {
   position: absolute;
   inset: 0;
-  z-index: 0;
   overflow: hidden;
-  background: #0a1210;
 }
 
 .heroImage {
@@ -29,39 +27,39 @@
   object-fit: cover;
   object-position: center center;
   transform: scale(1.02);
-  animation: motion-ken-burns 22s ease-out forwards;
+  animation: motion-ken-burns 28s ease-out forwards;
 }
 
-.heroOverlayBase {
+.heroGradient {
   position: absolute;
   inset: 0;
   z-index: 1;
-  pointer-events: none;
-  background: rgba(10, 18, 15, 0.55);
+  background:
+    radial-gradient(ellipse 55% 50% at 50% 38%, rgba(255, 255, 255, 0.18) 0%, transparent 62%),
+    linear-gradient(
+      90deg,
+      rgba(7, 20, 18, 0.08) 0%,
+      rgba(7, 20, 18, 0.02) 22%,
+      rgba(7, 20, 18, 0.04) 50%,
+      rgba(7, 20, 18, 0.02) 78%,
+      rgba(7, 20, 18, 0.08) 100%
+    ),
+    linear-gradient(180deg, rgba(7, 20, 18, 0.12) 0%, rgba(7, 20, 18, 0.22) 100%);
 }
 
-.heroOverlayVignette {
+.heroOverlay {
   position: absolute;
   inset: 0;
   z-index: 2;
-  pointer-events: none;
   background:
-    radial-gradient(ellipse 90% 80% at 50% 45%, rgba(10, 18, 15, 0.1) 0%, rgba(10, 18, 15, 0.45) 100%),
-    linear-gradient(180deg, rgba(10, 18, 15, 0.35) 0%, rgba(10, 18, 15, 0.15) 42%, rgba(10, 18, 15, 0.5) 100%);
+    radial-gradient(ellipse 48% 42% at 50% 36%, rgba(7, 20, 18, 0.08) 0%, rgba(7, 20, 18, 0.28) 100%),
+    linear-gradient(180deg, rgba(7, 20, 18, 0.05) 0%, rgba(7, 20, 18, 0.18) 100%);
 }
 
 @media (min-width: 1024px) {
   .hero .container {
     display: flex;
     justify-content: center;
-  }
-
-  .heroImage {
-    object-position: 58% center;
-  }
-
-  .heroOverlayBase {
-    background: rgba(10, 18, 15, 0.5);
   }
 }
 
@@ -89,22 +87,38 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   width: 100%;
   margin-bottom: 36px;
 }
 
 .headline {
-  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  margin: 0 auto 24px;
   width: 100%;
-  font-size: clamp(30px, 4.5vw, 48px);
+  max-width: 68ch;
+  font-size: clamp(28px, 4.2vw, 46px);
   font-weight: 800;
-  line-height: 1.14;
+  line-height: 1.2;
   letter-spacing: -0.035em;
   color: #f7faf8;
   text-align: center;
   text-wrap: balance;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.42);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
   animation: motion-fade-in-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.headlineLine {
+  display: block;
+  width: 100%;
+}
+
+.headlineKeyword {
+  color: #6ef0c0;
 }
 
 .heroCopy {
@@ -112,8 +126,8 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 720px;
-  margin: 0;
+  max-width: 68ch;
+  margin: 0 auto;
   text-align: center;
   animation: motion-fade-in-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
@@ -121,7 +135,6 @@
 .heroCopy p {
   margin: 0;
   width: 100%;
-  max-width: 68ch;
   font-size: clamp(15px, 1.8vw, 16px);
   line-height: 1.78;
   color: rgba(255, 255, 255, 0.92);
@@ -368,17 +381,27 @@
   transform: translateY(0);
 }
 
-@media (max-width: 1023px) {
-  .hero {
-    background: #0a1210;
-  }
-
+@media (min-width: 1024px) {
   .heroImage {
-    object-position: center 40%;
+    object-position: center 42%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .heroImage {
+    object-position: center 38%;
   }
 
-  .heroOverlayBase {
-    background: rgba(10, 18, 15, 0.58);
+  .heroGradient {
+    background:
+      radial-gradient(ellipse 60% 48% at 50% 36%, rgba(255, 255, 255, 0.14) 0%, transparent 58%),
+      linear-gradient(180deg, rgba(7, 20, 18, 0.14) 0%, rgba(7, 20, 18, 0.26) 100%);
+  }
+
+  .heroOverlay {
+    background:
+      radial-gradient(ellipse 52% 44% at 50% 34%, rgba(7, 20, 18, 0.1) 0%, rgba(7, 20, 18, 0.32) 100%),
+      linear-gradient(180deg, rgba(7, 20, 18, 0.08) 0%, rgba(7, 20, 18, 0.22) 100%);
   }
 }
 
@@ -420,12 +443,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroMediaPanel {
-    display: none;
-  }
-
   .heroImage {
     animation: none;
+    transform: none;
   }
 
   .headline,
@@ -433,26 +453,13 @@
     animation: none;
   }
 
-  .hero {
-    background: var(--color-bg);
-  }
-
-  .heroOverlayBase,
-  .heroOverlayVignette {
-    display: none;
-  }
-
-  .inner::before {
-    display: none;
-  }
-
   .headline {
     color: var(--color-text);
     text-shadow: none;
   }
 
-  .headlineAccent {
-    filter: none;
+  .headlineKeyword {
+    color: var(--color-net);
   }
 
   .heroCopy p {

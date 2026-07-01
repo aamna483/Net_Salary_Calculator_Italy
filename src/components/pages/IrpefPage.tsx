@@ -8,13 +8,23 @@ const IrpefBrackets2026 = dynamic(
   { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
 );
 
-const IrpefResidency = dynamic(
-  () => import("@/components/irpef/IrpefResidency").then((m) => m.IrpefResidency),
+const IrpefResidents = dynamic(
+  () => import("@/components/irpef/IrpefResidents").then((m) => m.IrpefResidents),
   { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
 );
 
-const IrpefYearComparison = dynamic(
-  () => import("@/components/irpef/IrpefYearComparison").then((m) => m.IrpefYearComparison),
+const IrpefNonResidents = dynamic(
+  () => import("@/components/irpef/IrpefNonResidents").then((m) => m.IrpefNonResidents),
+  { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
+);
+
+const IrpefBrackets2025 = dynamic(
+  () => import("@/components/irpef/IrpefBrackets2025").then((m) => m.IrpefBrackets2025),
+  { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
+);
+
+const IrpefBrackets2024 = dynamic(
+  () => import("@/components/irpef/IrpefBrackets2024").then((m) => m.IrpefBrackets2024),
   { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
 );
 
@@ -38,11 +48,6 @@ const IrpefTaxTypes = dynamic(
   { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
 );
 
-const IrpefReformsCta = dynamic(
-  () => import("@/components/irpef/IrpefReformsCta").then((m) => m.IrpefReformsCta),
-  { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
-);
-
 const IrpefFAQ = dynamic(
   () => import("@/components/sections/IrpefFAQ").then((m) => m.IrpefFAQ),
   { loading: () => <div className="section-skeleton section-skeleton--short" aria-hidden /> }
@@ -54,14 +59,15 @@ export function IrpefPage() {
       <Header />
       <main>
         <IrpefPageHero />
+        <IrpefResidents />
+        <IrpefNonResidents />
         <IrpefBrackets2026 />
-        <IrpefResidency />
-        <IrpefYearComparison />
+        <IrpefBrackets2025 />
+        <IrpefBrackets2024 />
         <IrpefHistorical />
         <IrpefCalculationGuide />
         <IrpefFamilyDeductions />
         <IrpefTaxTypes />
-        <IrpefReformsCta />
         <IrpefFAQ />
       </main>
       <Footer />

@@ -4,28 +4,19 @@ import { useState } from "react";
 import { CalendarDays } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { toHeadingCase } from "@/lib/heading-case";
-import {
-  IRPEF_BRACKETS_2024,
-  IRPEF_BRACKETS_2025,
-  IRPEF_BRACKETS_2026,
-  IRPEF_PROGRESSIVE_2025,
-} from "@/lib/irpef-page-data";
+import { IRPEF_BRACKETS_2025, IRPEF_BRACKETS_2026 } from "@/lib/irpef-page-data";
 import { IrpefSectionHeader } from "./IrpefSectionHeader";
-import { IrpefBracketTable, IrpefProgressiveTable } from "./IrpefBracketTable";
+import { IrpefBracketTable } from "./IrpefBracketTable";
 import styles from "./IrpefYearComparison.module.css";
 
-type YearTab = "2026" | "2025" | "2024";
+type YearTab = "2026" | "2025";
 
 const TABS: { id: YearTab; label: string }[] = [
   { id: "2026", label: "2026" },
   { id: "2025", label: "2025" },
-  { id: "2024", label: "2024" },
 ];
 
-const TAB_CONTENT: Record<
-  YearTab,
-  { title: string; intro: string; outro?: string; showProgressive?: boolean }
-> = {
+const TAB_CONTENT: Record<YearTab, { title: string; intro: string }> = {
   "2026": {
     title: "Aliquote Fiscali e Fasce Di Reddito IRPEF 2026",
     intro:
@@ -34,24 +25,13 @@ const TAB_CONTENT: Record<
   "2025": {
     title: "Tariffe e Fasce Di Reddito Dell'IRPEF a Partire Dal 2025",
     intro:
-      "La riforma 2025 ha ridotto l'aliquota della seconda fascia al 35%, con maggiori sgravi per dipendenti e pensionati a reddito medio.",
-    outro:
-      "Il trattamento integrativo per redditi fino a 15.000 euro è stato confermato anche per il 2025.",
-    showProgressive: true,
-  },
-  "2024": {
-    title: "Tariffe e Fasce Di Reddito IRPEF per il 2024",
-    intro:
-      "Con il decreto legge n. 216 il governo ha ridotto il numero di fasce e ampliato la fascia più bassa, abbassando l'aliquota effettiva per molti contribuenti.",
-    outro:
-      "Rispetto agli anni precedenti, la modifica ha semplificato il sistema e favorito i redditi medi.",
+      "La seconda fascia resta al 35%: confronto rapido con il 2026 per verificare la differenza di aliquota sui redditi medi.",
   },
 };
 
 const BRACKET_MAP = {
   "2026": IRPEF_BRACKETS_2026,
   "2025": IRPEF_BRACKETS_2025,
-  "2024": IRPEF_BRACKETS_2024,
 };
 
 export function IrpefYearComparison() {
@@ -64,7 +44,7 @@ export function IrpefYearComparison() {
         <IrpefSectionHeader
           label="Confronto Annuale"
           title="Scaglioni IRPEF Per Anno Fiscale"
-          description="Confronta le aliquote e le fasce di reddito IRPEF dal 2024 al 2026. Seleziona l'anno per visualizzare la tabella aggiornata."
+          description="Confronto rapido tra le aliquote IRPEF 2025 e 2026. Per il dettaglio completo di ogni anno, consulta le sezioni dedicate sopra."
         />
 
         <FadeIn delay={0.08}>
@@ -90,17 +70,8 @@ export function IrpefYearComparison() {
             <p className={styles.intro}>{content.intro}</p>
             <IrpefBracketTable
               rows={BRACKET_MAP[active]}
-              rateHeader={active === "2026" ? "Aliquota IRPEF" : "Aliquota fiscale"}
+              rateHeader="Aliquota IRPEF"
             />
-            {content.showProgressive && (
-              <div className={styles.progressiveBlock}>
-                <h3 className={styles.progressiveTitle}>
-                  Calcolo progressivo dell&apos;imposta sul reddito (2025)
-                </h3>
-                <IrpefProgressiveTable rows={IRPEF_PROGRESSIVE_2025} />
-              </div>
-            )}
-            {content.outro && <p className={styles.outro}>{content.outro}</p>}
           </div>
         </FadeIn>
       </div>

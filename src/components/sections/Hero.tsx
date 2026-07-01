@@ -37,17 +37,17 @@ export function Hero() {
   return (
     <section className={styles.hero}>
       <div className={styles.heroBackdrop} aria-hidden>
-        <div className={styles.heroMediaPanel}>
+        <div className={styles.heroArt}>
           <Image
             className={styles.heroImage}
-            src="/images/hero-background.jpg"
+            src="/images/hero-background-wide.webp"
             alt=""
             fill
             priority
             sizes="100vw"
           />
-          <div className={styles.heroOverlayBase} />
-          <div className={styles.heroOverlayVignette} />
+          <div className={styles.heroGradient} />
+          <div className={styles.heroOverlay} />
         </div>
       </div>
 
@@ -55,9 +55,16 @@ export function Hero() {
         <FadeIn direction="none" className={styles.inner}>
           <div className={styles.heroIntro}>
             <h1 className={styles.headline}>
-              {toHeadingCase("Calcolo Stipendio Netto in Italia 2026:")}
-              <br />
-              {toHeadingCase("calcola il tuo stipendio netto dopo le tasse")}
+              <span className={styles.headlineLine}>
+                {toHeadingCase("Calcolo ")}{" "}
+                <span className={styles.headlineKeyword}>
+                  {toHeadingCase("stipendio netto")}
+                </span>{" "}
+                {toHeadingCase("in Italia 2026: netto dopo le tasse")}
+              </span>
+              <span className={styles.headlineLine}>
+                {toHeadingCase("calcola il tuo stipendio netto")}
+              </span>
             </h1>
 
             <div className={styles.heroCopy}>

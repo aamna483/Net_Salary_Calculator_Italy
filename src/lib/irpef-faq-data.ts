@@ -52,7 +52,7 @@ export const IRPEF_FAQ_ITEMS = [
   {
     question: "Quali cambiamenti sono previsti dalla riforma IRPEF del 2024?",
     answer:
-      "La riforma IRPEF del 2024 ha introdotto uno degli aggiornamenti più significativi al sistema italiano di imposta sul reddito delle persone fisiche. La modifica più importante è stata la riduzione del numero di scaglioni di reddito, con un sistema più strutturato. Ha anche aggiornamenti relativi alle detrazioni per lavoro dipendente.",
+      "La riforma IRPEF del 2024 ha introdotto uno degli aggiornamenti più significativi al sistema italiano di imposta sul reddito delle persone fisiche. La modifica più importante è stata la riduzione del numero di scaglioni di reddito, con un sistema più strutturato. Include anche aggiornamenti relativi alle detrazioni per lavoro dipendente.",
   },
   {
     question: "Quali saranno i risparmi dell'IRPEF nel 2026 rispetto al 2025?",

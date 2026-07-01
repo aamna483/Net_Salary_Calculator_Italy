@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["jspdf", "jspdf-autotable"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/calcolo-stipendio-netto",
+        destination: "/",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown, History } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { toHeadingCase } from "@/lib/heading-case";
 import {
@@ -9,81 +7,72 @@ import {
   IRPEF_BRACKETS_2022_FOUR,
   IRPEF_BRACKETS_2023,
 } from "@/lib/irpef-page-data";
+import { IRPEF_IMAGES } from "@/lib/irpef-images";
 import { IrpefSectionHeader } from "./IrpefSectionHeader";
+import { IrpefSectionSplit } from "./IrpefSectionSplit";
 import { IrpefBracketTable } from "./IrpefBracketTable";
+import pageStyles from "./irpef-page.module.css";
 import styles from "./IrpefHistorical.module.css";
 
-const PERIODS = [
+const HISTORICAL_PERIODS = [
   {
     id: "2022-5",
-    label: "2022 — 5 scaglioni",
     title: "Fino all'anno 2022, 5 scaglioni di imposta",
+    intro: "Per l'anno 2022, i dettagli relativi alle aliquote fiscali sono i seguenti:",
     rows: IRPEF_BRACKETS_2022_FIVE,
   },
   {
     id: "2022-4",
-    label: "2022 — 4 scaglioni",
     title: "Scaglioni Di Imposta a Partire Dal 1° Gennaio 2022 (4 scaglioni)",
     rows: IRPEF_BRACKETS_2022_FOUR,
   },
   {
     id: "2023",
-    label: "2023",
     title: "Fasce di Tassazione Per il 2023",
+    intro: "Di seguito i dettagli relativi alle fasce di tassazione per l'anno 2023:",
     rows: IRPEF_BRACKETS_2023,
   },
 ] as const;
 
 export function IrpefHistorical() {
-  const [openId, setOpenId] = useState<string | null>("2023");
-
   return (
-    <section id="storico-irpef" className={`section ${styles.section}`}>
+    <section id="storico-irpef" className={`section ${styles.section} ${pageStyles.sectionPattern}`}>
       <div className="container">
         <IrpefSectionHeader
           label="Storico"
-          title="Tassi Storici Di IRPEF In Italia"
-          description="L'evoluzione delle aliquote fiscali mostra come gli scaglioni IRPEF si sono semplificati negli ultimi anni verso la struttura attuale a tre fasce."
+          title="Tassi Storici Di IRPEF in Italia"
+          description="Comprendere l'evoluzione di aliquote fiscali fornisce una preziosa panoramica di come le aliquote fiscali italiane si sono sviluppate nel tempo."
         />
 
-        <div className={styles.accordion}>
-          {PERIODS.map((period, i) => {
-            const isOpen = openId === period.id;
-            return (
+        <IrpefSectionSplit
+          image={IRPEF_IMAGES.historical}
+          alt="Storico aliquote IRPEF in Italia"
+          imagePosition="left"
+        >
+          <div className={styles.periodStack}>
+            {HISTORICAL_PERIODS.map((period, i) => (
               <FadeIn key={period.id} delay={0.05 * i}>
-                <div className={`${styles.item} ${isOpen ? styles.itemOpen : ""}`}>
-                  <button
-                    type="button"
-                    className={styles.trigger}
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenId(isOpen ? null : period.id)}
-                  >
-                    <span className={styles.periodLabel}>
-                      <History size={14} aria-hidden />
-                      {period.label}
+                <article className={`${pageStyles.contentPanel} ${styles.periodCard}`}>
+                  <div className={styles.periodHead}>
+                    <span className={styles.periodNum} aria-hidden>
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className={styles.triggerTitle}>{toHeadingCase(period.title)}</span>
-                    <ChevronDown
-                      size={20}
-                      className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ""}`}
-                      aria-hidden
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className={styles.body}>
-                      <IrpefBracketTable
-                        rows={period.rows}
-                        incomeHeader="Reddito annuo (€)"
-                        rateHeader="Aliquota fiscale (%)"
-                        variant="compact"
-                      />
-                    </div>
-                  )}
-                </div>
+                    <h3 className={styles.periodTitle}>{toHeadingCase(period.title)}</h3>
+                  </div>
+                  {"intro" in period && period.intro ? (
+                    <p className={styles.periodIntro}>{period.intro}</p>
+                  ) : null}
+                  <IrpefBracketTable
+                    rows={period.rows}
+                    incomeHeader="Reddito annuo (€)"
+                    rateHeader="Aliquota fiscale (%)"
+                    variant="compact"
+                  />
+                </article>
               </FadeIn>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        </IrpefSectionSplit>
       </div>
     </section>
   );

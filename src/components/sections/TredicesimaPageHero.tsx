@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Heading } from "@/components/ui/Heading";
-import { HOME_SLUG } from "@/lib/constants";
+import { BUSTA_PAGA_PAGE_SLUG, HOME_SLUG } from "@/lib/constants";
 import { TREDICESIMA_HERO_STATS } from "@/lib/tredicesima-page-data";
 import styles from "./TredicesimaPageHero.module.css";
 
@@ -26,7 +26,11 @@ export function TredicesimaPageHero() {
               ricevono alla fine dell&apos;anno. Questo pagamento extra è pari a 1/12 dello
               stipendio annuo base dei dipendenti. Viene spesso indicato come gratifica natalizia
               durante il periodo delle festività. Solitamente, la tredicesima mensilità è
-              indicata nella busta paga, nella sezione relativa a bonus, bonus annuale o
+              indicata nella{" "}
+              <Link href={BUSTA_PAGA_PAGE_SLUG} className={styles.inlineLink}>
+                busta paga
+              </Link>
+              , nella sezione relativa a bonus, bonus annuale o
               compensi aggiuntivi.
             </p>
             <p>

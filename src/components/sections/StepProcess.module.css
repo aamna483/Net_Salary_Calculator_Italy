@@ -44,12 +44,9 @@
   z-index: 2;
 }
 
-.stepsRowTop {
-  align-items: end;
-}
-
+.stepsRowTop,
 .stepsRowBottom {
-  align-items: start;
+  align-items: stretch;
 }
 
 .gridItemCenterTop {
@@ -76,9 +73,15 @@
 
 .gridItem {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .gridItemInner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   height: 100%;
 }
 
@@ -88,7 +91,9 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  flex: 1;
   height: 100%;
+  min-height: 100%;
   padding: 16px 14px 18px;
   background: linear-gradient(180deg, var(--color-surface) 0%, rgba(255, 255, 255, 0.96) 100%);
   border: 1px solid var(--color-border);
@@ -208,6 +213,9 @@
 
 .stepCopy {
   width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .stepCopy h3 {

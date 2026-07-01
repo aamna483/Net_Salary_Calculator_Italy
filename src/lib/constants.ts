@@ -1,7 +1,7 @@
 export const SITE_NAME = "NetPay Italia";
 export const BRAND_NAME = "Calcolo Stipendio";
 export const SITE_URL = "https://icalcolostipendionetto.it";
-export const HOME_SLUG = "/calcolo-stipendio-netto";
+export const HOME_SLUG = "/";
 export const SITE_META_TITLE =
   "Calcolo stipendio netto in Italia | Calcolatore dallo stipendio lordo a netto";
 export const SITE_META_DESCRIPTION =

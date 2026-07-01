@@ -1,5 +1,7 @@
 .section {
-  background: var(--bg-faq);
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(14, 159, 110, 0.08) 0%, transparent 55%),
+    var(--bg-faq);
   position: relative;
 }
 
@@ -27,98 +29,38 @@
   margin: 0;
   font-size: clamp(32px, 4vw, 44px);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  font-weight: 800;
 }
 
-.faqGridWrap {
-  position: relative;
+.header h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 18px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-net) 0%, var(--color-irpef) 100%);
 }
 
 .faqColumns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  align-items: start;
-  min-height: var(--faq-grid-min-mobile, auto);
-}
-
-.faqColumn {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-  min-height: var(--faq-column-min, auto);
-}
-
-.faqMeasure {
-  position: absolute;
-  width: 100%;
-  max-width: 100%;
-  visibility: hidden;
-  pointer-events: none;
-  overflow: hidden;
-  height: 0;
-  z-index: -1;
-}
-
-.faqMeasureDesktop,
-.faqMeasureMobile {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.faqMeasureMobile {
-  display: none;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-.faqMeasureColumn {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.faqMeasureScenario {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-@media (min-width: 769px) {
-  .faqColumns {
-    min-height: var(--faq-grid-min-desktop, auto);
-  }
-
-  .faqMeasureDesktop {
-    display: grid;
-  }
-
-  .faqMeasureMobile {
-    display: none;
-  }
-}
-
-@media (max-width: 768px) {
-  .faqMeasureDesktop {
-    display: none;
-  }
-
-  .faqMeasureMobile {
-    display: grid;
-  }
-
-  .faqMeasureScenario {
-    gap: 12px;
-  }
+  align-items: stretch;
 }
 
 .faqGridItem {
+  display: flex;
   min-width: 0;
+  min-height: 100%;
 }
 
 .faqCard {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
   background: var(--white);
   border: 1px solid var(--teal-100);
   border-radius: 16px;
@@ -243,8 +185,7 @@
     gap: 12px;
   }
 
-  .faqColumn {
-    gap: 12px;
+  .faqGridItem {
     min-height: auto;
   }
 

@@ -28,7 +28,11 @@ export function BustaPagaPageHero() {
               detrazioni fiscali e assicurarsi che il datore di lavoro abbia pagato
               correttamente. I datori di lavoro forniscono le buste paga affinché i dipendenti
               possano verificare che il loro stipendio sia stato calcolato con precisione. Se
-              il tuo datore di lavoro ti calcola la tredicesima, questa potrebbe apparire sulla
+              il tuo datore di lavoro ti{" "}
+              <Link href={`${HOME_SLUG}#calculator`} className={styles.inlineLink}>
+                calcola la tredicesima
+              </Link>
+              , questa potrebbe apparire sulla
               tua busta paga come bonus, pagamento aggiuntivo o retribuzione annuale, a seconda
               delle prassi locali in materia di retribuzioni.
             </p>
