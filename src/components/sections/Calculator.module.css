@@ -153,6 +153,8 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  /* Reserve a stable floor so the skeleton -> result swap does not shift layout (CLS). */
+  min-height: 420px;
 }
 
 .resultsToolbar {
@@ -639,6 +641,8 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  /* Match the loading skeleton floor so results replace it without a height jump. */
+  min-height: 360px;
   animation: slideUp 0.45s ease;
 }
 

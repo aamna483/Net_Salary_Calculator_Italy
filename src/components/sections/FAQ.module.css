@@ -78,6 +78,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-height: 84px;
   background: var(--white);
   border: 1px solid var(--teal-100);
   border-radius: 16px;
@@ -105,8 +106,9 @@
 
 .faqTrigger {
   width: 100%;
+  flex: 1;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 20px 22px;
@@ -126,6 +128,8 @@
 
 .faqQuestion {
   margin: 0;
+  display: flex;
+  flex: 1;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
@@ -182,7 +186,7 @@
 
 .faqContent {
   min-height: 0;
-  max-height: 220px;
+  max-height: 140px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0 22px 20px;
@@ -222,6 +226,10 @@
   .header {
     text-align: left;
     margin-bottom: 32px;
+  }
+
+  .faqCard {
+    min-height: 76px;
   }
 
   .faqQuestion {

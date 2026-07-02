@@ -13,7 +13,7 @@ import { formatFaqQuestion } from "@/lib/heading-case";
 import styles from "@/components/sections/FAQ.module.css";
 
 /** Space (px) reserved below the cards for one open answer, so the footer never shifts. */
-const ANSWER_RESERVE = 220;
+const ANSWER_RESERVE = 150;
 
 function useIsMobile(breakpoint = 768) {
   const query = `(max-width: ${breakpoint}px)`;

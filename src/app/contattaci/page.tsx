@@ -75,14 +75,6 @@ export default function ContactPage() {
             <a href="mailto:info@netpayitalia.it">info@netpayitalia.it</a>
           </div>
           <div className={styles.infoItem}>
-            <strong>Privacy e dati</strong>
-            <a href="mailto:privacy@netpayitalia.it">privacy@netpayitalia.it</a>
-          </div>
-          <div className={styles.infoItem}>
-            <strong>Legale</strong>
-            <a href="mailto:legal@netpayitalia.it">legal@netpayitalia.it</a>
-          </div>
-          <div className={styles.infoItem}>
             <strong>Tempi di risposta</strong>
             <span>Di solito rispondiamo entro 2 giorni lavorativi.</span>
           </div>
