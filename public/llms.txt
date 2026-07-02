@@ -1,0 +1,26 @@
+# NetPay Italia — Calcolo Stipendio Netto
+
+> NetPay Italia è un calcolatore online gratuito che stima lo stipendio netto in Italia a partire dalla RAL (retribuzione annua lorda), applicando le regole fiscali 2026: scaglioni IRPEF, contributi INPS, detrazioni familiari, addizionali regionali e comunali, cuneo fiscale e bonus. Il sito include anche guide su busta paga, tredicesima, CCNL e scaglioni IRPEF.
+
+## Strumento principale
+
+- [Calcolatore stipendio netto](https://icalcolostipendionetto.it/): inserisci la RAL e i dati fiscali per ottenere netto mensile e annuo, con dettaglio di IRPEF, INPS, detrazioni e addizionali.
+
+## Guide e approfondimenti
+
+- [Scaglioni IRPEF](https://icalcolostipendionetto.it/scaglioni-irpef): aliquote IRPEF aggiornate, come si calcola l'imposta e le detrazioni.
+- [Come leggere la busta paga](https://icalcolostipendionetto.it/come-leggere-busta-paga): spiegazione delle voci, codici fiscali e detrazioni in busta paga.
+- [Calcolo della tredicesima e TFR](https://icalcolostipendionetto.it/calcola-la-tredicesima): come si calcolano tredicesima, quattordicesima e TFR, con tassazione ed esempi.
+- [CCNL Commercio](https://icalcolostipendionetto.it/ccnl-commercio): tabelle retributive, livelli di inquadramento e stipendi del contratto commercio.
+
+## Informazioni sul sito
+
+- [Chi siamo](https://icalcolostipendionetto.it/chi-siamo): missione del progetto e metodologia di calcolo.
+- [Autore](https://icalcolostipendionetto.it/autore): profilo e competenze dell'autore dei contenuti.
+- [Contatti](https://icalcolostipendionetto.it/contattaci): come contattare il team.
+
+## Note legali
+
+- [Informativa sulla privacy](https://icalcolostipendionetto.it/informativa-privacy)
+- [Termini e condizioni](https://icalcolostipendionetto.it/termini-e-condizioni)
+- [Avvertenze legali](https://icalcolostipendionetto.it/avvertenze-legali): i risultati sono stime indicative e non sostituiscono la consulenza di un professionista.

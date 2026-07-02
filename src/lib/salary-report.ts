@@ -4,8 +4,7 @@ import {
   formatDetailRowValue,
   type DetailRowType,
 } from "@/lib/calculation-detail-rows";
-import { jsPDF } from "jspdf";
-import autoTable from "jspdf-autotable";
+import type { jsPDF } from "jspdf";
 import { BRAND_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { formatCurrency, formatPercent } from "@/lib/format";
 import { SalaryBreakdown } from "@/lib/salary-calculator";
@@ -306,6 +305,10 @@ function drawPdfFooter(doc: jsPDF, startY: number): void {
 }
 
 export async function downloadSalaryPdf(b: SalaryBreakdown): Promise<void> {
+  const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const rows = buildReportRows(b, true);
   const takeHome = `${((b.netAnnual / b.ral) * 100).toFixed(1)}%`;

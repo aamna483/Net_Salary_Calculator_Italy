@@ -46,6 +46,7 @@ function MediaImage({
       priority={priority}
       loading={priority ? undefined : "lazy"}
       sizes={sizes}
+      quality={70}
       className={className}
     />
   );

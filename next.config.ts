@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [65, 70, 75],
   },
   experimental: {
     optimizePackageImports: ["jspdf", "jspdf-autotable"],

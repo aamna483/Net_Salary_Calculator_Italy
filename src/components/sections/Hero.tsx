@@ -47,6 +47,7 @@ export function Hero() {
             fill
             priority
             sizes="100vw"
+            quality={65}
           />
           <div className={styles.heroOverlayBase} />
           <div className={styles.heroOverlayVignette} />

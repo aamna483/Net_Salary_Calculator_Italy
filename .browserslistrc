@@ -1,0 +1,12 @@
+[production]
+Chrome >= 100
+Edge >= 100
+Firefox >= 100
+Safari >= 15.4
+iOS >= 15.4
+not dead
+
+[development]
+last 1 chrome version
+last 1 firefox version
+last 1 safari version
