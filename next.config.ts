@@ -1,4 +1,10 @@
 import type { NextConfig } from "next";
+import path from "node:path";
+
+const modernPolyfillStub = path.join(
+  process.cwd(),
+  "src/lib/modern-polyfill-stub.js"
+);
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -10,6 +16,8 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ["jspdf", "jspdf-autotable"],
+    // Avoid merging lazy-loaded section CSS from every route into one shared chunk.
+    cssChunking: false,
   },
   async redirects() {
     return [
@@ -44,6 +52,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
+  },
+  webpack(config) {
+    // Next.js injects polyfill-module unconditionally; alias to a minimal stub so
+    // Baseline 2020+ polyfills (Array.at, flat, fromEntries, etc.) are not shipped.
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "../build/polyfills/polyfill-module": modernPolyfillStub,
+      "next/dist/build/polyfills/polyfill-module": modernPolyfillStub,
+    };
+    return config;
   },
 };
 

@@ -74,7 +74,7 @@ export function PublicSectorSalaries() {
                   </div>
 
                   <div className={styles.iconWrap}>
-                    <Icon className="h-8 w-8" strokeWidth={1.6} aria-hidden />
+                    <Icon strokeWidth={1.6} aria-hidden />
                   </div>
 
                   <h3>{toHeadingCase(topic.title)}</h3>

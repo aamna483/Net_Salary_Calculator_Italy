@@ -145,6 +145,12 @@
     box-shadow 0.35s ease;
 }
 
+.iconCircle svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
 .card:hover .iconCircle {
   transform: scale(1.06);
   background: var(--card-accent);

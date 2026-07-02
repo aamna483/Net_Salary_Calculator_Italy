@@ -69,62 +69,49 @@
   }
 }
 
-@keyframes motion-shimmer-sweep {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+/* FadeIn scroll-reveal (global classes — avoids a separate CSS-module chunk). */
+.fade-in {
+  opacity: 0;
+  transition:
+    opacity var(--motion-duration-slow) var(--motion-ease-out),
+    transform var(--motion-duration-slow) var(--motion-ease-out);
+  will-change: opacity, transform;
 }
 
-.motion-enter {
-  animation: motion-fade-in-up var(--motion-duration-slow) var(--motion-ease-out) both;
+.fade-in-visible {
+  opacity: 1;
+  transform: translate(0) scale(1) !important;
 }
 
-.motion-enter-delay-1 {
-  animation-delay: 0.08s;
+.fade-in-up {
+  transform: translateY(32px) scale(0.98);
 }
 
-.motion-enter-delay-2 {
-  animation-delay: 0.16s;
+.fade-in-down {
+  transform: translateY(-32px) scale(0.98);
 }
 
-.motion-enter-delay-3 {
-  animation-delay: 0.24s;
+.fade-in-left {
+  transform: translateX(32px) scale(0.98);
 }
 
-.motion-float {
-  animation: motion-float 7s ease-in-out infinite;
+.fade-in-right {
+  transform: translateX(-32px) scale(0.98);
 }
 
-.motion-float-alt {
-  animation: motion-float-alt 9s ease-in-out infinite;
+.fade-in-none {
+  transform: scale(0.98);
 }
 
-.motion-ken-burns {
-  animation: motion-ken-burns 22s ease-out forwards;
-}
-
-.motion-glow-pulse {
-  animation: motion-glow-pulse 5s ease-in-out infinite;
-}
-
-.motion-pop-in {
-  animation: motion-pop-in var(--motion-duration-base) var(--motion-ease-out) both;
+.fade-in-reduced {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .motion-enter,
-  .motion-enter-delay-1,
-  .motion-enter-delay-2,
-  .motion-enter-delay-3,
-  .motion-float,
-  .motion-float-alt,
-  .motion-ken-burns,
-  .motion-glow-pulse,
-  .motion-pop-in {
-    animation: none !important;
+  .fade-in {
+    transition: none;
+    will-change: auto;
   }
 
   html {

@@ -1,9 +1,9 @@
 [production]
-Chrome >= 100
-Edge >= 100
-Firefox >= 100
-Safari >= 15.4
-iOS >= 15.4
+chrome >= 111
+edge >= 111
+firefox >= 111
+safari >= 16.4
+ios >= 16.4
 not dead
 
 [development]

@@ -75,7 +75,7 @@ export function SalaryFactors() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className={styles.iconCircle}>
-                    <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
+                    <Icon strokeWidth={1.75} aria-hidden />
                   </div>
                   <h3>{toHeadingCase(factor)}</h3>
                   <span className={styles.cardShine} aria-hidden />

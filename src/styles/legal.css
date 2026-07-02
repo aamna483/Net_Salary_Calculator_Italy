@@ -1,0 +1,45 @@
+.legal-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.legal-content h1 {
+  margin-bottom: 24px;
+}
+
+.legal-content h2 {
+  margin-top: 40px;
+  margin-bottom: 16px;
+  font-size: 24px;
+}
+
+.legal-content h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.legal-content p {
+  margin-bottom: 16px;
+  max-width: none;
+}
+
+.legal-content ul,
+.legal-content ol {
+  margin: 16px 0 16px 24px;
+  color: var(--text-secondary);
+}
+
+.legal-content li {
+  margin-bottom: 8px;
+}
+
+.legal-content a {
+  color: var(--color-irpef);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-content a:hover {
+  color: var(--color-primary-hover);
+}

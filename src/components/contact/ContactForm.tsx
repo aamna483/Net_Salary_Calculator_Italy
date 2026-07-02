@@ -49,39 +49,39 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className={styles.form} noValidate>
-      <div className="form-group">
-        <label htmlFor="name" className="form-label">
+      <div className={styles.group}>
+        <label htmlFor="name" className={styles.label}>
           Nome completo
         </label>
         <input
           id="name"
           name="name"
           type="text"
-          className={`form-input ${errors.name ? "error" : ""}`}
+          className={`${styles.input} ${errors.name ? styles.inputError : ""}`}
           placeholder="Il tuo nome"
         />
-        {errors.name && <span className="form-error">{errors.name}</span>}
+        {errors.name && <span className={styles.errorMsg}>{errors.name}</span>}
       </div>
 
-      <div className="form-group">
-        <label htmlFor="email" className="form-label">
+      <div className={styles.group}>
+        <label htmlFor="email" className={styles.label}>
           Indirizzo email
         </label>
         <input
           id="email"
           name="email"
           type="email"
-          className={`form-input ${errors.email ? "error" : ""}`}
+          className={`${styles.input} ${errors.email ? styles.inputError : ""}`}
           placeholder="tu@esempio.it"
         />
-        {errors.email && <span className="form-error">{errors.email}</span>}
+        {errors.email && <span className={styles.errorMsg}>{errors.email}</span>}
       </div>
 
-      <div className="form-group">
-        <label htmlFor="subject" className="form-label">
+      <div className={styles.group}>
+        <label htmlFor="subject" className={styles.label}>
           Oggetto
         </label>
-        <select id="subject" name="subject" className="form-select">
+        <select id="subject" name="subject" className={styles.select}>
           <option value="general">Richiesta generale</option>
           <option value="accuracy">Accuratezza del calcolatore</option>
           <option value="feature">Richiesta funzionalità</option>
@@ -90,18 +90,18 @@ export function ContactForm() {
         </select>
       </div>
 
-      <div className="form-group">
-        <label htmlFor="message" className="form-label">
+      <div className={styles.group}>
+        <label htmlFor="message" className={styles.label}>
           Messaggio
         </label>
         <textarea
           id="message"
           name="message"
           rows={5}
-          className={`${styles.textarea} ${errors.message ? "error" : ""}`}
+          className={`${styles.textarea} ${errors.message ? styles.inputError : ""}`}
           placeholder="Come possiamo aiutarti?"
         />
-        {errors.message && <span className="form-error">{errors.message}</span>}
+        {errors.message && <span className={styles.errorMsg}>{errors.message}</span>}
       </div>
 
       <Button type="submit" size="lg" className={styles.submitBtn}>

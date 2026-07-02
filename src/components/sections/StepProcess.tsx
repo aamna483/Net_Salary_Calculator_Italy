@@ -91,7 +91,7 @@ function DesktopStepCard({
             className={`${styles.iconShape} ${highlighted ? styles.iconShapeHighlighted : ""}`}
             style={{ "--step-bg": STEP_BG[index] } as CSSProperties}
           >
-            <Icon className="h-7 w-7 shrink-0" strokeWidth={1.75} aria-hidden />
+            <Icon strokeWidth={1.75} aria-hidden />
           </div>
           <span className={`${styles.stepConnector} ${isActive ? styles.stepConnectorActive : ""}`} aria-hidden />
           <div className={styles.stepCopy}>
@@ -165,7 +165,7 @@ function MobileStep({
           className={`${styles.mobileShape} ${highlighted ? styles.mobileShapeHighlighted : ""}`}
           style={{ "--step-bg": STEP_BG[index] } as CSSProperties}
         >
-          <item.icon className="h-7 w-7 shrink-0" strokeWidth={1.75} aria-hidden />
+          <item.icon strokeWidth={1.75} aria-hidden />
         </div>
       </div>
       <div className={styles.mobileCopy}>

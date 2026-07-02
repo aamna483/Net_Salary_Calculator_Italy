@@ -2,6 +2,7 @@
 
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import "@/styles/legal.css";
 import styles from "./LegalLayout.module.css";
 
 interface LegalLayoutProps {

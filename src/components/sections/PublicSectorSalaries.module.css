@@ -137,6 +137,12 @@
   color: var(--accent);
 }
 
+.iconWrap svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
 .card h3 {
   margin: 0 0 14px;
   font-size: 17px;

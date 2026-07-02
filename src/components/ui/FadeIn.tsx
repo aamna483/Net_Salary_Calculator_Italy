@@ -2,12 +2,19 @@
 
 import { useInView } from "@/lib/useInView";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import styles from "./FadeIn.module.css";
+
+const DIRECTION_CLASS = {
+  up: "fade-in-up",
+  down: "fade-in-down",
+  left: "fade-in-left",
+  right: "fade-in-right",
+  none: "fade-in-none",
+} as const;
 
 interface FadeInProps {
   children: React.ReactNode;
   delay?: number;
-  direction?: "up" | "down" | "left" | "right" | "none";
+  direction?: keyof typeof DIRECTION_CLASS;
   className?: string;
 }
 
@@ -24,7 +31,14 @@ export function FadeIn({
   return (
     <div
       ref={ref}
-      className={`${styles.fadeIn} ${reducedMotion ? styles.reducedMotion : styles[direction]} ${visible ? styles.visible : ""} ${className}`}
+      className={[
+        "fade-in",
+        reducedMotion ? "fade-in-reduced" : DIRECTION_CLASS[direction],
+        visible ? "fade-in-visible" : "",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       style={reducedMotion ? undefined : { transitionDelay: `${delay}s` }}
     >
       {children}
