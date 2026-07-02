@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CcnlPage } from "@/components/pages/CcnlPage";
+import { openGraphImages, twitterImages } from "@/lib/og-images";
 import {
   CCNL_COMMERCIO_PAGE_FOCUS_KEYWORD,
   CCNL_COMMERCIO_PAGE_META_DESCRIPTION,
@@ -34,13 +35,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: CCNL_COMMERCIO_PAGE_META_TITLE,
     description: CCNL_COMMERCIO_PAGE_META_DESCRIPTION,
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: CCNL_COMMERCIO_PAGE_META_TITLE }],
+    images: openGraphImages(CCNL_COMMERCIO_PAGE_META_TITLE, "ccnl"),
   },
   twitter: {
     card: "summary_large_image",
     title: CCNL_COMMERCIO_PAGE_META_TITLE,
     description: CCNL_COMMERCIO_PAGE_META_DESCRIPTION,
-    images: ["/og-image.svg"],
+    images: twitterImages("ccnl"),
   },
 };
 

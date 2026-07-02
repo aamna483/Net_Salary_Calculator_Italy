@@ -12,7 +12,6 @@ export function CcnlComparison() {
     <section id="confronto-ccnl" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={CCNL_IMAGES.comparison}
-        alt="Confronto tra accordi CCNL in Italia"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

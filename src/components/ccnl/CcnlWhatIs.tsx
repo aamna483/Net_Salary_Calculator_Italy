@@ -13,15 +13,18 @@ export function CcnlWhatIs() {
       <div className="container">
         <SectionMediaLayout
           image={CCNL_IMAGES.whatIs}
-          alt="Contratto collettivo nazionale di lavoro commercio e terziario"
           variant="split-left"
           className={styles.splitLayout}
           frameClassName={styles.visualFrame}
           imageClassName={styles.visualImage}
+          heading={
+            <>
+              <span className="section-label">Definizione</span>
+              <Heading level={2}>Che Cos&apos;è il CCNL Commercio ?</Heading>
+            </>
+          }
         >
           <div className={styles.content}>
-            <span className="section-label">Definizione</span>
-            <Heading level={2}>Che Cos&apos;è il CCNL Commercio ?</Heading>
             <p>
               Il <strong>ccnl commercio</strong>, la CCNL (Convenzione Nazionale di Lavoro),
               è un contratto collettivo nazionale di lavoro tra associazioni di datori di lavoro

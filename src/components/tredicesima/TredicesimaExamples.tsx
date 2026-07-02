@@ -12,7 +12,6 @@ export function TredicesimaExamples() {
     <section id="esempio-tredicesima" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={TREDICESIMA_IMAGES.examples}
-        alt="Esempi di calcolo della tredicesima mensilità"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

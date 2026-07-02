@@ -252,24 +252,27 @@
   .nav {
     position: fixed;
     top: calc(14px + 50px + 12px);
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
-    width: auto;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    /* Viewport-based sizing so the panel isn't shrunk by the floating bar's
+       backdrop-filter containing block. */
+    width: min(480px, calc(100vw - 24px));
     max-width: none;
+    max-height: min(72dvh, calc(100dvh - 108px));
     z-index: 1001;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
     gap: 16px;
-    padding: 20px 16px 24px;
+    padding: 20px 18px 24px;
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--color-border);
     border-radius: 24px;
     box-shadow: 0 20px 48px rgba(20, 32, 27, 0.14);
-    transform: translateY(-12px);
+    transform: translateX(-50%) translateY(-12px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -281,7 +284,7 @@
   }
 
   .navOpen {
-    transform: translateY(0);
+    transform: translateX(-50%) translateY(0);
     opacity: 1;
     visibility: visible;
     pointer-events: auto;

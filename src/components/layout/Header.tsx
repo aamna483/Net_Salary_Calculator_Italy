@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { LogoLink } from "@/components/brand/LogoLink";
 import { ScrollSpy } from "@/components/ui/ScrollSpy";
-import { NAV_LINKS } from "@/lib/constants";
+import { NAV_LINKS, CONTACT_PAGE_SLUG } from "@/lib/constants";
 import styles from "./Header.module.css";
 
 const HOME_SECTIONS = ["calculator", "how-it-works", "salary-breakdown", "faq"];
@@ -84,7 +84,7 @@ export function Header() {
           </nav>
 
           <div className={styles.rightActions}>
-            <Link href="/contact" className={styles.secondaryLink} onClick={closeMenu}>
+            <Link href={CONTACT_PAGE_SLUG} className={styles.secondaryLink} onClick={closeMenu}>
               Contattaci
             </Link>
             <Link href="#calculator" className={styles.headerCta} onClick={closeMenu}>

@@ -56,9 +56,11 @@ export function IrpefNonResidents() {
           <FadeIn direction="none" className={styles.visual}>
             <div className={styles.visualFrame}>
               <Image
-                src={IRPEF_IMAGES.nonResidents}
-                alt="Documenti fiscali italiani, passaporto e mappa dell'Italia per contribuenti non residenti"
+                src={IRPEF_IMAGES.nonResidents.src}
+                alt={IRPEF_IMAGES.nonResidents.alt}
+                title={IRPEF_IMAGES.nonResidents.description}
                 fill
+                loading="lazy"
                 sizes="(max-width: 900px) 100vw, 400px"
                 className={styles.visualImage}
               />

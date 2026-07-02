@@ -12,7 +12,6 @@ export function CcnlSalaryTable() {
     <section id="tabelle-retributive" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={CCNL_IMAGES.salaryTable}
-        alt="Tabelle retributive CCNL commercio 2026"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

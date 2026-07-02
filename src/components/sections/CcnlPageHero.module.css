@@ -68,3 +68,9 @@
   font-weight: 700;
 }
 
+@media (max-width: 768px) {
+  .hero {
+    padding: calc(var(--header-height) + 32px) 0 48px;
+  }
+}
+

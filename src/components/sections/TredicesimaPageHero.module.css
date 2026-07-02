@@ -76,6 +76,6 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: calc(var(--header-height) + 40px) 0 56px;
+    padding: calc(var(--header-height) + 32px) 0 48px;
   }
 }

@@ -49,9 +49,11 @@
 /* Flat-top hexagon clip — applied inline on .hexBorder / .hexInner */
 
 .honeycomb {
-  --hex-w: min(300px, 31vw);
-  --hex-gap: 12px;
-  --hex-overlap: 52px;
+  --hex-gap: 10px;
+  /* Column unit = half a hexagon. Sized so the whole 6-column grid always fits
+     inside the container (max 1200px, 24px side padding) without overflowing. */
+  --hex-w: min(150px, calc((min(100vw, 1200px) - 60px - 5 * var(--hex-gap)) / 6));
+  --hex-overlap: calc(var(--hex-w) * 0.35);
 
   display: grid;
   grid-template-columns: repeat(6, var(--hex-w));
@@ -96,7 +98,7 @@
 }
 
 .hexCard {
-  width: var(--hex-w);
+  width: 100%;
   filter: drop-shadow(0 10px 28px rgba(11, 122, 94, 0.14));
   transition: transform 0.35s ease, filter 0.35s ease;
 }
@@ -161,8 +163,8 @@
 
 @media (max-width: 900px) {
   .honeycomb {
-    --hex-w: min(220px, 42vw);
-    --hex-overlap: 40px;
+    --hex-w: min(150px, calc((min(100vw, 1200px) - 60px - 3 * var(--hex-gap)) / 4));
+    --hex-overlap: calc(var(--hex-w) * 0.35);
     grid-template-columns: repeat(4, var(--hex-w));
   }
 
@@ -197,12 +199,12 @@
 
 @media (max-width: 560px) {
   .honeycomb {
-    --hex-w: min(300px, 88vw);
+    --hex-w: min(420px, 92vw);
     --hex-overlap: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
   }
 
   .hexCell,
@@ -216,10 +218,35 @@
 
   .hexCard {
     width: 100%;
+    filter: drop-shadow(0 8px 22px rgba(11, 122, 94, 0.12));
+  }
+
+  /* Hexagon shape clips long text on narrow screens — use full cards instead. */
+  .hexBorder {
+    aspect-ratio: auto;
+    clip-path: none;
+    border-radius: 20px;
+    padding: 2px;
+    place-items: stretch;
+  }
+
+  .hexInner {
+    width: 100%;
+    height: auto;
+    clip-path: none;
+    border-radius: 18px;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 24px 22px;
+    overflow: visible;
+  }
+
+  .hexInner h3 {
+    font-size: 17px;
   }
 
   .hexInner p {
-    font-size: 13px;
-    line-height: 1.65;
+    font-size: 14px;
+    line-height: 1.7;
   }
 }

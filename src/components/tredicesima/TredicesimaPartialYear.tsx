@@ -3,9 +3,7 @@
 import { Heading } from "@/components/ui/Heading";
 import { CalendarRange } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import { TREDICESIMA_PARTIAL_YEAR_EXAMPLE } from "@/lib/tredicesima-page-data";
-import { TREDICESIMA_IMAGES } from "@/lib/tredicesima-images";
 import styles from "./TredicesimaPartialYear.module.css";
 
 const MATURATION_MONTHS = [
@@ -29,15 +27,7 @@ export function TredicesimaPartialYear() {
 
   return (
     <section id="esempio-meno-12-mesi" className={`section ${styles.section}`}>
-      <SectionMediaLayout
-        image={TREDICESIMA_IMAGES.partialYear}
-        alt="Calcolo tredicesima per meno di 12 mesi lavorati"
-        variant="background"
-        className={styles.mediaStage}
-        imageClassName={styles.mediaImage}
-        overlayClassName={styles.mediaOverlay}
-      >
-        <div className="container">
+      <div className="container">
         <div className={styles.layout}>
           <FadeIn className={styles.content}>
             <span className="section-label">Maturazione parziale</span>
@@ -82,8 +72,7 @@ export function TredicesimaPartialYear() {
             </div>
           </FadeIn>
         </div>
-        </div>
-      </SectionMediaLayout>
+      </div>
     </section>
   );
 }

@@ -11,7 +11,6 @@ export function RalExplainer() {
       <div className="container">
         <SectionMediaLayout
           image={HOME_IMAGES.ralExplainer}
-          alt="Retribuzione annua lorda RAL spiegata"
           variant="split-left"
           className={styles.mediaSplit}
           frameClassName={styles.mediaFrame}

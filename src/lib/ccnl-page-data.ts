@@ -327,7 +327,7 @@ export const CCNL_COMPARISON_ROWS = [
 
 export const CCNL_FAQ_ITEMS = [
   {
-    question: "D1: Cos'è un CCNL (Contratto Collettivo Nazionale di Lavoro)?",
+    question: "Cos'è un CCNL (Contratto Collettivo Nazionale di Lavoro)?",
     answer:
       "Un CCNL è un contratto tra associazioni di datori di lavoro e dipendenti che stabilisce standard minimi di impiego per i lavoratori di uno specifico settore.",
   },
@@ -342,7 +342,7 @@ export const CCNL_FAQ_ITEMS = [
       "Lo stipendio nel CCNL Metalmeccanico viene calcolato in base al livello di inquadramento professionale del dipendente, all'esperienza e alle indennità contrattuali previste.",
   },
   {
-    question: "Quanti livelli ci sono nel CCNL Commerce?",
+    question: "Quanti livelli ci sono nel CCNL Commercio?",
     answer:
       "Il ccnl commercio generalmente comprende sette livelli professionali utilizzati per classificare i dipendenti in base alle loro mansioni, esperienza e responsabilità. Nel settore commerciale, i 7 livelli chiariscono l'intera struttura.",
   },

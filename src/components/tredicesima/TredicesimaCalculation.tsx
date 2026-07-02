@@ -16,16 +16,19 @@ export function TredicesimaCalculation() {
       <div className="container">
         <SectionMediaLayout
           image={TREDICESIMA_IMAGES.calculation}
-          alt="Formula di calcolo della tredicesima mensilità"
           variant="split-left"
           className={styles.mediaSplit}
           frameClassName={styles.mediaFrame}
           imageClassName={styles.mediaImage}
+          heading={
+            <>
+              <span className="section-label">Formula</span>
+              <Heading level={2}>Come Viene Calcolata La Tredicesima?</Heading>
+            </>
+          }
         >
           <div className={styles.contentStack}>
             <div className={styles.intro}>
-              <span className="section-label">Formula</span>
-              <Heading level={2}>Come Viene Calcolata La Tredicesima?</Heading>
               <p>
                 Il calcolo della tredicesima viene generalmente effettuato utilizzando la
                 retribuzione lorda mensile annua. Una formula comune utilizzata per il calcolo

@@ -40,9 +40,11 @@ export function CcnlLevels() {
           <div className={styles.tableWrap}>
             <div className={styles.tableBanner}>
               <Image
-                src={CCNL_IMAGES.levels}
-                alt="Livelli e progressione di carriera CCNL commercio"
+                src={CCNL_IMAGES.levels.src}
+                alt={CCNL_IMAGES.levels.alt}
+                title={CCNL_IMAGES.levels.description}
                 fill
+                loading="lazy"
                 sizes="(max-width: 1180px) 100vw, 1180px"
                 className={styles.bannerImage}
               />

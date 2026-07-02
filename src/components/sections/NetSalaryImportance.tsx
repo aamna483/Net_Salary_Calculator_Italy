@@ -3,10 +3,12 @@
 import { Heading } from "@/components/ui/Heading";
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/FadeIn";
-import netSalaryImportanceImg from "../../../public/images/net-salary-importance.jpg";
+import { HOME_IMAGES } from "@/lib/home-images";
 import styles from "./NetSalaryImportance.module.css";
 
 export function NetSalaryImportance() {
+  const image = HOME_IMAGES.netImportance;
+
   return (
     <section id="perche-calcolare-stipendio-netto" className={`section ${styles.section}`}>
       <div className="container">
@@ -14,9 +16,11 @@ export function NetSalaryImportance() {
           <div className={styles.media}>
             <div className={styles.mediaFrame}>
               <Image
-                src={netSalaryImportanceImg}
-                alt="Pianificazione del budget mensile in base allo stipendio netto"
+                src={image.src}
+                alt={image.alt}
+                title={image.description}
                 fill
+                loading="lazy"
                 sizes="(max-width: 1023px) 100vw, 520px"
                 className={styles.mediaImage}
               />

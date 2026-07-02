@@ -76,3 +76,10 @@ function capitalizeToken(token: string): string {
 export function toHeadingCase(text: string): string {
   return text.trim().split(/\s+/).map(capitalizeToken).join(" ");
 }
+
+/** Strip editorial numbering and render FAQ questions in Italian sentence case. */
+export function formatFaqQuestion(text: string): string {
+  const cleaned = text.trim().replace(/^D\d+:\s*/i, "");
+  if (!cleaned) return cleaned;
+  return cleaned.charAt(0).toLocaleUpperCase("it-IT") + cleaned.slice(1);
+}

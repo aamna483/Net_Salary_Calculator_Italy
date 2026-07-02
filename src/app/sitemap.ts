@@ -1,10 +1,15 @@
 import type { MetadataRoute } from "next";
 import {
+  ABOUT_PAGE_SLUG,
   BUSTA_PAGA_PAGE_SLUG,
+  CONTACT_PAGE_SLUG,
   CCNL_COMMERCIO_PAGE_SLUG,
+  DISCLAIMER_PAGE_SLUG,
   HOME_SLUG,
   IRPEF_PAGE_SLUG,
+  PRIVACY_PAGE_SLUG,
   SITE_URL,
+  TERMS_PAGE_SLUG,
   TREDICESIMA_PAGE_SLUG,
 } from "@/lib/constants";
 
@@ -23,11 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     CCNL_COMMERCIO_PAGE_SLUG,
     TREDICESIMA_PAGE_SLUG,
     BUSTA_PAGA_PAGE_SLUG,
-    "/privacy-policy",
-    "/terms-and-conditions",
-    "/disclaimer",
-    "/contact",
-    "/about-us",
+    PRIVACY_PAGE_SLUG,
+    TERMS_PAGE_SLUG,
+    DISCLAIMER_PAGE_SLUG,
+    CONTACT_PAGE_SLUG,
+    ABOUT_PAGE_SLUG,
   ];
 
   return routes.map((route) => ({

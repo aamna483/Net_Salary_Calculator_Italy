@@ -5,6 +5,7 @@ import Image from "next/image";
 import { FormEvent, useState } from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { toHeadingCase } from "@/lib/heading-case";
+import { HOME_IMAGES } from "@/lib/home-images";
 import { IRPEF_PAGE_SLUG } from "@/lib/constants";
 import styles from "./Hero.module.css";
 
@@ -36,12 +37,13 @@ export function Hero() {
 
   return (
     <section className={styles.hero}>
-      <div className={styles.heroBackdrop} aria-hidden>
+      <div className={styles.heroBackdrop}>
         <div className={styles.heroMediaPanel}>
           <Image
             className={styles.heroImage}
-            src="/images/hero-background-wide.webp"
-            alt=""
+            src={HOME_IMAGES.hero.src}
+            alt={HOME_IMAGES.hero.alt}
+            title={HOME_IMAGES.hero.description}
             fill
             priority
             sizes="100vw"

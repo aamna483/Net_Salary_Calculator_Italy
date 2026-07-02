@@ -39,7 +39,6 @@ export function IrpefHistorical() {
     <section id="storico-irpef" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={IRPEF_IMAGES.historical}
-        alt="Evoluzione storica degli scaglioni IRPEF in Italia"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

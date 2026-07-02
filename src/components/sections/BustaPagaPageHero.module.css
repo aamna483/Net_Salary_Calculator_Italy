@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   min-height: min(85vh, 900px);
-  padding: var(--header-height) 0 64px;
+  padding: calc(var(--header-height) + 48px) 0 64px;
   background: #f3faf7;
   overflow: hidden;
 }
@@ -82,4 +82,10 @@
 
 .inlineLink:hover {
   color: var(--color-net-hover);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: calc(var(--header-height) + 32px) 0 60px;
+  }
 }

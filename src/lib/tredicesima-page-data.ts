@@ -177,7 +177,7 @@ export const TREDICESIMA_TAX_COMPARISON = [
 
 export const TREDICESIMA_FAQ_ITEMS = [
   {
-    question: "D1: Come si calcola il TFR (Trattamento di Fine Rapporto)?",
+    question: "Come si calcola il TFR (Trattamento di Fine Rapporto)?",
     answer:
       "Il TFR viene generalmente calcolato dividendo la retribuzione lorda annua del dipendente per 13,5. L'importo maturato ogni anno viene quindi aggiunto al saldo esistente e rivalutato secondo le normative vigenti.",
   },

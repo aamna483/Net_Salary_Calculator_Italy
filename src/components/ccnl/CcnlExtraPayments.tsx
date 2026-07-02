@@ -13,7 +13,6 @@ export function CcnlExtraPayments() {
     <section id="tredicesima-quattordicesima" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={CCNL_IMAGES.extraPayments}
-        alt="Tredicesima e quattordicesima mensilità CCNL commercio"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

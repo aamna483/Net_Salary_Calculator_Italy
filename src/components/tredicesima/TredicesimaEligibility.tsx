@@ -14,16 +14,19 @@ export function TredicesimaEligibility() {
       <div className="container">
         <SectionMediaLayout
           image={TREDICESIMA_IMAGES.eligibility}
-          alt="Dipendenti con diritto alla tredicesima mensilità"
           variant="split-right"
           className={styles.mediaSplit}
           frameClassName={styles.mediaFrame}
           imageClassName={styles.mediaImage}
+          heading={
+            <>
+              <span className="section-label">Ammissibilità</span>
+              <Heading level={2}>Chi ha Diritto Tredicesima Mensilità ?</Heading>
+            </>
+          }
         >
           <div>
             <div className={styles.content}>
-              <span className="section-label">Ammissibilità</span>
-              <Heading level={2}>Chi ha Diritto Tredicesima Mensilità ?</Heading>
               <p>
                 La maggior parte dei dipendenti che lavorano con un contratto di lavoro in
                 Italia hanno diritto a ricevere la tredicesima mensilità. I requisiti di

@@ -6,6 +6,10 @@ import {
   INPS_RATE_STANDARD,
   IRPEF_BRACKETS,
 } from "./constants";
+import {
+  calculateMunicipalAddizionale,
+  calculateRegionalAddizionale,
+} from "./regional-tax";
 import { getRegionById } from "./regions";
 
 export interface SalaryInput {
@@ -67,24 +71,85 @@ function calculateIrpefLorda(imponibile: number): number {
   return Math.max(0, tax);
 }
 
-function calculateDetrazioneLavoro(imponibile: number): number {
-  if (imponibile <= 15000) return 1955;
-  if (imponibile <= 28000) {
-    return 1910 + (1190 * (28000 - imponibile)) / 13000;
-  }
-  if (imponibile <= 50000) {
-    return (1910 * (50000 - imponibile)) / 22000;
-  }
+function calculateDetrazioneLavoroBonus(imponibile: number): number {
+  if (imponibile > 25000 && imponibile <= 35000) return 65;
   return 0;
 }
 
+function calculateDetrazioneLavoro(imponibile: number): number {
+  let base = 0;
+
+  if (imponibile <= 15000) {
+    base = 1955;
+  } else if (imponibile <= 28000) {
+    base = 1910 + (1190 * (28000 - imponibile)) / 13000;
+  } else if (imponibile <= 50000) {
+    base = (1910 * (50000 - imponibile)) / 22000;
+  }
+
+  return base + calculateDetrazioneLavoroBonus(imponibile);
+}
+
+const CHILD_DEDUCTION_MAX = 950;
+const CHILD_INCOME_THRESHOLD_BASE = 95_000;
+const CHILD_INCOME_THRESHOLD_STEP = 15_000;
+/** Income plateau used by standard Italian net-salary calculators for child deductions. */
+const CHILD_TAPER_START = 25_000;
+
+function calculateSpouseDeduction(reddito: number): number {
+  if (reddito <= 0) return 0;
+  if (reddito <= 15_000) {
+    return Math.max(690, 800 - (110 * reddito) / 15_000);
+  }
+  if (reddito <= 40_000) return 690;
+  if (reddito >= 80_000) return 0;
+
+  return (690 * (80_000 - reddito)) / 40_000;
+}
+
+/**
+ * Figli a carico 21+ (art. 12 TUIR).
+ * One child uses the income-tapered formula aligned with payroll calculators;
+ * multiple children share the raised income threshold from Art. 12 instead of
+ * naïvely multiplying the single-child amount (which overstates the deduction).
+ */
+function calculateChildrenDeduction(reddito: number, childCount: number): number {
+  const children = Math.max(0, Math.floor(childCount));
+  if (children === 0) return 0;
+
+  const threshold =
+    CHILD_INCOME_THRESHOLD_BASE + CHILD_INCOME_THRESHOLD_STEP * (children - 1);
+
+  if (reddito <= 0) return children * CHILD_DEDUCTION_MAX;
+  if (reddito >= threshold) return 0;
+
+  if (children === 1) {
+    if (reddito <= CHILD_TAPER_START) return CHILD_DEDUCTION_MAX;
+    return (
+      (CHILD_DEDUCTION_MAX * (threshold - reddito)) /
+      (threshold - CHILD_TAPER_START)
+    );
+  }
+
+  return (
+    (children * CHILD_DEDUCTION_MAX * (threshold - reddito)) / threshold
+  );
+}
+
 function calculateDetrazioniFamiliari(
+  imponibile: number,
   hasSpouse: boolean,
   dependentChildren: number
 ): number {
+  const children = Math.max(0, Math.min(10, Math.floor(dependentChildren)));
   let total = 0;
-  if (hasSpouse) total += 690;
-  if (dependentChildren > 0) total += dependentChildren * 950;
+
+  if (hasSpouse) {
+    total += calculateSpouseDeduction(imponibile);
+  }
+
+  total += calculateChildrenDeduction(imponibile, children);
+
   return total;
 }
 
@@ -131,6 +196,10 @@ function calculateBonus100(
   return 0;
 }
 
+function roundCurrency(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
 export function calculateNetSalary(input: SalaryInput): SalaryBreakdown {
   const {
     ral,
@@ -145,45 +214,47 @@ export function calculateNetSalary(input: SalaryInput): SalaryBreakdown {
     welfareBenefit = 0,
   } = input;
 
+  const familyChildren = Math.max(
+    0,
+    Math.min(10, Math.floor(dependentChildren))
+  );
+
   const region = getRegionById(regionId);
-  const regionalRate = region?.regionalRate ?? 0.0173;
   const regionName = region?.name ?? "Italy (average)";
 
   const safeInpsRate = Math.min(Math.max(inpsRate, 0), 0.15);
-  const inps = ral * safeInpsRate;
-  const imponibile = ral - inps;
-  const irpefLorda = calculateIrpefLorda(imponibile);
-  const detrazioneLavoro = calculateDetrazioneLavoro(imponibile);
-  const detrazioniFamiliari = calculateDetrazioniFamiliari(
-    hasSpouse,
-    dependentChildren
+  const inps = roundCurrency(ral * safeInpsRate);
+  const imponibile = roundCurrency(ral - inps);
+  const irpefLorda = roundCurrency(calculateIrpefLorda(imponibile));
+  const detrazioneLavoro = roundCurrency(calculateDetrazioneLavoro(imponibile));
+  const detrazioniFamiliari = roundCurrency(
+    calculateDetrazioniFamiliari(imponibile, hasSpouse, familyChildren)
   );
   const { deduction: cuneoDeduction, exempt: cuneoExempt } =
     calculateCuneoFiscale(imponibile);
 
-  const irpefNetta = Math.max(
-    0,
-    irpefLorda - detrazioneLavoro - cuneoDeduction - detrazioniFamiliari
+  const irpefNetta = roundCurrency(
+    Math.max(0, irpefLorda - detrazioneLavoro - cuneoDeduction - detrazioniFamiliari)
   );
 
-  const regionalTax = imponibile * regionalRate;
-  const municipalTax = imponibile * municipalRate;
-  const bonus100 = calculateBonus100(
-    imponibile,
-    irpefLorda,
-    detrazioneLavoro,
-    bonus100Mode
+  const municipalTax = roundCurrency(
+    calculateMunicipalAddizionale(imponibile, municipalRate)
+  );
+  const regionalTax = roundCurrency(
+    calculateRegionalAddizionale(regionId, imponibile, irpefLorda, municipalRate)
   );
 
-  const totalTaxes = inps + irpefNetta + regionalTax + municipalTax;
-  const totalBenefits = cuneoExempt + bonus100 + welfareBenefit;
-  const netAnnual = Math.round((ral - totalTaxes + totalBenefits) * 100) / 100;
+  const bonus100 = roundCurrency(
+    calculateBonus100(imponibile, irpefLorda, detrazioneLavoro, bonus100Mode)
+  );
+
+  const totalTaxes = roundCurrency(inps + irpefNetta + regionalTax + municipalTax);
+  const totalBenefits = roundCurrency(cuneoExempt + bonus100 + welfareBenefit);
+  const netAnnual = roundCurrency(ral - totalTaxes + totalBenefits);
   const netMonthly =
-    monthlyPayments > 0
-      ? Math.round((netAnnual / monthlyPayments) * 100) / 100
-      : 0;
+    monthlyPayments > 0 ? roundCurrency(netAnnual / monthlyPayments) : 0;
   const grossMonthly =
-    monthlyPayments > 0 ? Math.round((ral / monthlyPayments) * 100) / 100 : 0;
+    monthlyPayments > 0 ? roundCurrency(ral / monthlyPayments) : 0;
 
   return {
     ral,
@@ -193,14 +264,14 @@ export function calculateNetSalary(input: SalaryInput): SalaryBreakdown {
     irpefLorda,
     detrazioneLavoro,
     detrazioniFamiliari,
-    cuneoDeduction,
-    cuneoExempt,
+    cuneoDeduction: roundCurrency(cuneoDeduction),
+    cuneoExempt: roundCurrency(cuneoExempt),
     irpefNetta,
     regionalTax,
     municipalTax,
     bonus100,
     welfareBenefit,
-    totalDeductions: totalTaxes - totalBenefits,
+    totalDeductions: roundCurrency(totalTaxes - totalBenefits),
     totalBenefits,
     grossMonthly,
     netAnnual,

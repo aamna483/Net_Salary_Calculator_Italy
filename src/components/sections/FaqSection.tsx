@@ -3,7 +3,7 @@
 import { FadeIn } from "@/components/ui/FadeIn";
 import type { AccordionItem } from "@/components/ui/Accordion";
 import { FaqGrid } from "@/components/ui/FaqGrid";
-import { toHeadingCase } from "@/lib/heading-case";
+import { formatFaqQuestion, toHeadingCase } from "@/lib/heading-case";
 import { FAQ_SECTION_TITLE } from "@/lib/faq-data";
 import styles from "./FAQ.module.css";
 
@@ -23,7 +23,7 @@ export function FaqSection({
     "@type": "FAQPage",
     mainEntity: items.map((item) => ({
       "@type": "Question",
-      name: item.question,
+      name: formatFaqQuestion(item.question),
       acceptedAnswer: {
         "@type": "Answer",
         text: item.answer,

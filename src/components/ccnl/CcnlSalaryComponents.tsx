@@ -52,9 +52,11 @@ export function CcnlSalaryComponents() {
 
             <div className={styles.mediaFrame}>
               <Image
-                src={CCNL_IMAGES.salaryComponents}
-                alt="Retribuzione base, EDR e contingenza CCNL commercio"
+                src={CCNL_IMAGES.salaryComponents.src}
+                alt={CCNL_IMAGES.salaryComponents.alt}
+                title={CCNL_IMAGES.salaryComponents.description}
                 fill
+                loading="lazy"
                 sizes="(max-width: 900px) 100vw, 44vw"
                 className={styles.mediaImage}
               />

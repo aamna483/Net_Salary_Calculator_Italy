@@ -1,10 +1,33 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import {
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import type { AccordionItem } from "@/components/ui/Accordion";
-import { toHeadingCase } from "@/lib/heading-case";
+import { formatFaqQuestion } from "@/lib/heading-case";
 import styles from "@/components/sections/FAQ.module.css";
+
+/** Space (px) reserved below the cards for one open answer, so the footer never shifts. */
+const ANSWER_RESERVE = 220;
+
+function useIsMobile(breakpoint = 768) {
+  const query = `(max-width: ${breakpoint}px)`;
+
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      const media = window.matchMedia(query);
+      media.addEventListener("change", onStoreChange);
+      return () => media.removeEventListener("change", onStoreChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
 
 function FaqChevron({ open }: { open: boolean }) {
   return (
@@ -57,9 +80,8 @@ function FaqCardArticle({
           onClick={onToggle}
           aria-expanded={isOpen}
           id={`faq-trigger-${index}`}
-          tabIndex={onToggle ? undefined : -1}
         >
-          <span className={styles.faqQuestionText}>{toHeadingCase(item.question)}</span>
+          <span className={styles.faqQuestionText}>{formatFaqQuestion(item.question)}</span>
           <span className={styles.chevronWrap}>
             <FaqChevron open={isOpen} />
           </span>
@@ -81,135 +103,89 @@ function FaqCardArticle({
   );
 }
 
-function FaqMeasureLayer({
-  measureRef,
-  rows,
-  items,
+type ColumnEntry = {
+  item: AccordionItem;
+  index: number;
+};
+
+function FaqColumn({
+  entries,
+  openIndex,
+  hoverIndex,
+  onToggle,
+  onHoverEnter,
+  onHoverLeave,
 }: {
-  measureRef: RefObject<HTMLDivElement | null>;
-  rows: AccordionItem[][];
-  items: readonly AccordionItem[];
+  entries: ColumnEntry[];
+  openIndex: number | null;
+  hoverIndex: number | null;
+  onToggle: (index: number) => void;
+  onHoverEnter: (index: number) => void;
+  onHoverLeave: () => void;
 }) {
   return (
-    <div ref={measureRef} className={styles.faqMeasure} aria-hidden>
-      <div className={styles.faqMeasureDesktop}>
-        {rows.map((rowItems, rowIndex) => (
-          <div key={rowIndex} className={styles.faqMeasureRowGroup}>
-            <div className={styles.faqMeasureScenario} data-faq-row={rowIndex}>
-              <div className={styles.faqRow}>
-                {rowItems.map((item, colIndex) => (
-                  <FaqCardArticle
-                    key={item.question}
-                    item={item}
-                    index={rowIndex * 2 + colIndex}
-                    isOpen={false}
-                  />
-                ))}
-              </div>
-            </div>
-            {rowItems.map((_, openCol) => (
-              <div key={openCol} className={styles.faqMeasureScenario} data-faq-row={rowIndex}>
-                <div className={styles.faqRow}>
-                  {rowItems.map((item, colIndex) => (
-                    <FaqCardArticle
-                      key={item.question}
-                      item={item}
-                      index={rowIndex * 2 + colIndex}
-                      isOpen={colIndex === openCol}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-
-      <div className={styles.faqMeasureMobile}>
-        {items.map((_, openIndex) => (
-          <div key={openIndex} className={styles.faqMeasureScenario} data-faq-mobile>
-            <div className={styles.faqRows}>
-              {items.map((item, index) => (
-                <div key={item.question} className={styles.faqRow}>
-                  <FaqCardArticle item={item} index={index} isOpen={index === openIndex} />
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className={styles.faqColumn}>
+      {entries.map(({ item, index }) => (
+        <FadeIn
+          key={item.question}
+          delay={index * 0.03}
+          direction="none"
+          className={`${styles.faqGridItem} ${openIndex === index ? styles.faqGridItemOpen : ""}`}
+        >
+          <FaqCardArticle
+            item={item}
+            index={index}
+            isOpen={openIndex === index}
+            isHovered={hoverIndex === index}
+            onToggle={() => onToggle(index)}
+            onHoverEnter={() => onHoverEnter(index)}
+            onHoverLeave={onHoverLeave}
+          />
+        </FadeIn>
+      ))}
     </div>
   );
 }
 
-function useFaqReservedHeights(
-  measureRef: RefObject<HTMLDivElement | null>,
-  rowCount: number,
-  itemCount: number,
-) {
-  const [heights, setHeights] = useState<{ rows: number[]; mobile: number }>({
-    rows: [],
-    mobile: 0,
-  });
-
-  useLayoutEffect(() => {
-    const root = measureRef.current;
-    if (!root) return;
-
-    const measure = () => {
-      const rowHeights: number[] = [];
-
-      for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
-        const scenarios = root.querySelectorAll(`[data-faq-row="${rowIndex}"]`);
-        let rowMax = 0;
-        scenarios.forEach((scenario) => {
-          rowMax = Math.max(rowMax, scenario.getBoundingClientRect().height);
-        });
-        rowHeights[rowIndex] = rowMax;
-      }
-
-      let mobileMax = 0;
-      root.querySelectorAll("[data-faq-mobile]").forEach((scenario) => {
-        mobileMax = Math.max(mobileMax, scenario.getBoundingClientRect().height);
-      });
-
-      setHeights((current) => {
-        const sameRows =
-          current.rows.length === rowHeights.length &&
-          current.rows.every((value, index) => value === rowHeights[index]);
-        if (sameRows && current.mobile === mobileMax) {
-          return current;
-        }
-        return { rows: rowHeights, mobile: mobileMax };
-      });
-    };
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(root);
-    return () => observer.disconnect();
-  }, [measureRef, rowCount, itemCount]);
-
-  return heights;
-}
-
 export function FaqGrid({ items }: { items: readonly AccordionItem[] }) {
-  const measureRef = useRef<HTMLDivElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const isMobile = useIsMobile();
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [reservedHeight, setReservedHeight] = useState<number | undefined>(
+    undefined,
+  );
 
-  const rows = useMemo(() => {
-    const pairs: AccordionItem[][] = [];
-    for (let i = 0; i < items.length; i += 2) {
-      pairs.push(items.slice(i, i + 2));
-    }
-    return pairs;
+  // Measure the collapsed height and reserve room for one open answer, so the
+  // grid keeps a constant height (no footer shift) while answers expand inline.
+  useLayoutEffect(() => {
+    if (openIndex !== null) return;
+    const el = innerRef.current;
+    if (!el) return;
+    setReservedHeight(el.offsetHeight + ANSWER_RESERVE);
+  }, [openIndex, isMobile, items]);
+
+  const wrapStyle = reservedHeight ? { minHeight: reservedHeight } : undefined;
+
+  const columns = useMemo(() => {
+    const left: ColumnEntry[] = [];
+    const right: ColumnEntry[] = [];
+
+    items.forEach((item, index) => {
+      const entry = { item, index };
+      if (index % 2 === 0) {
+        left.push(entry);
+      } else {
+        right.push(entry);
+      }
+    });
+
+    return [left, right];
   }, [items]);
 
-  const { rows: rowHeights, mobile: mobileHeight } = useFaqReservedHeights(
-    measureRef,
-    rows.length,
-    items.length,
+  const mobileEntries = useMemo(
+    () => items.map((item, index) => ({ item, index })),
+    [items],
   );
 
   const handleToggle = (index: number) => {
@@ -217,53 +193,36 @@ export function FaqGrid({ items }: { items: readonly AccordionItem[] }) {
     setOpenIndex((current) => (current === index ? null : index));
   };
 
+  if (isMobile) {
+    return (
+      <div className={styles.faqGridWrap} style={wrapStyle}>
+        <div ref={innerRef}>
+          <FaqColumn
+            entries={mobileEntries}
+            openIndex={openIndex}
+            hoverIndex={hoverIndex}
+            onToggle={handleToggle}
+            onHoverEnter={setHoverIndex}
+            onHoverLeave={() => setHoverIndex(null)}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className={styles.faqGridWrap}>
-      <FaqMeasureLayer measureRef={measureRef} rows={rows} items={items} />
-
-      <div
-        className={styles.faqRows}
-        style={
-          mobileHeight
-            ? ({ "--faq-grid-min-mobile": `${mobileHeight}px` } as CSSProperties)
-            : undefined
-        }
-      >
-        {rows.map((rowItems, rowIndex) => (
-          <div
-            key={rowIndex}
-            className={styles.faqRow}
-            style={
-              rowHeights[rowIndex]
-                ? ({ minHeight: `${rowHeights[rowIndex]}px` } as CSSProperties)
-                : undefined
-            }
-          >
-            {rowItems.map((item, colIndex) => {
-              const index = rowIndex * 2 + colIndex;
-              const isOpen = openIndex === index;
-              const isHovered = hoverIndex === index;
-
-              return (
-                <FadeIn
-                  key={item.question}
-                  delay={index * 0.03}
-                  direction="none"
-                  className={styles.faqGridItem}
-                >
-                  <FaqCardArticle
-                    item={item}
-                    index={index}
-                    isOpen={isOpen}
-                    isHovered={isHovered}
-                    onToggle={() => handleToggle(index)}
-                    onHoverEnter={() => setHoverIndex(index)}
-                    onHoverLeave={() => setHoverIndex(null)}
-                  />
-                </FadeIn>
-              );
-            })}
-          </div>
+    <div className={styles.faqGridWrap} style={wrapStyle}>
+      <div className={styles.faqColumns} ref={innerRef}>
+        {columns.map((column, columnIndex) => (
+          <FaqColumn
+            key={columnIndex}
+            entries={column}
+            openIndex={openIndex}
+            hoverIndex={hoverIndex}
+            onToggle={handleToggle}
+            onHoverEnter={setHoverIndex}
+            onHoverLeave={() => setHoverIndex(null)}
+          />
         ))}
       </div>
     </div>

@@ -13,7 +13,6 @@ export function CcnlMetalmeccanicoWelfare() {
     <section id="welfare-metalmeccanico" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={CCNL_IMAGES.welfare}
-        alt="Welfare e prestazioni assistenziali metalmeccanici 2026"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

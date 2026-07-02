@@ -2,3 +2,9 @@
   padding: calc(var(--header-height) + 48px) 0 80px;
   min-height: 60vh;
 }
+
+@media (max-width: 768px) {
+  .main {
+    padding: calc(var(--header-height) + 32px) 0 60px;
+  }
+}

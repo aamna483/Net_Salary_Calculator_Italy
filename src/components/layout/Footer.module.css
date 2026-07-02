@@ -281,8 +281,18 @@
   .social {
     width: 100%;
     max-width: none;
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: clamp(4px, 1.6vw, 12px);
+  }
+
+  .socialLink {
+    flex: 1 1 0;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    max-width: 44px;
+    aspect-ratio: 1 / 1;
   }
 }
 
@@ -303,13 +313,18 @@
   }
 
   .social {
-    gap: 7px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: clamp(4px, 1.6vw, 10px);
   }
 
   .socialLink {
-    width: 42px;
-    height: 42px;
-    flex: 0 0 42px;
+    flex: 1 1 0;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    max-width: 42px;
+    aspect-ratio: 1 / 1;
   }
 
   .socialIcon,

@@ -33,7 +33,7 @@
 }
 
 .visualImage {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
@@ -54,6 +54,48 @@
 
 .content > * {
   flex: 1;
+}
+
+/* Split layout with a dedicated heading area.
+   Desktop: image column spans both rows, heading sits above content. */
+.hasHeading {
+  grid-template-areas:
+    "visual heading"
+    "visual content";
+  grid-template-rows: auto 1fr;
+}
+
+.hasHeading.splitReverse {
+  direction: ltr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-areas:
+    "heading visual"
+    "content visual";
+}
+
+.headingArea {
+  grid-area: heading;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.headingArea h2 {
+  margin: 0;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hasHeading .visual {
+  grid-area: visual;
+  align-self: stretch;
+}
+
+.hasHeading .content {
+  grid-area: content;
 }
 
 .stage {
@@ -146,6 +188,20 @@
   .splitReverse {
     grid-template-columns: 1fr;
     direction: ltr;
+  }
+
+  .hasHeading,
+  .hasHeading.splitReverse {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "heading"
+      "visual"
+      "content";
+  }
+
+  .headingArea {
+    justify-content: flex-start;
   }
 
   .visualFrame {

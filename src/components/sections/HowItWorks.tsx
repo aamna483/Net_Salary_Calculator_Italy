@@ -18,7 +18,6 @@ export function HowItWorks() {
 
       <SectionMediaLayout
         image={HOME_IMAGES.howItWorks}
-        alt="Come utilizzare il calcolatore dello stipendio netto"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

@@ -17,6 +17,31 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        source: "/contact",
+        destination: "/contattaci",
+        permanent: true,
+      },
+      {
+        source: "/about-us",
+        destination: "/chi-siamo",
+        permanent: true,
+      },
+      {
+        source: "/privacy-policy",
+        destination: "/informativa-privacy",
+        permanent: true,
+      },
+      {
+        source: "/terms-and-conditions",
+        destination: "/termini-e-condizioni",
+        permanent: true,
+      },
+      {
+        source: "/disclaimer",
+        destination: "/avvertenze-legali",
+        permanent: true,
+      },
     ];
   },
 };

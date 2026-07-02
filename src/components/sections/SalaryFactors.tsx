@@ -40,7 +40,6 @@ export function SalaryFactors() {
     <section id="salary-factors" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={HOME_IMAGES.salaryFactors}
-        alt="Fattori che influenzano il calcolo dello stipendio netto"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

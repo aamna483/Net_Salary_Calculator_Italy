@@ -23,9 +23,11 @@ export function IrpefBrackets2026() {
           <FadeIn direction="none" delay={0.08} className={styles.visual}>
             <div className={styles.visualFrame}>
               <Image
-                src={IRPEF_IMAGES.brackets}
-                alt="Scaglioni IRPEF 2026"
+                src={IRPEF_IMAGES.brackets.src}
+                alt={IRPEF_IMAGES.brackets.alt}
+                title={IRPEF_IMAGES.brackets.description}
                 fill
+                loading="lazy"
                 sizes="(max-width: 900px) 100vw, 400px"
                 className={styles.visualImage}
               />

@@ -3,14 +3,7 @@
 }
 
 .splitLayout {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.splitLayout > :nth-child(2) {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: stretch;
 }
 
 .visualFrame {

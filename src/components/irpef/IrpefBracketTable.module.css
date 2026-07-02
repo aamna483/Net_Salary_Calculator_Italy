@@ -101,6 +101,7 @@
   .wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    max-width: 100%;
   }
 
   .tableBracket th:last-child,
@@ -110,7 +111,44 @@
 
   .table th,
   .table td {
-    padding: 13px 16px;
+    padding: 13px 14px;
     font-size: 14px;
+  }
+
+  .table th,
+  .table td,
+  .tableBracket th,
+  .tableBracket td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .tableBracket th:first-child,
+  .tableBracket td:first-child {
+    width: 62%;
+  }
+
+  .tableBracket th:last-child,
+  .tableBracket td:last-child {
+    width: 38%;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px 12px;
+    font-size: 13px;
+  }
+
+  .table th {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .rateBadge {
+    min-width: 0;
+    padding: 5px 10px;
+    font-size: 12px;
   }
 }

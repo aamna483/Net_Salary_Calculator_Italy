@@ -32,7 +32,6 @@ export function IrpefTaxTypes() {
     <section id="tipologie-tasse" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={IRPEF_IMAGES.taxTypes}
-        alt="Tipologie di tasse in Italia"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

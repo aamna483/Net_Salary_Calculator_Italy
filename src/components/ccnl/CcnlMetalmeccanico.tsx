@@ -28,9 +28,11 @@ export function CcnlMetalmeccanico() {
 
             <div className={styles.mediaFrame}>
               <Image
-                src={CCNL_IMAGES.metalmeccanico}
-                alt="CCNL metalmeccanico e tabelle salariali 2026"
+                src={CCNL_IMAGES.metalmeccanico.src}
+                alt={CCNL_IMAGES.metalmeccanico.alt}
+                title={CCNL_IMAGES.metalmeccanico.description}
                 fill
+                loading="lazy"
                 sizes="(max-width: 900px) 100vw, 44vw"
                 className={styles.mediaImage}
               />

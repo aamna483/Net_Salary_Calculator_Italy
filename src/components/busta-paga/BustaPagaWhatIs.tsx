@@ -11,16 +11,19 @@ export function BustaPagaWhatIs() {
       <div className="container">
         <SectionMediaLayout
           image={BUSTA_PAGA_IMAGES.whatIs}
-          alt="Documento busta paga italiana"
           variant="split-left"
           className={styles.mediaSplit}
           frameClassName={styles.mediaFrame}
           imageClassName={styles.mediaImage}
           fadeDirection="none"
+          heading={
+            <>
+              <span className="section-label">Definizione</span>
+              <Heading level={2}>Che Cosa Si Intende Per Busta Paga?</Heading>
+            </>
+          }
         >
           <div className={styles.content}>
-            <span className="section-label">Definizione</span>
-            <Heading level={2}>Che Cosa Si Intende Per Busta Paga?</Heading>
             <p>
               La busta paga è un documento ufficiale che attesta i guadagni e le detrazioni di
               un dipendente per un periodo di tempo specifico, emesso dal datore di lavoro.

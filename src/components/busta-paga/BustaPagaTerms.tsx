@@ -16,7 +16,6 @@ export function BustaPagaTerms() {
     <section id="termini-busta-paga" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={BUSTA_PAGA_IMAGES.terms}
-        alt="Termini comuni sulla busta paga italiana"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

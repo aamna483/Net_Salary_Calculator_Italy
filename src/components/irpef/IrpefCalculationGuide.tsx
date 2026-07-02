@@ -21,7 +21,6 @@ export function IrpefCalculationGuide() {
 
         <IrpefSectionSplit
           image={IRPEF_IMAGES.calculation}
-          alt="Calcolo del reddito imponibile IRPEF"
           imagePosition="right"
         >
           <div className={styles.stack}>

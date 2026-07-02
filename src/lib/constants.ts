@@ -12,6 +12,11 @@ export const IRPEF_PAGE_SLUG = "/scaglioni-irpef";
 export const CCNL_COMMERCIO_PAGE_SLUG = "/ccnl-commercio";
 export const TREDICESIMA_PAGE_SLUG = "/calcola-la-tredicesima";
 export const BUSTA_PAGA_PAGE_SLUG = "/come-leggere-busta-paga";
+export const CONTACT_PAGE_SLUG = "/contattaci";
+export const ABOUT_PAGE_SLUG = "/chi-siamo";
+export const PRIVACY_PAGE_SLUG = "/informativa-privacy";
+export const TERMS_PAGE_SLUG = "/termini-e-condizioni";
+export const DISCLAIMER_PAGE_SLUG = "/avvertenze-legali";
 export const IRPEF_PAGE_META_TITLE =
   "Scaglioni IRPEF in Italia | Aliquote, calcolo e guida fiscale";
 export const IRPEF_PAGE_META_DESCRIPTION =
@@ -77,14 +82,14 @@ export const AUTHOR_PAGE_SLUG = "/autore";
 export const FOOTER_NAV = NAV_LINKS;
 
 export const LEGAL_LINKS = [
-  { href: "/privacy-policy", label: "Informativa sulla Privacy" },
-  { href: "/terms-and-conditions", label: "Termini e Condizioni" },
-  { href: "/disclaimer", label: "Avvertenze Legali" },
+  { href: PRIVACY_PAGE_SLUG, label: "Informativa sulla privacy" },
+  { href: TERMS_PAGE_SLUG, label: "Termini e condizioni" },
+  { href: DISCLAIMER_PAGE_SLUG, label: "Avvertenze legali" },
 ] as const;
 
 export const FOOTER_INFO_LINKS = [
-  { href: "/contact", label: "Contattaci" },
-  { href: "/about-us", label: "Chi Siamo" },
+  { href: CONTACT_PAGE_SLUG, label: "Contattaci" },
+  { href: ABOUT_PAGE_SLUG, label: "Chi siamo" },
   { href: AUTHOR_PAGE_SLUG, label: "Autore" },
 ] as const;
 

@@ -76,13 +76,6 @@ export const BUSTA_PAGA_REQUIRED_SECTIONS = [
   },
 ] as const;
 
-export const BUSTA_PAGA_TAX_CODE_ITEMS = [
-  "Reddito imponibile",
-  "IRPEF",
-  "Contributi previdenziali",
-  "Addizionali regionali e comunali",
-] as const;
-
 export const BUSTA_PAGA_TERMS = [
   {
     title: "Straordinari e bonus",
@@ -113,7 +106,7 @@ export const BUSTA_PAGA_TERMS = [
 
 export const BUSTA_PAGA_FAQ_ITEMS = [
   {
-    question: "D1: Come si legge la busta paga (cedolino)?",
+    question: "Come si legge la busta paga (cedolino)?",
     answer:
       "Esamina i dettagli del dipendente e del datore di lavoro, seguiti dal periodo di paga e dalla data di pagamento. Successivamente, controlla la tua retribuzione lorda mensile, guadagni e indennità. Dopo aver detratto tutte le tasse e le ritenute salariali dallo stipendio lordo, l'importo rimanente rappresenta la retribuzione netta.",
   },

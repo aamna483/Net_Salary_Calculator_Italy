@@ -12,7 +12,6 @@ export function TredicesimaTaxation() {
     <section id="tassazione" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={TREDICESIMA_IMAGES.taxation}
-        alt="Tassazione tredicesima, quattordicesima e TFR"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

@@ -31,7 +31,6 @@ export function TredicesimaFactors() {
     <section id="fattori-tredicesima" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={TREDICESIMA_IMAGES.factors}
-        alt="Fattori che influenzano il calcolo della tredicesima"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

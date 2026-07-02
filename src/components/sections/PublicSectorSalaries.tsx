@@ -41,7 +41,6 @@ export function PublicSectorSalaries() {
     <section id="public-sector" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={HOME_IMAGES.publicSector}
-        alt="Stipendi nel settore pubblico italiano"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

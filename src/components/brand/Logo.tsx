@@ -1,6 +1,13 @@
 import Image from "next/image";
 import { BRAND_NAME } from "@/lib/constants";
+import { siteImage } from "@/lib/site-image";
 import styles from "./Logo.module.css";
+
+const LOGO_IMAGE = siteImage(
+  "/images/logo.webp",
+  BRAND_NAME,
+  `Logo di ${BRAND_NAME}, calcolatore dello stipendio netto in Italia`
+);
 
 interface LogoProps {
   variant?: "light" | "dark";
@@ -30,13 +37,13 @@ export function Logo({
   if (!showWordmark) {
     return (
       <Image
-        src="/images/logo.webp"
-        alt=""
+        src={LOGO_IMAGE.src}
+        alt={LOGO_IMAGE.alt}
+        title={LOGO_IMAGE.description}
         width={iconPx}
         height={iconPx}
         className={`${styles.iconOnly} ${className ?? ""}`}
         priority
-        aria-hidden
       />
     );
   }
@@ -44,8 +51,9 @@ export function Logo({
   return (
     <span className={`${styles.brand} ${className ?? ""}`}>
       <Image
-        src="/images/logo.webp"
+        src={LOGO_IMAGE.src}
         alt=""
+        title={LOGO_IMAGE.description}
         width={iconPx}
         height={iconPx}
         className={styles.mark}

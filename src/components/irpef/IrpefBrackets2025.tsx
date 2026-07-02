@@ -44,7 +44,9 @@ export function IrpefBrackets2025() {
               <p className={pageStyles.subsectionIntro}>
                 Per l&apos;anno 2025, si applicano i seguenti tassi di progressione:
               </p>
-              <IrpefProgressiveTable rows={IRPEF_PROGRESSIVE_2025} />
+              <div className={pageStyles.tableBlock}>
+                <IrpefProgressiveTable rows={IRPEF_PROGRESSIVE_2025} />
+              </div>
               <p className={pageStyles.footnote}>
                 Il &ldquo;trattamento integrativo&rdquo; per i redditi fino alla somma di 15.000 euro è
                 stato preso in considerazione e richiesto anche per il 2025.

@@ -3,26 +3,91 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
+import {
+  AUTHOR_PAGE_SLUG,
+  BRAND_NAME,
+  CONTACT_PAGE_SLUG,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/constants";
+import { AUTHOR_IMAGE } from "@/lib/author-image";
+import { createSocialMetadata } from "@/lib/og-images";
 import styles from "./Autore.module.css";
 
+const title = "Autore";
+const description =
+  "Scopri chi cura i contenuti editoriali di Calcolo Stipendio: guide, articoli e aggiornamenti sul calcolo dello stipendio netto in Italia.";
+
 export const metadata: Metadata = {
-  title: "Autore",
-  description:
-    "Scopri chi cura i contenuti editoriali di Calcolo Stipendio: guide, articoli e aggiornamenti sul calcolo dello stipendio netto in Italia.",
+  title,
+  description,
+  robots: {
+    index: false,
+    follow: true,
+  },
+  alternates: {
+    canonical: `${SITE_URL}${AUTHOR_PAGE_SLUG}`,
+  },
+  ...createSocialMetadata({
+    title,
+    description,
+    url: `${SITE_URL}${AUTHOR_PAGE_SLUG}`,
+  }),
+};
+
+const authorSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: title,
+  description,
+  url: `${SITE_URL}${AUTHOR_PAGE_SLUG}`,
+  inLanguage: "it-IT",
+  mainEntity: {
+    "@type": "Person",
+    name: "Giulia Fontanelli",
+    url: `${SITE_URL}${AUTHOR_PAGE_SLUG}`,
+    image: `${SITE_URL}${AUTHOR_IMAGE.src}`,
+    jobTitle: "Autrice e curatrice dei contenuti",
+    worksFor: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    affiliation: {
+      "@type": "Organization",
+      name: BRAND_NAME,
+      url: SITE_URL,
+    },
+    knowsAbout: [
+      "Calcolo stipendio netto",
+      "Retribuzione lorda e netta",
+      "Fiscalita del lavoro dipendente",
+      "Contributi INPS",
+      "IRPEF",
+      "Busta paga",
+    ],
+  },
 };
 
 export default function AutorePage() {
   return (
     <LegalLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(authorSchema),
+        }}
+      />
       <div className={styles.profile}>
         <div className={styles.avatarWrap}>
           <Image
-            src="/images/author-giulia-fontanelli.png"
-            alt="Ritratto di Giulia Fontanelli"
+            src={AUTHOR_IMAGE.src}
+            alt={AUTHOR_IMAGE.alt}
+            title={AUTHOR_IMAGE.description}
             width={200}
             height={200}
             className={styles.avatar}
-            priority
+            loading="lazy"
           />
         </div>
         <div>
@@ -67,7 +132,7 @@ export default function AutorePage() {
 
       <p>
         Per domande editoriali o segnalazioni puoi scrivere dalla pagina{" "}
-        <Link href="/contact">Contattaci</Link>.
+        <Link href={CONTACT_PAGE_SLUG}>Contattaci</Link>.
       </p>
     </LegalLayout>
   );

@@ -45,7 +45,6 @@ export function SalaryExamples() {
     <section id="salary-examples" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={HOME_IMAGES.salaryExamples}
-        alt="Esempi di calcolo stipendio lordo netto"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}

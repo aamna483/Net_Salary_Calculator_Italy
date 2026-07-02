@@ -3,11 +3,11 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
+import type { SiteImage } from "@/lib/site-image";
 import styles from "./IrpefSectionSplit.module.css";
 
 type IrpefSectionSplitProps = {
-  image: string;
-  alt: string;
+  image: SiteImage;
   imagePosition?: "left" | "right";
   priority?: boolean;
   children: ReactNode;
@@ -15,7 +15,6 @@ type IrpefSectionSplitProps = {
 
 export function IrpefSectionSplit({
   image,
-  alt,
   imagePosition = "left",
   priority = false,
   children,
@@ -27,10 +26,12 @@ export function IrpefSectionSplit({
       <div className={styles.visual}>
         <div className={styles.visualFrame}>
           <Image
-            src={image}
-            alt={alt}
+            src={image.src}
+            alt={image.alt}
+            title={image.description}
             fill
             priority={priority}
+            loading={priority ? undefined : "lazy"}
             sizes="(max-width: 900px) 100vw, 44vw"
             className={styles.visualImage}
           />

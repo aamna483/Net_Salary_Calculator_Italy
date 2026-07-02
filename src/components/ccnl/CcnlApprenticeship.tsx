@@ -50,9 +50,11 @@ export function CcnlApprenticeship() {
 
             <div className={styles.mediaFrame}>
               <Image
-                src={CCNL_IMAGES.apprenticeship}
-                alt="Contratti di apprendistato CCNL commercio"
+                src={CCNL_IMAGES.apprenticeship.src}
+                alt={CCNL_IMAGES.apprenticeship.alt}
+                title={CCNL_IMAGES.apprenticeship.description}
                 fill
+                loading="lazy"
                 sizes="(max-width: 900px) 100vw, 44vw"
                 className={styles.mediaImage}
               />

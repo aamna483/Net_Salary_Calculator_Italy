@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IrpefPage } from "@/components/pages/IrpefPage";
+import { openGraphImages, twitterImages } from "@/lib/og-images";
 import {
   IRPEF_PAGE_FOCUS_KEYWORD,
   IRPEF_PAGE_META_DESCRIPTION,
@@ -35,13 +36,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: IRPEF_PAGE_META_TITLE,
     description: IRPEF_PAGE_META_DESCRIPTION,
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: IRPEF_PAGE_META_TITLE }],
+    images: openGraphImages(IRPEF_PAGE_META_TITLE, "irpef"),
   },
   twitter: {
     card: "summary_large_image",
     title: IRPEF_PAGE_META_TITLE,
     description: IRPEF_PAGE_META_DESCRIPTION,
-    images: ["/og-image.svg"],
+    images: twitterImages("irpef"),
   },
 };
 

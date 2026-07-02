@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BustaPagaPage } from "@/components/pages/BustaPagaPage";
+import { openGraphImages, twitterImages } from "@/lib/og-images";
 import {
   BUSTA_PAGA_PAGE_FOCUS_KEYWORD,
   BUSTA_PAGA_PAGE_META_DESCRIPTION,
@@ -35,20 +36,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: BUSTA_PAGA_PAGE_META_TITLE,
     description: BUSTA_PAGA_PAGE_META_DESCRIPTION,
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: BUSTA_PAGA_PAGE_META_TITLE,
-      },
-    ],
+    images: openGraphImages(BUSTA_PAGA_PAGE_META_TITLE, "bustaPaga"),
   },
   twitter: {
     card: "summary_large_image",
     title: BUSTA_PAGA_PAGE_META_TITLE,
     description: BUSTA_PAGA_PAGE_META_DESCRIPTION,
-    images: ["/og-image.svg"],
+    images: twitterImages("bustaPaga"),
   },
 };
 

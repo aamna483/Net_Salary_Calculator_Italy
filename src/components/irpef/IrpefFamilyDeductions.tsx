@@ -37,7 +37,6 @@ export function IrpefFamilyDeductions() {
 
         <IrpefSectionSplit
           image={IRPEF_IMAGES.family}
-          alt="Detrazioni per familiari a carico"
           imagePosition="left"
         >
           <div className={styles.stack}>

@@ -225,6 +225,8 @@
   margin-top: 1.25rem;
   margin-bottom: 0;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .tableBlock .wrap {

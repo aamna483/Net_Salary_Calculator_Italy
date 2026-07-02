@@ -16,7 +16,6 @@ export function IrpefResidents() {
     <section id="residenza-fiscale" className={`section ${styles.section}`}>
       <SectionMediaLayout
         image={IRPEF_IMAGES.residents}
-        alt="Residenza fiscale in Italia"
         variant="background"
         className={styles.mediaStage}
         imageClassName={styles.mediaImage}
