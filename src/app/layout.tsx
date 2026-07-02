@@ -9,6 +9,10 @@ import {
   SITE_URL,
 } from "@/lib/constants";
 import { openGraphImages, twitterImages } from "@/lib/og-images";
+import {
+  buildOrganizationSchema,
+  buildWebsiteSchema,
+} from "@/lib/structured-data";
 import "../styles/motion.css";
 import "./globals.css";
 
@@ -63,60 +67,10 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE_NAME,
-  url: SITE_URL,
-  logo: `${SITE_URL}/images/logo.webp`,
-  description: SITE_META_DESCRIPTION,
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer support",
-    email: "info@netpayitalia.it",
-    availableLanguage: ["Italian", "English"],
-  },
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: SITE_NAME,
-  url: `${SITE_URL}${HOME_SLUG}`,
-  description: SITE_META_DESCRIPTION,
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${SITE_URL}${HOME_SLUG}#calculator`,
-    "query-input": "required name=search_term_string",
-  },
-};
-
-const calculatorSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "Calcolo stipendio netto",
-  applicationCategory: "FinanceApplication",
-  operatingSystem: "Web",
-  url: `${SITE_URL}${HOME_SLUG}`,
-  description: SITE_META_DESCRIPTION,
-  inLanguage: "it-IT",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "EUR",
-  },
-  publisher: {
-    "@type": "Organization",
-    name: SITE_NAME,
-    url: SITE_URL,
-  },
-  featureList: [
-    "Calcolo stipendio lordo-netto",
-    "Stima contributi INPS",
-    "Stima IRPEF e detrazioni",
-    "Calcolo mensilita 12, 13 e 14",
-  ],
-};
+const globalStructuredData = [
+  buildOrganizationSchema(),
+  buildWebsiteSchema(),
+];
 
 export default function RootLayout({
   children,
@@ -129,11 +83,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              organizationSchema,
-              websiteSchema,
-              calculatorSchema,
-            ]),
+            __html: JSON.stringify(globalStructuredData),
           }}
         />
         {children}

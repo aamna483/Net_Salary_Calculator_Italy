@@ -1,6 +1,5 @@
 "use client";
 
-import { Heading } from "@/components/ui/Heading";
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import {
@@ -53,7 +52,7 @@ export function Footer() {
           </div>
 
           <div className={styles.column}>
-            <Heading level={4}>Navigazione</Heading>
+            <p className={styles.columnTitle}>Navigazione</p>
             <ul>
               {FOOTER_NAV.map((link) => (
                 <li key={link.href}>
@@ -64,7 +63,7 @@ export function Footer() {
           </div>
 
           <div className={styles.column}>
-            <Heading level={4}>Legale</Heading>
+            <p className={styles.columnTitle}>Legale</p>
             <ul>
               {LEGAL_LINKS.map((link) => (
                 <li key={link.href}>
@@ -75,7 +74,7 @@ export function Footer() {
           </div>
 
           <div className={styles.column}>
-            <Heading level={4}>Informazioni</Heading>
+            <p className={styles.columnTitle}>Informazioni</p>
             <ul>
               {FOOTER_INFO_LINKS.map((link) => (
                 <li key={link.href}>
@@ -86,7 +85,7 @@ export function Footer() {
           </div>
 
           <div className={`${styles.column} ${styles.socialColumn}`}>
-            <Heading level={4}>Seguici</Heading>
+            <p className={styles.columnTitle}>Seguici</p>
             <p className={styles.socialText}>
               Resta aggiornato su stipendio, tasse e novità fiscali 2026.
             </p>

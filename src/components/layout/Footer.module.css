@@ -46,11 +46,11 @@
   transform: scale(0.98);
 }
 
-.column h4 {
+.columnTitle {
   font-size: 13px;
   font-weight: 700;
   color: var(--primary);
-  margin-bottom: 16px;
+  margin: 0 0 16px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }

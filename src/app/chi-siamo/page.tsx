@@ -2,8 +2,10 @@ import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { ABOUT_PAGE_SLUG, CONTACT_PAGE_SLUG, DISCLAIMER_PAGE_SLUG, HOME_SLUG, PRIVACY_PAGE_SLUG, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { createSocialMetadata } from "@/lib/og-images";
+import { withHomeBreadcrumb } from "@/lib/structured-data";
 
 const title = "Chi siamo";
 const description =
@@ -28,7 +30,14 @@ export const metadata: Metadata = {
 
 export default function AboutUsPage() {
   return (
-    <LegalLayout>
+    <>
+      <PageStructuredData
+        breadcrumbs={withHomeBreadcrumb({
+          name: "Chi siamo",
+          path: ABOUT_PAGE_SLUG,
+        })}
+      />
+      <LegalLayout>
       <Heading level={1}>{`Chi siamo — ${SITE_NAME}`}</Heading>
       <p>
         {SITE_NAME} nasce da una convinzione semplice: ogni lavoratore in Italia merita di
@@ -145,5 +154,6 @@ export default function AboutUsPage() {
         nel calcolo trasparente dello stipendio in Italia.
       </p>
     </LegalLayout>
+    </>
   );
 }

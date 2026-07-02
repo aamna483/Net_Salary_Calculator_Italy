@@ -19,7 +19,7 @@ export function BustaPagaPageHero() {
       <div className="container">
         <FadeIn direction="none" className={styles.inner}>
           <Heading level={1} className={styles.headline}>
-            Come Leggere Busta Paga: Comprendere Stipendio, Detrazioni E Codici Fiscali
+            Guida pratica alla busta paga in Italia
           </Heading>
 
           <div className={styles.copy}>

@@ -21,7 +21,10 @@ export interface SalaryInput {
   inpsRate?: number;
   bonus100Mode?: Bonus100Mode;
   hasSpouse?: boolean;
+  /** Dependent children aged 21+ (under-21 are covered by Assegno Unico, no IRPEF detrazione). */
   dependentChildren?: number;
+  /** Subset of dependentChildren (21+) with a certified disability (art. 12 maggiorazione). */
+  disabledChildren?: number;
   welfareBenefit?: number;
 }
 
@@ -90,16 +93,22 @@ function calculateDetrazioneLavoro(imponibile: number): number {
   return base + calculateDetrazioneLavoroBonus(imponibile);
 }
 
-const CHILD_DEDUCTION_MAX = 950;
+/** Base theoretical detrazione per dependent child 21+ (art. 12 TUIR). */
+const CHILD_DEDUCTION_BASE = 950;
+/** Extra theoretical amount per disabled dependent child (art. 12 maggiorazione). */
+const CHILD_DISABLED_EXTRA = 400;
 const CHILD_INCOME_THRESHOLD_BASE = 95_000;
 const CHILD_INCOME_THRESHOLD_STEP = 15_000;
-/** Income plateau used by standard Italian net-salary calculators for child deductions. */
-const CHILD_TAPER_START = 25_000;
 
+/**
+ * Coniuge a carico (art. 12 c.1 lett. a TUIR).
+ * Tapers from €800 (reddito → 0) to €690 at €15.000, flat €690 up to €40.000,
+ * then linearly to €0 at €80.000.
+ */
 function calculateSpouseDeduction(reddito: number): number {
-  if (reddito <= 0) return 0;
+  if (reddito <= 0) return 800;
   if (reddito <= 15_000) {
-    return Math.max(690, 800 - (110 * reddito) / 15_000);
+    return 800 - (110 * reddito) / 15_000;
   }
   if (reddito <= 40_000) return 690;
   if (reddito >= 80_000) return 0;
@@ -108,38 +117,45 @@ function calculateSpouseDeduction(reddito: number): number {
 }
 
 /**
- * Figli a carico 21+ (art. 12 TUIR).
- * One child uses the income-tapered formula aligned with payroll calculators;
- * multiple children share the raised income threshold from Art. 12 instead of
- * naïvely multiplying the single-child amount (which overstates the deduction).
+ * Figli a carico 21+ (art. 12 c.1 lett. c TUIR).
+ *
+ * Since the Assegno Unico Universale (March 2022), children UNDER 21 no longer
+ * grant an IRPEF detrazione (they are covered by the Assegno Unico), so only
+ * children aged 21+ are considered here.
+ *
+ * Statutory formula: the theoretical amount (€950 per child, +€400 per disabled
+ * child) is tapered by (threshold − reddito) / threshold, where the €95.000
+ * threshold is raised by €15.000 for each child beyond the first.
  */
-function calculateChildrenDeduction(reddito: number, childCount: number): number {
+function calculateChildrenDeduction(
+  reddito: number,
+  childCount: number,
+  disabledCount: number
+): number {
   const children = Math.max(0, Math.floor(childCount));
   if (children === 0) return 0;
+
+  const disabled = Math.max(0, Math.min(children, Math.floor(disabledCount)));
+  const normal = children - disabled;
 
   const threshold =
     CHILD_INCOME_THRESHOLD_BASE + CHILD_INCOME_THRESHOLD_STEP * (children - 1);
 
-  if (reddito <= 0) return children * CHILD_DEDUCTION_MAX;
+  const theoretical =
+    normal * CHILD_DEDUCTION_BASE +
+    disabled * (CHILD_DEDUCTION_BASE + CHILD_DISABLED_EXTRA);
+
+  if (reddito <= 0) return theoretical;
   if (reddito >= threshold) return 0;
 
-  if (children === 1) {
-    if (reddito <= CHILD_TAPER_START) return CHILD_DEDUCTION_MAX;
-    return (
-      (CHILD_DEDUCTION_MAX * (threshold - reddito)) /
-      (threshold - CHILD_TAPER_START)
-    );
-  }
-
-  return (
-    (children * CHILD_DEDUCTION_MAX * (threshold - reddito)) / threshold
-  );
+  return (theoretical * (threshold - reddito)) / threshold;
 }
 
 function calculateDetrazioniFamiliari(
   imponibile: number,
   hasSpouse: boolean,
-  dependentChildren: number
+  dependentChildren: number,
+  disabledChildren: number
 ): number {
   const children = Math.max(0, Math.min(10, Math.floor(dependentChildren)));
   let total = 0;
@@ -148,7 +164,7 @@ function calculateDetrazioniFamiliari(
     total += calculateSpouseDeduction(imponibile);
   }
 
-  total += calculateChildrenDeduction(imponibile, children);
+  total += calculateChildrenDeduction(imponibile, children, disabledChildren);
 
   return total;
 }
@@ -211,12 +227,17 @@ export function calculateNetSalary(input: SalaryInput): SalaryBreakdown {
     bonus100Mode = "auto",
     hasSpouse = false,
     dependentChildren = 0,
+    disabledChildren = 0,
     welfareBenefit = 0,
   } = input;
 
   const familyChildren = Math.max(
     0,
     Math.min(10, Math.floor(dependentChildren))
+  );
+  const familyDisabledChildren = Math.max(
+    0,
+    Math.min(familyChildren, Math.floor(disabledChildren))
   );
 
   const region = getRegionById(regionId);
@@ -228,7 +249,12 @@ export function calculateNetSalary(input: SalaryInput): SalaryBreakdown {
   const irpefLorda = roundCurrency(calculateIrpefLorda(imponibile));
   const detrazioneLavoro = roundCurrency(calculateDetrazioneLavoro(imponibile));
   const detrazioniFamiliari = roundCurrency(
-    calculateDetrazioniFamiliari(imponibile, hasSpouse, familyChildren)
+    calculateDetrazioniFamiliari(
+      imponibile,
+      hasSpouse,
+      familyChildren,
+      familyDisabledChildren
+    )
   );
   const { deduction: cuneoDeduction, exempt: cuneoExempt } =
     calculateCuneoFiscale(imponibile);
@@ -241,7 +267,7 @@ export function calculateNetSalary(input: SalaryInput): SalaryBreakdown {
     calculateMunicipalAddizionale(imponibile, municipalRate)
   );
   const regionalTax = roundCurrency(
-    calculateRegionalAddizionale(regionId, imponibile, irpefLorda, municipalRate)
+    calculateRegionalAddizionale(regionId, imponibile, municipalRate)
   );
 
   const bonus100 = roundCurrency(

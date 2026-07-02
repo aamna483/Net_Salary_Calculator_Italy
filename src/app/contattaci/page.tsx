@@ -2,8 +2,10 @@ import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { CONTACT_PAGE_SLUG, PRIVACY_PAGE_SLUG, SITE_URL } from "@/lib/constants";
 import { createSocialMetadata } from "@/lib/og-images";
+import { withHomeBreadcrumb } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
 const title = "Contattaci";
@@ -29,8 +31,15 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <LegalLayout>
-      <Heading level={1}>Contattaci</Heading>
+    <>
+      <PageStructuredData
+        breadcrumbs={withHomeBreadcrumb({
+          name: "Contattaci",
+          path: CONTACT_PAGE_SLUG,
+        })}
+      />
+      <LegalLayout>
+      <Heading level={1}>Scrivici per supporto, partnership e feedback</Heading>
       <p>
         Accogliamo domande sul nostro calcolatore italiano di stipendio netto, feedback
         sull&apos;accuratezza, richieste di partnership e richieste relative alla privacy.
@@ -139,5 +148,6 @@ export default function ContactPage() {
         </div>
       </div>
     </LegalLayout>
+    </>
   );
 }

@@ -3,15 +3,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
-import {
-  AUTHOR_PAGE_SLUG,
-  BRAND_NAME,
-  CONTACT_PAGE_SLUG,
-  SITE_NAME,
-  SITE_URL,
-} from "@/lib/constants";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
+import { AUTHOR_PAGE_SLUG, CONTACT_PAGE_SLUG, SITE_URL } from "@/lib/constants";
 import { AUTHOR_IMAGE } from "@/lib/author-image";
 import { createSocialMetadata } from "@/lib/og-images";
+import {
+  buildAuthorProfileSchema,
+  withHomeBreadcrumb,
+} from "@/lib/structured-data";
 import styles from "./Autore.module.css";
 
 const title = "Autore";
@@ -35,49 +34,17 @@ export const metadata: Metadata = {
   }),
 };
 
-const authorSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  name: title,
-  description,
-  url: `${SITE_URL}${AUTHOR_PAGE_SLUG}`,
-  inLanguage: "it-IT",
-  mainEntity: {
-    "@type": "Person",
-    name: "Giulia Fontanelli",
-    url: `${SITE_URL}${AUTHOR_PAGE_SLUG}`,
-    image: `${SITE_URL}${AUTHOR_IMAGE.src}`,
-    jobTitle: "Autrice e curatrice dei contenuti",
-    worksFor: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-    affiliation: {
-      "@type": "Organization",
-      name: BRAND_NAME,
-      url: SITE_URL,
-    },
-    knowsAbout: [
-      "Calcolo stipendio netto",
-      "Retribuzione lorda e netta",
-      "Fiscalita del lavoro dipendente",
-      "Contributi INPS",
-      "IRPEF",
-      "Busta paga",
-    ],
-  },
-};
-
 export default function AutorePage() {
   return (
-    <LegalLayout>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(authorSchema),
-        }}
+    <>
+      <PageStructuredData
+        breadcrumbs={withHomeBreadcrumb({
+          name: "Autore",
+          path: AUTHOR_PAGE_SLUG,
+        })}
+        extra={buildAuthorProfileSchema(description)}
       />
+      <LegalLayout>
       <div className={styles.profile}>
         <div className={styles.avatarWrap}>
           <Image
@@ -135,5 +102,6 @@ export default function AutorePage() {
         <Link href={CONTACT_PAGE_SLUG}>Contattaci</Link>.
       </p>
     </LegalLayout>
+    </>
   );
 }

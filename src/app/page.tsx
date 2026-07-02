@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  BRAND_NAME,
   HOME_SLUG,
   SITE_FOCUS_KEYWORD,
   SITE_META_DESCRIPTION,
@@ -8,6 +9,7 @@ import {
   SITE_URL,
 } from "@/lib/constants";
 import { HomePage } from "@/components/pages/HomePage";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { openGraphImages, twitterImages } from "@/lib/og-images";
 
 const canonicalUrl = `${SITE_URL}${HOME_SLUG}`;
@@ -45,5 +47,13 @@ export const metadata: Metadata = {
 };
 
 export default function RootPage() {
-  return <HomePage />;
+  return (
+    <>
+      <PageStructuredData
+        breadcrumbs={[{ name: BRAND_NAME, path: HOME_SLUG }]}
+        webApplication
+      />
+      <HomePage />
+    </>
+  );
 }

@@ -3,6 +3,7 @@
     radial-gradient(ellipse 60% 50% at 50% 0%, rgba(14, 159, 110, 0.08) 0%, transparent 55%),
     var(--bg-faq);
   position: relative;
+  padding-bottom: 32px;
 }
 
 .section::before {
@@ -210,6 +211,10 @@
 }
 
 @media (max-width: 768px) {
+  .section {
+    padding-bottom: 24px;
+  }
+
   .faqColumn {
     gap: 12px;
   }

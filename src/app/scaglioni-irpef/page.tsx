@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IrpefPage } from "@/components/pages/IrpefPage";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { openGraphImages, twitterImages } from "@/lib/og-images";
 import {
   IRPEF_PAGE_FOCUS_KEYWORD,
@@ -9,6 +10,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/constants";
+import { withHomeBreadcrumb } from "@/lib/structured-data";
 
 const canonicalUrl = `${SITE_URL}${IRPEF_PAGE_SLUG}`;
 
@@ -47,5 +49,21 @@ export const metadata: Metadata = {
 };
 
 export default function ScaglioniIrpefPage() {
-  return <IrpefPage />;
+  return (
+    <>
+      <PageStructuredData
+        breadcrumbs={withHomeBreadcrumb({
+          name: "Scaglioni IRPEF",
+          path: IRPEF_PAGE_SLUG,
+        })}
+        article={{
+          title: IRPEF_PAGE_META_TITLE,
+          description: IRPEF_PAGE_META_DESCRIPTION,
+          url: canonicalUrl,
+          imageKey: "irpef",
+        }}
+      />
+      <IrpefPage />
+    </>
+  );
 }

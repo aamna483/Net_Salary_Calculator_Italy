@@ -70,6 +70,7 @@ export function CalculatorSection() {
   const [bonus100Mode, setBonus100Mode] = useState<Bonus100Mode>("auto");
   const [hasSpouse, setHasSpouse] = useState(false);
   const [dependentChildren, setDependentChildren] = useState(0);
+  const [disabledChildren, setDisabledChildren] = useState(0);
   const [welfareOpen, setWelfareOpen] = useState(false);
   const [welfareInput, setWelfareInput] = useState("0");
 
@@ -117,6 +118,7 @@ export function CalculatorSection() {
       bonus100Mode,
       hasSpouse,
       dependentChildren,
+      disabledChildren,
       welfareBenefit: parseFloat(welfareInput.replace(",", ".")) || 0,
     }),
     [
@@ -129,6 +131,7 @@ export function CalculatorSection() {
       bonus100Mode,
       hasSpouse,
       dependentChildren,
+      disabledChildren,
       welfareInput,
     ]
   );
@@ -390,7 +393,11 @@ export function CalculatorSection() {
                     type="button"
                     aria-label="Diminuisci figli a carico"
                     onClick={() =>
-                      setDependentChildren((n) => Math.max(0, n - 1))
+                      setDependentChildren((n) => {
+                        const next = Math.max(0, n - 1);
+                        setDisabledChildren((d) => Math.min(d, next));
+                        return next;
+                      })
                     }
                   >
                     −
@@ -406,7 +413,43 @@ export function CalculatorSection() {
                     +
                   </button>
                 </div>
+                <p className={styles.fieldHint}>
+                  I figli under 21 sono coperti dall&apos;Assegno Unico e non danno
+                  detrazione IRPEF.
+                </p>
               </div>
+
+              {dependentChildren > 0 && (
+                <div className={styles.field}>
+                  <label>
+                    Di cui con disabilità
+                    <InfoTip text="Figli a carico (21+) con disabilità certificata: danno una maggiorazione di 400€ alla detrazione (art. 12 TUIR)." />
+                  </label>
+                  <div className={styles.stepper}>
+                    <button
+                      type="button"
+                      aria-label="Diminuisci figli con disabilità"
+                      onClick={() =>
+                        setDisabledChildren((n) => Math.max(0, n - 1))
+                      }
+                    >
+                      −
+                    </button>
+                    <span>{Math.min(disabledChildren, dependentChildren)}</span>
+                    <button
+                      type="button"
+                      aria-label="Aumenta figli con disabilità"
+                      onClick={() =>
+                        setDisabledChildren((n) =>
+                          Math.min(dependentChildren, n + 1)
+                        )
+                      }
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              )}
             </FormSection>
 
             <div className={styles.formSection}>

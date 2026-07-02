@@ -1,8 +1,10 @@
 import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/layout/LegalLayout";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { CONTACT_PAGE_SLUG, PRIVACY_PAGE_SLUG, SITE_URL } from "@/lib/constants";
 import { createSocialMetadata } from "@/lib/og-images";
+import { withHomeBreadcrumb } from "@/lib/structured-data";
 
 const title = "Informativa sulla privacy";
 const description =
@@ -27,8 +29,15 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalLayout>
-      <Heading level={1}>Informativa sulla privacy</Heading>
+    <>
+      <PageStructuredData
+        breadcrumbs={withHomeBreadcrumb({
+          name: "Informativa sulla privacy",
+          path: PRIVACY_PAGE_SLUG,
+        })}
+      />
+      <LegalLayout>
+      <Heading level={1}>Privacy e trattamento dei dati personali</Heading>
       <p>
         <strong>Ultimo aggiornamento:</strong> 21 maggio 2026
       </p>
@@ -201,5 +210,6 @@ export default function PrivacyPolicyPage() {
         Italia, Italia.
       </p>
     </LegalLayout>
+    </>
   );
 }

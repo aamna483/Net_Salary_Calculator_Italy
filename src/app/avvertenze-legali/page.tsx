@@ -2,8 +2,10 @@ import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { CONTACT_PAGE_SLUG, DISCLAIMER_PAGE_SLUG, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { createSocialMetadata } from "@/lib/og-images";
+import { withHomeBreadcrumb } from "@/lib/structured-data";
 
 const title = "Avvertenze legali";
 const description =
@@ -28,8 +30,15 @@ export const metadata: Metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <LegalLayout>
-      <Heading level={1}>Avvertenze legali</Heading>
+    <>
+      <PageStructuredData
+        breadcrumbs={withHomeBreadcrumb({
+          name: "Avvertenze legali",
+          path: DISCLAIMER_PAGE_SLUG,
+        })}
+      />
+      <LegalLayout>
+      <Heading level={1}>Limitazioni e accuratezza delle stime</Heading>
       <p>
         <strong>Ultimo aggiornamento:</strong> 21 maggio 2026
       </p>
@@ -189,5 +198,6 @@ export default function DisclaimerPage() {
         segnalazioni per migliorare il Servizio.
       </p>
     </LegalLayout>
+    </>
   );
 }

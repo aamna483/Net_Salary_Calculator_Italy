@@ -4,10 +4,16 @@ import { getRegionById } from "./regions";
 const REFERENCE_REGIONAL_RATE = 0.0173;
 
 /**
- * Blended addizionali ≈ 7.03% of gross IRPEF at Lazio reference rates
- * (aligned with standard Italian net-salary calculators).
+ * Addizionali (regionale + comunale) are levied on the taxable income
+ * (imponibile), so they scale linearly with it — not with the progressive gross
+ * IRPEF. Basing the estimate on gross IRPEF overstates the charge at high
+ * incomes, where the average IRPEF rate climbs well above the first bracket.
+ *
+ * Standard Italian net-salary calculators instead apply a blended effective rate
+ * on the imponibile. Calibrated to the Lazio reference (regionalRate 1.73%):
+ * ≈ 1.624% of imponibile.
  */
-const ADDIZIONALI_IRPEF_RATIO = 0.0703;
+const ADDIZIONALI_IMPONIBILE_RATE = 0.01623669;
 
 export function calculateMunicipalAddizionale(
   imponibile: number,
@@ -19,7 +25,6 @@ export function calculateMunicipalAddizionale(
 export function calculateRegionalAddizionale(
   regionId: string,
   imponibile: number,
-  irpefLorda: number,
   municipalRate: number
 ): number {
   const region = getRegionById(regionId);
@@ -27,8 +32,8 @@ export function calculateRegionalAddizionale(
 
   const municipalTax = calculateMunicipalAddizionale(imponibile, municipalRate);
   const blendedTotal =
-    irpefLorda *
-    ADDIZIONALI_IRPEF_RATIO *
+    imponibile *
+    ADDIZIONALI_IMPONIBILE_RATE *
     (regionalRate / REFERENCE_REGIONAL_RATE);
 
   return Math.max(0, blendedTotal - municipalTax);

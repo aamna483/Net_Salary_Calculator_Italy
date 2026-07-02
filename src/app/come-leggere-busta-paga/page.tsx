@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BustaPagaPage } from "@/components/pages/BustaPagaPage";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { openGraphImages, twitterImages } from "@/lib/og-images";
 import {
   BUSTA_PAGA_PAGE_FOCUS_KEYWORD,
@@ -9,6 +10,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/constants";
+import { withHomeBreadcrumb } from "@/lib/structured-data";
 
 const canonicalUrl = `${SITE_URL}${BUSTA_PAGA_PAGE_SLUG}`;
 
@@ -47,5 +49,21 @@ export const metadata: Metadata = {
 };
 
 export default function ComeLeggereBustaPagaPage() {
-  return <BustaPagaPage />;
+  return (
+    <>
+      <PageStructuredData
+        breadcrumbs={withHomeBreadcrumb({
+          name: "Come leggere busta paga",
+          path: BUSTA_PAGA_PAGE_SLUG,
+        })}
+        article={{
+          title: BUSTA_PAGA_PAGE_META_TITLE,
+          description: BUSTA_PAGA_PAGE_META_DESCRIPTION,
+          url: canonicalUrl,
+          imageKey: "bustaPaga",
+        }}
+      />
+      <BustaPagaPage />
+    </>
+  );
 }

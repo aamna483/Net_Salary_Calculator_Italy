@@ -1,8 +1,10 @@
 import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/layout/LegalLayout";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { CONTACT_PAGE_SLUG, SITE_URL, TERMS_PAGE_SLUG } from "@/lib/constants";
 import { createSocialMetadata } from "@/lib/og-images";
+import { withHomeBreadcrumb } from "@/lib/structured-data";
 
 const title = "Termini e condizioni";
 const description =
@@ -27,8 +29,15 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalLayout>
-      <Heading level={1}>Termini e condizioni</Heading>
+    <>
+      <PageStructuredData
+        breadcrumbs={withHomeBreadcrumb({
+          name: "Termini e condizioni",
+          path: TERMS_PAGE_SLUG,
+        })}
+      />
+      <LegalLayout>
+      <Heading level={1}>Condizioni d&apos;uso del calcolatore e del sito</Heading>
       <p>
         <strong>Ultimo aggiornamento:</strong> 21 maggio 2026
       </p>
@@ -184,5 +193,6 @@ export default function TermsPage() {
         o visita la nostra <a href={CONTACT_PAGE_SLUG}>pagina Contattaci</a>.
       </p>
     </LegalLayout>
+    </>
   );
 }

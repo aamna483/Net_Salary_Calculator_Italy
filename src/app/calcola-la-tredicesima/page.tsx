@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TredicesimaPage } from "@/components/pages/TredicesimaPage";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { openGraphImages, twitterImages } from "@/lib/og-images";
 import {
   SITE_NAME,
@@ -9,6 +10,7 @@ import {
   TREDICESIMA_PAGE_META_TITLE,
   TREDICESIMA_PAGE_SLUG,
 } from "@/lib/constants";
+import { withHomeBreadcrumb } from "@/lib/structured-data";
 
 const canonicalUrl = `${SITE_URL}${TREDICESIMA_PAGE_SLUG}`;
 
@@ -48,5 +50,21 @@ export const metadata: Metadata = {
 };
 
 export default function CalcolaLaTredicesimaPage() {
-  return <TredicesimaPage />;
+  return (
+    <>
+      <PageStructuredData
+        breadcrumbs={withHomeBreadcrumb({
+          name: "Calcola la tredicesima",
+          path: TREDICESIMA_PAGE_SLUG,
+        })}
+        article={{
+          title: TREDICESIMA_PAGE_META_TITLE,
+          description: TREDICESIMA_PAGE_META_DESCRIPTION,
+          url: canonicalUrl,
+          imageKey: "tredicesima",
+        }}
+      />
+      <TredicesimaPage />
+    </>
+  );
 }

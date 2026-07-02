@@ -17,7 +17,7 @@ export function CcnlPageHero() {
       <div className="container">
         <FadeIn direction="none" className={styles.inner}>
           <Heading level={1} className={styles.headline}>
-            Tabelle Retributive, Livelli e Stipendi Del Contratto Collettivo di Lavoro (CCNL)
+            Guida al CCNL Commercio 2026: livelli, tabelle e stipendi
           </Heading>
 
           <div className={styles.copy}>

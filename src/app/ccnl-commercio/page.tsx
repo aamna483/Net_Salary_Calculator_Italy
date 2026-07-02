@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CcnlPage } from "@/components/pages/CcnlPage";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { openGraphImages, twitterImages } from "@/lib/og-images";
 import {
   CCNL_COMMERCIO_PAGE_FOCUS_KEYWORD,
@@ -9,6 +10,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/constants";
+import { withHomeBreadcrumb } from "@/lib/structured-data";
 
 const canonicalUrl = `${SITE_URL}${CCNL_COMMERCIO_PAGE_SLUG}`;
 
@@ -46,5 +48,21 @@ export const metadata: Metadata = {
 };
 
 export default function CcnlCommercioPage() {
-  return <CcnlPage />;
+  return (
+    <>
+      <PageStructuredData
+        breadcrumbs={withHomeBreadcrumb({
+          name: "CCNL Commercio",
+          path: CCNL_COMMERCIO_PAGE_SLUG,
+        })}
+        article={{
+          title: CCNL_COMMERCIO_PAGE_META_TITLE,
+          description: CCNL_COMMERCIO_PAGE_META_DESCRIPTION,
+          url: canonicalUrl,
+          imageKey: "ccnl",
+        }}
+      />
+      <CcnlPage />
+    </>
+  );
 }
