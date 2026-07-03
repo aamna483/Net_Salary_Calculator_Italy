@@ -12,7 +12,7 @@
   border-radius: 0;
   border: none;
   box-shadow: none;
-  min-height: clamp(560px, 72vw, 820px);
+  min-height: 0;
 }
 
 .mediaImage {

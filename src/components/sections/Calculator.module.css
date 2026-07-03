@@ -106,19 +106,19 @@
     display: flex;
     align-items: center;
     min-height: 100vh;
-    padding-top: calc(var(--header-height) + 16px);
-    padding-bottom: 24px;
+    padding-top: calc(var(--header-height) + 56px);
+    padding-bottom: 64px;
   }
 
   .heroLayout {
     flex-direction: row;
     align-items: center;
-    gap: 56px;
+    gap: clamp(28px, 3.5vw, 56px);
     width: 100%;
   }
 
   .heroIntro {
-    flex: 1 1 46%;
+    flex: 1 1 44%;
     min-width: 0;
   }
 
@@ -128,7 +128,7 @@
     margin-right: 0;
     margin-bottom: 20px;
     text-align: left;
-    font-size: clamp(36px, 3.6vw, 52px);
+    font-size: clamp(30px, 3vw, 44px);
   }
 
   .heroIntro p {
@@ -145,7 +145,7 @@
   }
 
   .heroFormCard {
-    flex: 1 1 54%;
+    flex: 1 1 56%;
     min-width: 0;
     max-width: none;
     align-self: center;
@@ -341,15 +341,12 @@
     display: block;
     column-count: 2;
     column-gap: 18px;
+    column-fill: balance;
   }
 
   .formStack.formStackTwoCol > * {
     break-inside: avoid;
     margin: 0 0 14px;
-  }
-
-  .formStack.formStackTwoCol > :nth-child(2) {
-    break-after: column;
   }
 
   .formStack.formStackTwoCol > :last-child {

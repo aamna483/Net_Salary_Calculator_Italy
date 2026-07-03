@@ -13,7 +13,7 @@ import { formatFaqQuestion } from "@/lib/heading-case";
 import styles from "@/components/sections/FAQ.module.css";
 
 /** Space (px) reserved below the cards for one open answer, so the footer never shifts. */
-const ANSWER_RESERVE = 150;
+const ANSWER_RESERVE = 0;
 
 function useIsMobile(breakpoint = 768) {
   const query = `(max-width: ${breakpoint}px)`;
@@ -73,30 +73,32 @@ function FaqCardArticle({
       onMouseEnter={onHoverEnter}
       onMouseLeave={onHoverLeave}
     >
-      <h3 className={styles.faqQuestion}>
-        <button
-          type="button"
-          className={styles.faqTrigger}
-          onClick={onToggle}
-          aria-expanded={isOpen}
-          id={`faq-trigger-${index}`}
+      <div className={styles.faqCardHead}>
+        <h3 className={styles.faqQuestion}>
+          <button
+            type="button"
+            className={styles.faqTrigger}
+            onClick={onToggle}
+            aria-expanded={isOpen}
+            id={`faq-trigger-${index}`}
+          >
+            <span className={styles.faqQuestionText}>{formatFaqQuestion(item.question)}</span>
+            <span className={styles.chevronWrap}>
+              <FaqChevron open={isOpen} />
+            </span>
+          </button>
+        </h3>
+        <div
+          className={`${styles.faqContentWrapper} ${isOpen ? styles.faqContentOpen : ""}`}
+          id={`faq-panel-${index}`}
+          role="region"
+          aria-labelledby={`faq-trigger-${index}`}
+          aria-hidden={!isOpen}
+          inert={isOpen ? undefined : true}
         >
-          <span className={styles.faqQuestionText}>{formatFaqQuestion(item.question)}</span>
-          <span className={styles.chevronWrap}>
-            <FaqChevron open={isOpen} />
-          </span>
-        </button>
-      </h3>
-      <div
-        className={`${styles.faqContentWrapper} ${isOpen ? styles.faqContentOpen : ""}`}
-        id={`faq-panel-${index}`}
-        role="region"
-        aria-labelledby={`faq-trigger-${index}`}
-        aria-hidden={!isOpen}
-        inert={isOpen ? undefined : true}
-      >
-        <div className={styles.faqContent}>
-          <p>{item.answer}</p>
+          <div className={styles.faqContent}>
+            <p>{item.answer}</p>
+          </div>
         </div>
       </div>
     </article>
@@ -167,22 +169,6 @@ export function FaqGrid({ items }: { items: readonly AccordionItem[] }) {
 
   const wrapStyle = reservedHeight ? { minHeight: reservedHeight } : undefined;
 
-  const columns = useMemo(() => {
-    const left: ColumnEntry[] = [];
-    const right: ColumnEntry[] = [];
-
-    items.forEach((item, index) => {
-      const entry = { item, index };
-      if (index % 2 === 0) {
-        left.push(entry);
-      } else {
-        right.push(entry);
-      }
-    });
-
-    return [left, right];
-  }, [items]);
-
   const mobileEntries = useMemo(
     () => items.map((item, index) => ({ item, index })),
     [items],
@@ -213,16 +199,23 @@ export function FaqGrid({ items }: { items: readonly AccordionItem[] }) {
   return (
     <div className={styles.faqGridWrap} style={wrapStyle}>
       <div className={styles.faqColumns} ref={innerRef}>
-        {columns.map((column, columnIndex) => (
-          <FaqColumn
-            key={columnIndex}
-            entries={column}
-            openIndex={openIndex}
-            hoverIndex={hoverIndex}
-            onToggle={handleToggle}
-            onHoverEnter={setHoverIndex}
-            onHoverLeave={() => setHoverIndex(null)}
-          />
+        {items.map((item, index) => (
+          <FadeIn
+            key={item.question}
+            delay={index * 0.03}
+            direction="none"
+            className={`${styles.faqGridItem} ${openIndex === index ? styles.faqGridItemOpen : ""}`}
+          >
+            <FaqCardArticle
+              item={item}
+              index={index}
+              isOpen={openIndex === index}
+              isHovered={hoverIndex === index}
+              onToggle={() => handleToggle(index)}
+              onHoverEnter={() => setHoverIndex(index)}
+              onHoverLeave={() => setHoverIndex(null)}
+            />
+          </FadeIn>
         ))}
       </div>
     </div>
