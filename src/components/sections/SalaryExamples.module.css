@@ -46,6 +46,24 @@
   color: var(--color-text-secondary);
 }
 
+.header p + p {
+  margin-top: 14px;
+}
+
+.inlineLink {
+  color: var(--color-net);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(14, 159, 110, 0.35);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.inlineLink:hover {
+  color: var(--color-net-hover);
+  text-decoration-color: currentColor;
+}
+
 /* Flat-top hexagon clip — applied inline on .hexBorder / .hexInner */
 
 .honeycomb {

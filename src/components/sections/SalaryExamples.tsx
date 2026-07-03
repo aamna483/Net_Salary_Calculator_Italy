@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
+import { BUSTA_PAGA_PAGE_SLUG } from "@/lib/constants";
 import { toHeadingCase } from "@/lib/heading-case";
 import { HOME_IMAGES } from "@/lib/home-images";
 import styles from "./SalaryExamples.module.css";
@@ -59,6 +61,13 @@ export function SalaryExamples() {
               lordo-netto. Sebbene i risultati finali possano variare leggermente a seconda
               della regione, dei contratti di lavoro e delle detrazioni fiscali, ecco alcuni
               esempi:
+            </p>
+            <p>
+              Per confrontare la stima con i valori reali sul cedolino, consulta anche{" "}
+              <Link href={BUSTA_PAGA_PAGE_SLUG} className={styles.inlineLink}>
+                Come leggere busta paga
+              </Link>{" "}
+              con una guida a stipendio, detrazioni e tasse.
             </p>
           </FadeIn>
 

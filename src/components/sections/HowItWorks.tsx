@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
 import { Heading } from "@/components/ui/Heading";
 import { StepProcess } from "@/components/sections/StepProcess";
+import { CCNL_COMMERCIO_PAGE_SLUG } from "@/lib/constants";
 import { HOME_IMAGES } from "@/lib/home-images";
 import styles from "./HowItWorks.module.css";
 
@@ -37,6 +39,13 @@ export function HowItWorks() {
                     Strumento rapido e facile da usare: segui i passaggi qui intorno
                     per stimare lo stipendio netto dalla RAL al tuo calendario di
                     pagamento.
+                  </p>
+                  <p>
+                    Se lavori nel commercio, consulta anche la guida sul{" "}
+                    <Link href={CCNL_COMMERCIO_PAGE_SLUG} className={styles.inlineLink}>
+                      ccnl commercio
+                    </Link>{" "}
+                    con tabelle retributive, livelli di inquadramento e stipendi di riferimento.
                   </p>
                 </div>
               </div>

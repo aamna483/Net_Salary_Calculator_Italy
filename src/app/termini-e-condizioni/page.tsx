@@ -2,6 +2,7 @@ import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
+import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
 import { CONTACT_PAGE_SLUG, SITE_URL, TERMS_PAGE_SLUG } from "@/lib/constants";
 import { createSocialMetadata } from "@/lib/og-images";
 import { withHomeBreadcrumb } from "@/lib/structured-data";
@@ -84,6 +85,8 @@ export default function TermsPage() {
         sempre i calcoli rispetto al tuo cedolino/busta paga ufficiale e consulta un
         professionista per la tua situazione specifica.
       </p>
+
+      <ExternalReferencesLine path={TERMS_PAGE_SLUG} linkClassName="" />
 
       <Heading level={2}>4. Accuratezza e limitazioni</Heading>
       <p>

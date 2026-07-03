@@ -1,15 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { AdvancedResults } from "@/components/calculator/AdvancedResults";
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { toHeadingCase } from "@/lib/heading-case";
+import { HOME_IMAGES } from "@/lib/home-images";
 import {
   BONUS100_MODES,
   Bonus100Mode,
   CONTRACT_TYPES,
   ContractType,
+  HERO_RAL_PREFILL_KEY,
+  IRPEF_PAGE_SLUG,
   MONTHLY_PAYMENTS,
 } from "@/lib/constants";
 import { REGIONS } from "@/lib/regions";
@@ -19,13 +24,13 @@ import {
   SalaryBreakdown,
   validateSalaryInput,
 } from "@/lib/salary-calculator";
-import { HERO_RAL_PREFILL_KEY } from "@/components/sections/Hero";
 import {
   formatRalDisplay,
   grossMonthlyFromRal,
   parseRalDigits,
 } from "@/lib/ral-input";
 import { formatCurrency } from "@/lib/format";
+import heroStyles from "./Hero.module.css";
 import styles from "./Calculator.module.css";
 
 const QUICK_RAL = ["25000", "30000", "35000", "40000", "50000"] as const;
@@ -58,7 +63,7 @@ function FormSection({
   );
 }
 
-export function CalculatorSection() {
+export function CalculatorSection({ variant }: { variant?: "hero" } = {}) {
   const [ralInput, setRalInput] = useState("30000");
   const [ral, setRal] = useState(30000);
   const [monthlyPayments, setMonthlyPayments] = useState(13);
@@ -71,7 +76,7 @@ export function CalculatorSection() {
   const [hasSpouse, setHasSpouse] = useState(false);
   const [dependentChildren, setDependentChildren] = useState(0);
   const [disabledChildren, setDisabledChildren] = useState(0);
-  const [welfareOpen, setWelfareOpen] = useState(false);
+  const [welfareOpen, setWelfareOpen] = useState(variant === "hero");
   const [welfareInput, setWelfareInput] = useState("0");
 
   const [result, setResult] = useState<SalaryBreakdown | null>(null);
@@ -79,6 +84,11 @@ export function CalculatorSection() {
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
   const [hasCalculated, setHasCalculated] = useState(false);
+  const shouldScrollToResults = useRef(false);
+
+  const scrollToCalculator = useCallback(() => {
+    document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
 
   const parsePercent = (value: string): number => {
     const num = parseFloat(value.replace(",", "."));
@@ -166,6 +176,19 @@ export function CalculatorSection() {
     runCalculation(false);
   }, [hasCalculated, runCalculation]);
 
+  useEffect(() => {
+    if (!shouldScrollToResults.current || loading) return;
+    if (!result) {
+      shouldScrollToResults.current = false;
+      return;
+    }
+    shouldScrollToResults.current = false;
+    document.getElementById("calculator-results")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [loading, result]);
+
   const handleCalculate = async () => {
     const isRecalc = hasCalculated && result !== null;
     setLoading(true);
@@ -176,26 +199,18 @@ export function CalculatorSection() {
     runCalculation(true);
     setHasCalculated(true);
     setLoading(false);
+    if (variant === "hero") {
+      shouldScrollToResults.current = true;
+    }
   };
 
-  return (
-    <section id="calculator" className={`section ${styles.section}`}>
-      <div className="container">
-        <FadeIn className={styles.header}>
-          <Heading level={2}>Calcolatore Stipendio Netto</Heading>
-          <p>
-            Inserisci la tua RAL e i dati fiscali per ottenere una stima immediata dello
-            stipendio netto mensile e annuo.
-          </p>
-        </FadeIn>
-
-        <div
-          className={`${styles.calculatorShell} ${
-            loading || result ? styles.shellSplit : styles.shellSingle
-          }`}
-        >
-          <FadeIn delay={0.05} className={styles.formArea}>
-            <div className={styles.formStack}>
+  const formInner = (
+    <>
+            <div
+              className={`${styles.formStack} ${
+                variant === "hero" ? styles.formStackTwoCol : ""
+              }`}
+            >
               <FormSection step={1} title="Retribuzione">
               <div className={styles.field}>
                 <label htmlFor="ral">
@@ -502,7 +517,6 @@ export function CalculatorSection() {
                 </div>
               )}
             </div>
-            </div>
 
             <div className={styles.formActions}>
             {isFormReady && !hasCalculated && (
@@ -511,7 +525,7 @@ export function CalculatorSection() {
                 Pronto per il calcolo · Regole fiscali 2026
               </div>
             )}
-            {hasCalculated && result && !loading && (
+            {hasCalculated && result && !loading && variant !== "hero" && (
               <p className={styles.recalcHint}>
                 Hai modificato i dati? Premi <strong>Ricalcola</strong> per aggiornare il
                 risultato.
@@ -521,7 +535,9 @@ export function CalculatorSection() {
 
             <button
               type="button"
-              className={`${styles.calcBtn} ${hasCalculated ? styles.calcBtnRecalc : ""}`}
+              className={`${styles.calcBtn} ${
+                hasCalculated && variant !== "hero" ? styles.calcBtnRecalc : ""
+              }`}
               onClick={handleCalculate}
               disabled={loading || !isFormReady}
             >
@@ -530,7 +546,15 @@ export function CalculatorSection() {
                   <span className={styles.spinner} />
                   {hasCalculated ? "Ricalcolo in corso…" : "Calcolo in corso…"}
                 </>
-              ) : hasCalculated ? (
+              ) : variant === "hero" || !hasCalculated ? (
+                <>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" strokeWidth="1.5" />
+                    <path d="M8 7H16M8 11H14M8 15H12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                  Calcola stipendio netto
+                </>
+              ) : (
                 <>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
                     <path
@@ -549,37 +573,22 @@ export function CalculatorSection() {
                   </svg>
                   Ricalcola stipendio netto
                 </>
-              ) : (
-                <>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M8 7H16M8 11H14M8 15H12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
-                  Calcola stipendio netto
-                </>
               )}
             </button>
             </div>
 
-            {!loading && !result && (
+            {!loading && !result && isFormReady && (
               <p className={styles.formHint}>
-                {isFormReady ? (
-                  <>
-                    Premi <strong>Calcola stipendio netto</strong> per aprire il pannello risultati
-                    con lordo/netto mensile, grafici e dettaglio busta paga.
-                  </>
-                ) : (
-                  <>
-                    Inserisci RAL valida e seleziona la <strong>regione</strong> per abilitare il
-                    calcolo.
-                  </>
-                )}
+                Premi <strong>Calcola stipendio netto</strong> per aprire il pannello risultati
+                con lordo/netto mensile, grafici e dettaglio busta paga.
               </p>
             )}
-          </FadeIn>
+            </div>
+    </>
+  );
 
-          {(loading || result) && (
-          <div className={styles.resultsArea}>
+  const resultsInner = (
+    <>
           {loading && (
             <div className={styles.outputPanel}>
               <div className={styles.loadingState}>
@@ -605,34 +614,161 @@ export function CalculatorSection() {
                     {formatCurrency(result.netMonthly)}/mese · {result.regionName}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  className={styles.recalcBtn}
-                  onClick={handleCalculate}
-                  disabled={loading || !isFormReady}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <path
-                      d="M20 12a8 8 0 1 1-2.34-5.66"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M20 4v6h-6"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  Ricalcola
-                </button>
+                {variant === "hero" ? (
+                  <button
+                    type="button"
+                    className={styles.backToCalcBtn}
+                    onClick={scrollToCalculator}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path
+                        d="M19 12H5M5 12L11 6M5 12L11 18"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    Modifica e ricalcola
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.recalcBtn}
+                    onClick={handleCalculate}
+                    disabled={loading || !isFormReady}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path
+                        d="M20 12a8 8 0 1 1-2.34-5.66"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M20 4v6h-6"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    Ricalcola
+                  </button>
+                )}
               </div>
               <AdvancedResults breakdown={result} />
             </FadeIn>
           )}
+    </>
+  );
+
+  if (variant === "hero") {
+    return (
+      <>
+        <section id="calculator" className={`${heroStyles.hero} ${styles.heroSection}`}>
+          <div className={heroStyles.heroBackdrop}>
+            <div className={heroStyles.heroMediaPanel}>
+              <Image
+                className={heroStyles.heroImage}
+                src={HOME_IMAGES.hero.src}
+                alt={HOME_IMAGES.hero.alt}
+                title={HOME_IMAGES.hero.description}
+                fill
+                priority
+                sizes="100vw"
+                quality={65}
+              />
+              <div className={heroStyles.heroOverlayBase} />
+              <div className={heroStyles.heroOverlayVignette} />
+            </div>
           </div>
+
+          <div className="container">
+            <div className={styles.heroLayout}>
+              <FadeIn direction="none" className={styles.heroIntro}>
+                <h1 className={heroStyles.headline}>
+                  <span className={heroStyles.headlineLine}>
+                    Calcolo{" "}
+                    <span className={heroStyles.headlineKeyword}>
+                      Stipendio Netto
+                    </span>{" "}
+                    in Italia 2026: calcola il tuo stipendio netto
+                  </span>
+                  <span className={heroStyles.headlineLine}>dopo le tasse</span>
+                </h1>
+                <div className={`${heroStyles.heroCopy} ${styles.heroIntroCopy}`}>
+                  <p>
+                    Il calcolo stipendio netto aiuta i dipendenti, chi cerca lavoro e i
+                    lavoratori del settore pubblico a valutare le offerte di lavoro e a stimare
+                    la loro retribuzione netta dopo le tasse. Se vuoi calcolare lo stipendio
+                    netto, lo stipendio da lordo a netto e altre conversioni simili, questo
+                    strumento fornisce risultati accurati basati sulle normative fiscali
+                    italiane vigenti. Inserendo il tuo stipendio lordo o il tuo reddito annuo,
+                    puoi calcolare il
+                    tuo reddito netto mensile e annuo stimato. Il calcolatore tiene conto di
+                    fattori chiave come la tassazione IRPEF, i contributi INPS, le detrazioni a
+                    carico del dipendente e altri elementi che influenzano l&apos;importo finale
+                    accreditato sul tuo conto bancario. Applica inoltre le aliquote fiscali{" "}
+                    <Link href={IRPEF_PAGE_SLUG} className={heroStyles.inlineLink}>
+                      scaglioni IRPEF
+                    </Link>{" "}
+                    del 2026, dal 23% al 43%, per mostrare esattamente quante tasse si pagano
+                    per ogni livello di reddito.
+                  </p>
+                </div>
+              </FadeIn>
+
+              <FadeIn delay={0.05} className={styles.heroFormCard}>
+                {formInner}
+              </FadeIn>
+            </div>
+          </div>
+        </section>
+
+        {(loading || result) && (
+          <section
+            id="calculator-results"
+            className={`section ${styles.section} ${styles.heroResultsSection}`}
+          >
+            <div className="container">
+              <FadeIn className={styles.heroResultsHeader}>
+                <Heading level={2}>Il tuo stipendio netto stimato</Heading>
+                <p>
+                  Dettaglio completo con grafici, breakdown fiscale e confronto lordo/netto.
+                  Modifica i dati nel calcolatore sopra e premi di nuovo{" "}
+                  <strong>Calcola stipendio netto</strong> per aggiornare.
+                </p>
+              </FadeIn>
+              {resultsInner}
+            </div>
+          </section>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <section id="calculator" className={`section ${styles.section}`}>
+      <div className="container">
+        <FadeIn className={styles.header}>
+          <Heading level={2}>Calcolatore Stipendio Netto</Heading>
+          <p>
+            Inserisci la tua RAL e i dati fiscali per ottenere una stima immediata dello
+            stipendio netto mensile e annuo.
+          </p>
+        </FadeIn>
+
+        <div
+          className={`${styles.calculatorShell} ${
+            loading || result ? styles.shellSplit : styles.shellSingle
+          }`}
+        >
+          <FadeIn delay={0.05} className={styles.formArea}>
+            {formInner}
+          </FadeIn>
+          {(loading || result) && (
+            <div className={styles.resultsArea}>{resultsInner}</div>
           )}
         </div>
       </div>

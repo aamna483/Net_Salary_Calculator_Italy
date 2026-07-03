@@ -16,8 +16,12 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ["jspdf", "jspdf-autotable"],
-    // Avoid merging lazy-loaded section CSS from every route into one shared chunk.
+    // Keep each route's CSS separate so a page never ships other routes' styles
+    // (this is what fixed the "unused CSS" audit — no cross-route leakage).
     cssChunking: false,
+    // Inline each page's own (already route-scoped) CSS into the HTML to remove
+    // render-blocking stylesheet requests and shorten the critical request chain.
+    inlineCss: true,
   },
   async redirects() {
     return [

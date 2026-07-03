@@ -37,11 +37,19 @@ console.log(`Total linked CSS on homepage: ${(totalBytes / 1024).toFixed(1)} KiB
 if (styleTags.length > 0) {
   const inline = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)];
   const inlineBytes = inline.reduce((sum, m) => sum + Buffer.byteLength(m[1], "utf8"), 0);
+  // On the homepage these markers indicate other routes' CSS leaking in. legal-content
+  // and form-group are expected only on the contact/legal pages, not the homepage.
   const leaks = leakMarkers.filter((m) => inline.some((tag) => tag[1].includes(m)));
+  console.log(`Inline CSS total: ${(inlineBytes / 1024).toFixed(1)} KiB`);
+  if (leaks.length) {
+    console.log(
+      `  WARNING: other-route CSS leaked into the homepage: ${leaks.join(", ")}`
+    );
+    console.log("  Check experimental.cssChunking (should be false) in next.config.ts.");
+  } else {
+    console.log("  OK: no cross-route CSS leaked into the homepage.");
+  }
   console.log(
-    `Inline CSS total: ${(inlineBytes / 1024).toFixed(1)} KiB${leaks.length ? ` [leaked: ${leaks.join(", ")}]` : ""}`
-  );
-  console.log(
-    "Warning: experimental.inlineCss inlines app-wide CSS and usually fails the PSI unused-CSS audit."
+    "Note: inlineCss removes render-blocking requests; cssChunking:false keeps CSS route-scoped."
   );
 }

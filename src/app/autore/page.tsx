@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
+import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
 import { AUTHOR_PAGE_SLUG, CONTACT_PAGE_SLUG, SITE_URL } from "@/lib/constants";
 import { AUTHOR_IMAGE } from "@/lib/author-image";
 import { createSocialMetadata } from "@/lib/og-images";
@@ -88,6 +89,8 @@ export default function AutorePage() {
         esigenze quotidiane di lavoratori, neolaureati e professionisti che
         vogliono capire quanto resterà in busta paga.
       </p>
+
+      <ExternalReferencesLine path={AUTHOR_PAGE_SLUG} linkClassName="" />
 
       <Heading level={2}>Trasparenza</Heading>
       <p>

@@ -2,6 +2,8 @@
 
 import { Heading } from "@/components/ui/Heading";
 import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
+import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
+import { BUSTA_PAGA_PAGE_SLUG } from "@/lib/constants";
 import { BUSTA_PAGA_IMAGES } from "@/lib/busta-paga-images";
 import styles from "./BustaPagaTaxCode.module.css";
 
@@ -37,6 +39,10 @@ export function BustaPagaTaxCode() {
               ogni pagamento dello stipendio. Se viene utilizzato un codice errato, i
               dipendenti potrebbero pagare troppe o troppo poche imposte durante l&apos;anno.
             </p>
+            <ExternalReferencesLine
+              path={BUSTA_PAGA_PAGE_SLUG}
+              linkClassName={styles.inlineLink}
+            />
           </div>
         </SectionMediaLayout>
       </div>

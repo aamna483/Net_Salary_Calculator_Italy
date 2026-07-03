@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { Heading } from "@/components/ui/Heading";
 import { CheckCircle2 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
+import { HOME_SLUG } from "@/lib/constants";
 import { TREDICESIMA_ELIGIBILITY_ITEMS } from "@/lib/tredicesima-page-data";
 import { TREDICESIMA_IMAGES } from "@/lib/tredicesima-images";
 import styles from "./TredicesimaEligibility.module.css";
@@ -31,6 +33,13 @@ export function TredicesimaEligibility() {
                 La maggior parte dei dipendenti che lavorano con un contratto di lavoro in
                 Italia hanno diritto a ricevere la tredicesima mensilità. I requisiti di
                 ammissibilità generalmente includono:
+              </p>
+              <p>
+                Per stimare quanto incide sul reddito complessivo, puoi usare il{" "}
+                <Link href={HOME_SLUG} className={styles.inlineLink}>
+                  calcolo stipendio netto
+                </Link>{" "}
+                e confrontare il lordo con il netto in busta paga.
               </p>
             </div>
 

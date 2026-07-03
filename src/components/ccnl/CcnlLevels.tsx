@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
+import { CCNL_COMMERCIO_PAGE_SLUG } from "@/lib/constants";
 import { CCNL_IMAGES } from "@/lib/ccnl-images";
 import {
   CCNL_CAREER_PROGRESSION,
@@ -33,6 +35,10 @@ export function CcnlLevels() {
             Ecco una spiegazione dettagliata di tutti i livelli del settore commerciale,
             con i relativi stipendi lordi e mensili in base al numero di ore lavorate.
           </p>
+          <ExternalReferencesLine
+            path={CCNL_COMMERCIO_PAGE_SLUG}
+            linkClassName={styles.inlineLink}
+          />
         </FadeIn>
 
         <FadeIn delay={0.06}>

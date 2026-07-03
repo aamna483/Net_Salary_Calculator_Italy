@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { Heading } from "@/components/ui/Heading";
 import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
+import { HOME_SLUG } from "@/lib/constants";
 import { BUSTA_PAGA_IMAGES } from "@/lib/busta-paga-images";
 import styles from "./BustaPagaWhatIs.module.css";
 
@@ -36,6 +38,13 @@ export function BustaPagaWhatIs() {
               comprendere le detrazioni salariali. In molti paesi moderni, le buste paga
               vengono fornite ai dipendenti in formato digitale tramite software di gestione
               paghe.
+            </p>
+            <p>
+              Per confrontare i valori del cedolino con una stima aggiornata, usa il{" "}
+              <Link href={HOME_SLUG} className={styles.inlineLink}>
+                calcolo stipendio netto
+              </Link>{" "}
+              e verifica subito il netto in busta paga a partire dalla RAL.
             </p>
           </div>
         </SectionMediaLayout>

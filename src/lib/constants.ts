@@ -2,10 +2,10 @@ export const SITE_NAME = "NetPay Italia";
 export const BRAND_NAME = "Calcolo Stipendio";
 export const SITE_URL = "https://icalcolostipendionetto.it";
 export const HOME_SLUG = "/";
-export const SITE_META_TITLE =
-  "Calcolo stipendio netto in Italia | Calcolatore dallo stipendio lordo a netto";
+export const HERO_RAL_PREFILL_KEY = "netpay-prefill-ral";
+export const SITE_META_TITLE = "Calcolo dello stipendio netto in Italia";
 export const SITE_META_DESCRIPTION =
-  "Calcolo stipendio netto in Italia per il 2026. Utilizza il nostro calcolatore di stipendio lordo-netto per stimare la retribuzione netta che riceverai a partire dallo stipendio lordo, inclusi i contributi INPS.";
+  "Utilizza il nostro calcolatore dello stipendio da lordo a netto per stimare il netto in busta paga a partire dalla retribuzione lorda. Calcola subito!";
 export const SITE_FOCUS_KEYWORD = "calcolo stipendio netto";
 
 export const IRPEF_PAGE_SLUG = "/scaglioni-irpef";
@@ -18,24 +18,24 @@ export const PRIVACY_PAGE_SLUG = "/informativa-privacy";
 export const TERMS_PAGE_SLUG = "/termini-e-condizioni";
 export const DISCLAIMER_PAGE_SLUG = "/avvertenze-legali";
 export const IRPEF_PAGE_META_TITLE =
-  "Scaglioni IRPEF in Italia | Aliquote, calcolo e guida fiscale";
+  "Scaglioni IRPEF in Italia | Aliquote e Calcolo";
 export const IRPEF_PAGE_META_DESCRIPTION =
-  "Scopri gli ultimi Scaglioni IRPEF in Italia per il periodo 2025-2026. Scopri le aliquote attuali, come viene calcolato l'IRPEF, le detrazioni e le ultime riforme fiscali.";
+  "Scopri gli Scaglioni IRPEF in Italia, le aliquote aggiornate, il calcolo dell'IRPEF e le principali detrazioni fiscali.";
 export const IRPEF_PAGE_FOCUS_KEYWORD = "Scaglioni IRPEF";
 export const CCNL_COMMERCIO_PAGE_META_TITLE =
-  "CCNL Commercio: Tabelle Retributive, Livelli e Stipendi";
+  "CCNL Commercio | Tabelle retributive, livelli e stipendi";
 export const CCNL_COMMERCIO_PAGE_META_DESCRIPTION =
   "Scopri il CCNL Commercio 2026: tabelle retributive, livelli di inquadramento, stipendi netti, apprendistato e benefit per i lavoratori.";
 export const CCNL_COMMERCIO_PAGE_FOCUS_KEYWORD = "ccnl commercio";
 export const TREDICESIMA_PAGE_META_TITLE =
-  "Calcolo della 13ª e 14ª mensilità e del TFR | Guida a tasse e importi";
+  "Calcolo della 13ª e 14ª mensilità e TFR";
 export const TREDICESIMA_PAGE_META_DESCRIPTION =
-  "Calcola la tredicesima quattordicesima mensilità e calcolo del TFR online. Scopri come viene calcolato il TFR, a quanto ammonta la tassazione, le stime dello stipendio netto e alcuni esempi pratici.";
+  "Calcola la 13ª e 14ª mensilità e il TFR. Scopri il calcolo, la tassazione e una stima dell'importo netto.";
 export const TREDICESIMA_PAGE_FOCUS_KEYWORD = "Calcola la tredicesima";
 export const BUSTA_PAGA_PAGE_META_TITLE =
-  "Come leggere busta paga: Comprendere stipendio, detrazioni e tasse";
+  "Come leggere busta paga | Stipendio, Detrazioni e Tasse";
 export const BUSTA_PAGA_PAGE_META_DESCRIPTION =
-  "Imparare come leggere busta paga. Con la nostra guida, potrai comprendere la differenza tra retribuzione lorda e netta, le detrazioni salariali, i codici fiscali, le voci retributive e i calcoli della busta paga.";
+  "Scopri come leggere busta paga e comprendere stipendio lordo e netto, detrazioni, tasse e voci della busta paga.";
 export const BUSTA_PAGA_PAGE_FOCUS_KEYWORD = "Come leggere busta paga";
 /** @deprecated Use SITE_META_DESCRIPTION */
 export const SITE_DESCRIPTION = SITE_META_DESCRIPTION;

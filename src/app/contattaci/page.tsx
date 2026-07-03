@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
+import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
 import { CONTACT_PAGE_SLUG, PRIVACY_PAGE_SLUG, SITE_URL } from "@/lib/constants";
 import { createSocialMetadata } from "@/lib/og-images";
 import { withHomeBreadcrumb } from "@/lib/structured-data";
@@ -64,6 +65,8 @@ export default function ContactPage() {
         possiamo spiegare come funzionano le nostre formule e indirizzarti verso
         professionisti qualificati quando opportuno.
       </p>
+
+      <ExternalReferencesLine path={CONTACT_PAGE_SLUG} linkClassName="" />
 
       <div className={styles.grid}>
         <ContactForm />

@@ -1,13 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/sections/Hero";
+import { CalculatorSection } from "@/components/sections/Calculator";
 import dynamic from "next/dynamic";
-
-const CalculatorSection = dynamic(
-  () =>
-    import("@/components/sections/Calculator").then((mod) => mod.CalculatorSection),
-  { loading: () => <div className="section-skeleton" aria-hidden /> }
-);
 
 const SalaryExamples = dynamic(
   () =>
@@ -75,8 +69,7 @@ export function HomePage() {
     <>
       <Header />
       <main>
-        <Hero />
-        <CalculatorSection />
+        <CalculatorSection variant="hero" />
         <HowItWorks />
         <LordoNettoCalcolo />
         <SalaryExamples />

@@ -2,6 +2,7 @@ import { Heading } from "@/components/ui/Heading";
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
+import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
 import { CONTACT_PAGE_SLUG, PRIVACY_PAGE_SLUG, SITE_URL } from "@/lib/constants";
 import { createSocialMetadata } from "@/lib/og-images";
 import { withHomeBreadcrumb } from "@/lib/structured-data";
@@ -117,6 +118,8 @@ export default function PrivacyPolicyPage() {
         revocare il consenso in qualsiasi momento quando il trattamento si basa sul
         consenso.
       </p>
+
+      <ExternalReferencesLine path={PRIVACY_PAGE_SLUG} linkClassName="" />
 
       <Heading level={2}>4. Cookie e tecnologie di tracciamento</Heading>
       <p>

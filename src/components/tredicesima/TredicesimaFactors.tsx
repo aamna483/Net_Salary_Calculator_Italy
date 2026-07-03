@@ -5,6 +5,8 @@ import { Briefcase, CalendarClock, Euro, Receipt } from "lucide-react";
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
+import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
+import { TREDICESIMA_PAGE_SLUG } from "@/lib/constants";
 import { toHeadingCase } from "@/lib/heading-case";
 import { TREDICESIMA_FACTORS } from "@/lib/tredicesima-page-data";
 import { TREDICESIMA_IMAGES } from "@/lib/tredicesima-images";
@@ -44,6 +46,10 @@ export function TredicesimaFactors() {
               Il calcolo della tredicesima è influenzato da alcuni fattori, che sono i
               seguenti:
             </p>
+            <ExternalReferencesLine
+              path={TREDICESIMA_PAGE_SLUG}
+              linkClassName={styles.inlineLink}
+            />
           </FadeIn>
 
           <div className={styles.grid}>

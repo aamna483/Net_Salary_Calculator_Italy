@@ -8,6 +8,228 @@
   position: relative;
 }
 
+/* ── Hero-integrated calculator ── */
+.heroSection {
+  --calc-accent: var(--color-irpef);
+  --calc-accent-dark: var(--color-irpef);
+  --calc-accent-light: var(--color-net-tint);
+  --calc-border: var(--color-border);
+}
+
+.heroSection > :global(.container) {
+  position: relative;
+  z-index: 1;
+  max-width: var(--shell-max-width);
+}
+
+.heroLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.heroIntro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.heroFormCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 24px 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow:
+    0 28px 64px rgba(15, 30, 26, 0.18),
+    0 10px 28px rgba(15, 30, 26, 0.1);
+}
+
+.heroResults {
+  margin-top: 28px;
+  padding: 24px 26px 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow:
+    0 24px 64px rgba(15, 30, 26, 0.14),
+    0 4px 16px rgba(15, 30, 26, 0.06);
+}
+
+.heroResultsSection {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.heroResultsHeader {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.heroResultsHeader h2 {
+  margin-bottom: 12px;
+}
+
+.heroResultsHeader p {
+  margin: 0 auto;
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.backToCalcBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.backToCalcBtn:hover {
+  background: var(--color-net-tint);
+  border-color: rgba(14, 159, 110, 0.28);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 1024px) {
+  .heroSection {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: calc(var(--header-height) + 16px);
+    padding-bottom: 24px;
+  }
+
+  .heroLayout {
+    flex-direction: row;
+    align-items: center;
+    gap: 56px;
+    width: 100%;
+  }
+
+  .heroIntro {
+    flex: 1 1 46%;
+    min-width: 0;
+  }
+
+  .heroIntro h1 {
+    align-items: flex-start;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 20px;
+    text-align: left;
+    font-size: clamp(36px, 3.6vw, 52px);
+  }
+
+  .heroIntro p {
+    text-align: left;
+    text-align-last: left;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  .heroIntroCopy {
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .heroFormCard {
+    flex: 1 1 54%;
+    min-width: 0;
+    max-width: none;
+    align-self: center;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  /* Compact form controls so the whole calculator fits the hero viewport. */
+  .heroFormCard .formStackTwoCol {
+    column-gap: 20px;
+  }
+
+  .heroFormCard .formStackTwoCol > * {
+    margin-bottom: 10px;
+  }
+
+  .heroFormCard .sectionBody {
+    gap: 8px;
+  }
+
+  .heroFormCard .field {
+    gap: 4px;
+  }
+
+  .heroFormCard .field label {
+    font-size: 12px;
+  }
+
+  .heroFormCard .field input[type="text"],
+  .heroFormCard .field select {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .heroFormCard .formSection > .sectionHeader,
+  .heroFormCard .formSection > .sectionBody {
+    padding: 12px 14px;
+  }
+
+  .heroFormCard .accordionHeader {
+    padding: 12px 14px;
+  }
+
+  .heroFormCard .sectionNumber {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .heroFormCard .sectionHeader h3 {
+    font-size: 14px;
+  }
+
+  .heroFormCard .quickBtn {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+
+  .heroFormCard .fieldHint {
+    font-size: 11px;
+  }
+
+  .heroFormCard .segmented button,
+  .heroFormCard .toggle button {
+    padding: 7px;
+    font-size: 13px;
+  }
+
+  .heroFormCard .stepper button {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .heroFormCard .formActions {
+    margin-top: 2px;
+  }
+
+  .heroFormCard .calcBtn {
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+}
+
 .section::before {
   content: "";
   position: absolute;
@@ -110,6 +332,33 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+/* Hero: 4 sections in 2 independent columns — (1,2) left | (3,4) right.
+   Multi-column keeps each column height independent (no cross-column row gaps). */
+@media (min-width: 1024px) {
+  .formStack.formStackTwoCol {
+    display: block;
+    column-count: 2;
+    column-gap: 18px;
+  }
+
+  .formStack.formStackTwoCol > * {
+    break-inside: avoid;
+    margin: 0 0 14px;
+  }
+
+  .formStack.formStackTwoCol > :nth-child(2) {
+    break-after: column;
+  }
+
+  .formStack.formStackTwoCol > :last-child {
+    margin-bottom: 0;
+  }
+
+  .heroFormCard .formSection {
+    min-height: 0;
+  }
 }
 
 .formGrid {

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalLayout } from "@/components/layout/LegalLayout";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
+import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
 import { ABOUT_PAGE_SLUG, CONTACT_PAGE_SLUG, DISCLAIMER_PAGE_SLUG, HOME_SLUG, PRIVACY_PAGE_SLUG, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { createSocialMetadata } from "@/lib/og-images";
 import { withHomeBreadcrumb } from "@/lib/structured-data";
@@ -82,6 +83,8 @@ export default function AboutUsPage() {
         nel 2026 — aggiorniamo tempestivamente il motore e documentiamo le modifiche in
         modo trasparente.
       </p>
+
+      <ExternalReferencesLine path={ABOUT_PAGE_SLUG} linkClassName="" />
 
       <Heading level={3}>Cosa Ci Distingue</Heading>
       <p>

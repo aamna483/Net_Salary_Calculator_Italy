@@ -2,6 +2,8 @@
 
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
+import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
+import { IRPEF_PAGE_SLUG } from "@/lib/constants";
 import { toHeadingCase } from "@/lib/heading-case";
 import {
   IRPEF_BRACKETS_2022_FIVE,
@@ -49,6 +51,12 @@ export function IrpefHistorical() {
             label="Storico"
             title="Tassi Storici Di IRPEF in Italia"
             description="Comprendere l'evoluzione di aliquote fiscali fornisce una preziosa panoramica di come le aliquote fiscali italiane si sono sviluppate nel tempo."
+          />
+
+          <ExternalReferencesLine
+            path={IRPEF_PAGE_SLUG}
+            className={styles.externalRefs}
+            linkClassName={pageStyles.inlineLink}
           />
 
           <div className={styles.periodStack}>

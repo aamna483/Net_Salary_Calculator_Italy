@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { LogoLink } from "@/components/brand/LogoLink";
 import { ScrollSpy } from "@/components/ui/ScrollSpy";
-import { NAV_LINKS, CONTACT_PAGE_SLUG } from "@/lib/constants";
+import { NAV_LINKS } from "@/lib/constants";
 import styles from "./Header.module.css";
 
 const HOME_SECTIONS = ["calculator", "how-it-works", "salary-breakdown", "faq"];
@@ -84,9 +84,6 @@ export function Header() {
           </nav>
 
           <div className={styles.rightActions}>
-            <Link href={CONTACT_PAGE_SLUG} className={styles.secondaryLink} onClick={closeMenu}>
-              Contattaci
-            </Link>
             <Link href="#calculator" className={styles.headerCta} onClick={closeMenu}>
               Calcola Netto
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>

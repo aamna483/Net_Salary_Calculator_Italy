@@ -68,6 +68,18 @@
   font-weight: 700;
 }
 
+.inlineLink {
+  color: var(--color-irpef);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.inlineLink:hover {
+  color: var(--color-net-hover);
+}
+
 @media (max-width: 768px) {
   .hero {
     padding: calc(var(--header-height) + 32px) 0 48px;
