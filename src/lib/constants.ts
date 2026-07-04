@@ -29,7 +29,7 @@ export const CCNL_COMMERCIO_PAGE_META_DESCRIPTION =
   "Scopri il CCNL Commercio 2026: tabelle retributive, livelli di inquadramento, stipendi netti, apprendistato e benefit per i lavoratori.";
 export const CCNL_COMMERCIO_PAGE_FOCUS_KEYWORD = "ccnl commercio";
 export const TREDICESIMA_PAGE_META_TITLE =
-  "Calcolo della 13ª e 14ª mensilità e TFR";
+  "Calcolo della 13ª e 14ª mensilità busta paga e TFR";
 export const TREDICESIMA_PAGE_META_DESCRIPTION =
   "Calcola la 13ª e 14ª mensilità e il TFR. Scopri il calcolo, la tassazione e una stima dell'importo netto.";
 export const TREDICESIMA_PAGE_FOCUS_KEYWORD = "Calcola la tredicesima";
