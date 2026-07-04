@@ -12,8 +12,8 @@ import type { AccordionItem } from "@/components/ui/Accordion";
 import { formatFaqQuestion } from "@/lib/heading-case";
 import styles from "@/components/sections/FAQ.module.css";
 
-/** Space (px) reserved below the cards for one open answer, so the footer never shifts. */
-const ANSWER_RESERVE = 0;
+/** Matches `.faqContent` max-height — reserve so the footer never shifts on expand. */
+const ANSWER_RESERVE = 140;
 
 function useIsMobile(breakpoint = 768) {
   const query = `(max-width: ${breakpoint}px)`;
@@ -54,6 +54,7 @@ function FaqCardArticle({
   item,
   isOpen,
   isHovered = false,
+  allowHover = true,
   index,
   onToggle,
   onHoverEnter,
@@ -62,6 +63,7 @@ function FaqCardArticle({
   item: AccordionItem;
   isOpen: boolean;
   isHovered?: boolean;
+  allowHover?: boolean;
   index: number;
   onToggle?: () => void;
   onHoverEnter?: () => void;
@@ -69,36 +71,34 @@ function FaqCardArticle({
 }) {
   return (
     <article
-      className={`${styles.faqCard} ${isOpen ? styles.faqCardOpen : ""} ${isHovered && !isOpen ? styles.faqCardHover : ""}`}
+      className={`${styles.faqCard} ${isOpen ? styles.faqCardOpen : ""} ${allowHover && isHovered && !isOpen ? styles.faqCardHover : ""}`}
       onMouseEnter={onHoverEnter}
       onMouseLeave={onHoverLeave}
     >
-      <div className={styles.faqCardHead}>
-        <h3 className={styles.faqQuestion}>
-          <button
-            type="button"
-            className={styles.faqTrigger}
-            onClick={onToggle}
-            aria-expanded={isOpen}
-            id={`faq-trigger-${index}`}
-          >
-            <span className={styles.faqQuestionText}>{formatFaqQuestion(item.question)}</span>
-            <span className={styles.chevronWrap}>
-              <FaqChevron open={isOpen} />
-            </span>
-          </button>
-        </h3>
-        <div
-          className={`${styles.faqContentWrapper} ${isOpen ? styles.faqContentOpen : ""}`}
-          id={`faq-panel-${index}`}
-          role="region"
-          aria-labelledby={`faq-trigger-${index}`}
-          aria-hidden={!isOpen}
-          inert={isOpen ? undefined : true}
+      <h3 className={styles.faqQuestion}>
+        <button
+          type="button"
+          className={styles.faqTrigger}
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          id={`faq-trigger-${index}`}
         >
-          <div className={styles.faqContent}>
-            <p>{item.answer}</p>
-          </div>
+          <span className={styles.faqQuestionText}>{formatFaqQuestion(item.question)}</span>
+          <span className={styles.chevronWrap}>
+            <FaqChevron open={isOpen} />
+          </span>
+        </button>
+      </h3>
+      <div
+        className={`${styles.faqContentWrapper} ${isOpen ? styles.faqContentOpen : ""}`}
+        id={`faq-panel-${index}`}
+        role="region"
+        aria-labelledby={`faq-trigger-${index}`}
+        aria-hidden={!isOpen}
+        inert={isOpen ? undefined : true}
+      >
+        <div className={styles.faqContent}>
+          <p>{item.answer}</p>
         </div>
       </div>
     </article>
@@ -125,6 +125,8 @@ function FaqColumn({
   onHoverEnter: (index: number) => void;
   onHoverLeave: () => void;
 }) {
+  const allowHover = openIndex === null;
+
   return (
     <div className={styles.faqColumn}>
       {entries.map(({ item, index }) => (
@@ -139,6 +141,7 @@ function FaqColumn({
             index={index}
             isOpen={openIndex === index}
             isHovered={hoverIndex === index}
+            allowHover={allowHover}
             onToggle={() => onToggle(index)}
             onHoverEnter={() => onHoverEnter(index)}
             onHoverLeave={onHoverLeave}
@@ -154,25 +157,80 @@ export function FaqGrid({ items }: { items: readonly AccordionItem[] }) {
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const isMobile = useIsMobile();
   const innerRef = useRef<HTMLDivElement>(null);
+  const collapsedHeightRef = useRef<number | null>(null);
   const [reservedHeight, setReservedHeight] = useState<number | undefined>(
     undefined,
   );
-
-  // Measure the collapsed height and reserve room for one open answer, so the
-  // grid keeps a constant height (no footer shift) while answers expand inline.
-  useLayoutEffect(() => {
-    if (openIndex !== null) return;
-    const el = innerRef.current;
-    if (!el) return;
-    setReservedHeight(el.offsetHeight + ANSWER_RESERVE);
-  }, [openIndex, isMobile, items]);
-
-  const wrapStyle = reservedHeight ? { minHeight: reservedHeight } : undefined;
 
   const mobileEntries = useMemo(
     () => items.map((item, index) => ({ item, index })),
     [items],
   );
+
+  const columns = useMemo(() => {
+    const left: ColumnEntry[] = [];
+    const right: ColumnEntry[] = [];
+
+    items.forEach((item, index) => {
+      const entry = { item, index };
+      if (index % 2 === 0) {
+        left.push(entry);
+      } else {
+        right.push(entry);
+      }
+    });
+
+    return [left, right];
+  }, [items]);
+
+  // Lock wrap height from collapsed snapshot so expand never moves the footer.
+  useLayoutEffect(() => {
+    const el = innerRef.current;
+    if (!el) return;
+
+    if (openIndex === null) {
+      collapsedHeightRef.current = el.offsetHeight;
+    }
+
+    if (collapsedHeightRef.current !== null) {
+      setReservedHeight(collapsedHeightRef.current + ANSWER_RESERVE);
+    }
+  }, [openIndex, isMobile, items]);
+
+  // Equal facing card heights while collapsed (independent columns, no row stretch).
+  useLayoutEffect(() => {
+    const root = innerRef.current;
+    if (!root || isMobile) return;
+
+    const cards = root.querySelectorAll<HTMLElement>(`.${styles.faqCard}`);
+    cards.forEach((card) => {
+      card.style.minHeight = "";
+    });
+
+    if (openIndex !== null) return;
+
+    const columnEls = root.querySelectorAll<HTMLElement>(`.${styles.faqColumn}`);
+    if (columnEls.length < 2) return;
+
+    const leftCards = columnEls[0].querySelectorAll<HTMLElement>(`.${styles.faqCard}`);
+    const rightCards = columnEls[1].querySelectorAll<HTMLElement>(`.${styles.faqCard}`);
+    const pairCount = Math.max(leftCards.length, rightCards.length);
+
+    for (let i = 0; i < pairCount; i++) {
+      const left = leftCards[i];
+      const right = rightCards[i];
+      const maxHeight = Math.max(left?.offsetHeight ?? 0, right?.offsetHeight ?? 0);
+
+      if (left && maxHeight > 0) {
+        left.style.minHeight = `${maxHeight}px`;
+      }
+      if (right && maxHeight > 0) {
+        right.style.minHeight = `${maxHeight}px`;
+      }
+    }
+  }, [openIndex, isMobile, items, reservedHeight]);
+
+  const wrapStyle = reservedHeight ? { minHeight: reservedHeight } : undefined;
 
   const handleToggle = (index: number) => {
     setHoverIndex(null);
@@ -199,23 +257,16 @@ export function FaqGrid({ items }: { items: readonly AccordionItem[] }) {
   return (
     <div className={styles.faqGridWrap} style={wrapStyle}>
       <div className={styles.faqColumns} ref={innerRef}>
-        {items.map((item, index) => (
-          <FadeIn
-            key={item.question}
-            delay={index * 0.03}
-            direction="none"
-            className={`${styles.faqGridItem} ${openIndex === index ? styles.faqGridItemOpen : ""}`}
-          >
-            <FaqCardArticle
-              item={item}
-              index={index}
-              isOpen={openIndex === index}
-              isHovered={hoverIndex === index}
-              onToggle={() => handleToggle(index)}
-              onHoverEnter={() => setHoverIndex(index)}
-              onHoverLeave={() => setHoverIndex(null)}
-            />
-          </FadeIn>
+        {columns.map((column, columnIndex) => (
+          <FaqColumn
+            key={columnIndex}
+            entries={column}
+            openIndex={openIndex}
+            hoverIndex={hoverIndex}
+            onToggle={handleToggle}
+            onHoverEnter={setHoverIndex}
+            onHoverLeave={() => setHoverIndex(null)}
+          />
         ))}
       </div>
     </div>

@@ -83,6 +83,8 @@
   --font-primary: var(--font-inter, "Inter"), "Roboto", system-ui, sans-serif;
   --max-content: 1200px;
   --shell-max-width: 1360px;
+  --shell-gutter-x: 24px;
+  --shell-inline-width: min(var(--shell-max-width), calc(100% - (var(--shell-gutter-x) * 2)));
   --max-prose: 680px;
   --header-height: 88px;
   --section-padding-y: 56px;
@@ -141,6 +143,7 @@ main {
 
   :root {
     --section-padding-y: 44px;
+    --shell-gutter-x: 16px;
   }
 
   .container {

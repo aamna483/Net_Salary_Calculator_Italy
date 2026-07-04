@@ -3,8 +3,8 @@
     radial-gradient(ellipse 60% 50% at 50% 0%, rgba(14, 159, 110, 0.08) 0%, transparent 55%),
     var(--bg-faq);
   position: relative;
-  /* Extra room so the last row's expanding answer never overlaps the footer. */
-  padding-bottom: clamp(140px, 14vw, 180px);
+  overflow: visible;
+  padding-bottom: 32px;
 }
 
 .section::before {
@@ -48,21 +48,14 @@
 .faqGridWrap {
   position: relative;
   isolation: isolate;
+  --faq-answer-reserve: 140px;
 }
 
 .faqColumns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  align-items: stretch;
-}
-
-.faqColumns > .faqGridItem {
-  height: 100%;
-}
-
-.faqColumns .faqCard {
-  height: 100%;
+  align-items: start;
 }
 
 .faqColumn {
@@ -80,6 +73,7 @@
 
 .faqGridItemOpen {
   z-index: 4;
+  margin-bottom: var(--faq-answer-reserve);
 }
 
 .faqCard {
@@ -91,7 +85,7 @@
   background: var(--white);
   border: 1px solid var(--teal-100);
   border-radius: 16px;
-  overflow: visible;
+  overflow: hidden;
   box-shadow: var(--card-shadow);
   transition:
     background 0.25s ease,
@@ -111,6 +105,7 @@
   background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
   border-color: transparent;
   box-shadow: var(--card-shadow-lg);
+  overflow: visible;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
@@ -135,10 +130,6 @@
 .faqCardHover .faqTrigger,
 .faqCardOpen .faqTrigger {
   color: var(--white);
-}
-
-.faqCardHead {
-  position: relative;
 }
 
 .faqQuestion {
@@ -184,7 +175,7 @@
   top: 100%;
   left: 0;
   right: 0;
-  z-index: 4;
+  z-index: 5;
   display: grid;
   grid-template-rows: 0fr;
   overflow: hidden;
@@ -199,9 +190,14 @@
     opacity 0.22s ease;
 }
 
+.faqContentWrapper:not(.faqContentOpen) {
+  visibility: hidden;
+}
+
 .faqContentOpen {
   grid-template-rows: 1fr;
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -237,7 +233,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding-bottom: 150px;
+    padding-bottom: 28px;
   }
 
   .faqColumn {
