@@ -14,67 +14,221 @@ import {
 
 export type ExternalReference = {
   href: string;
-  label: string;
+  anchor: string;
 };
+
+export type ExternalLinkPart =
+  | { type: "text"; value: string }
+  | { type: "wiki" }
+  | { type: "gov" };
 
 export type PageExternalReferences = {
   wikipedia: ExternalReference;
   government: ExternalReference;
+  paragraphs: ExternalLinkPart[][];
 };
 
-const HOME_EXTERNAL_REFERENCES: PageExternalReferences = {
-  wikipedia: {
+function refs(
+  wikipedia: ExternalReference,
+  government: ExternalReference,
+  paragraphs: ExternalLinkPart[][],
+): PageExternalReferences {
+  return { wikipedia, government, paragraphs };
+}
+
+const HOME_EXTERNAL_REFERENCES: PageExternalReferences = refs(
+  {
     href: "https://it.wikipedia.org/wiki/Retribuzione",
-    label: "Retribuzione (Wikipedia)",
+    anchor: "retribuzione",
   },
-  government: {
+  {
     href: "https://www.inps.it/",
-    label: "INPS",
+    anchor: "contributi previdenziali",
   },
-};
+  [
+    [
+      {
+        type: "text",
+        value:
+          "Le informazioni presenti in questa pagina riassumono i dati e le regole che il nostro strumento utilizza per stimare lo stipendio netto.",
+      },
+    ],
+    [
+      {
+        type: "text",
+        value: "Se desideri approfondire, puoi consultare fonti aggiornate sulla ",
+      },
+      { type: "wiki" },
+      {
+        type: "text",
+        value: " e sui concetti collegati al calcolo del reddito da lavoro dipendente.",
+      },
+    ],
+    [
+      {
+        type: "text",
+        value: "Per verificare aliquote, scadenze e adempimenti, ti consigliamo di rivedere anche la documentazione ufficiale sui ",
+      },
+      { type: "gov" },
+      { type: "text", value: "." },
+    ],
+  ],
+);
 
 const PAGE_EXTERNAL_REFERENCES: Record<string, PageExternalReferences> = {
   [HOME_SLUG]: HOME_EXTERNAL_REFERENCES,
-  [IRPEF_PAGE_SLUG]: {
-    wikipedia: {
+  [IRPEF_PAGE_SLUG]: refs(
+    {
       href: "https://it.wikipedia.org/wiki/IRPEF",
-      label: "IRPEF (Wikipedia)",
+      anchor: "imposta sul reddito delle persone fisiche",
     },
-    government: {
+    {
       href: "https://www.agenziaentrate.gov.it/portale/schede/strumenti/faq/faq-delle-agenzie-schede/faq-irpef-imposte-reddeiti-persone-fisiche-",
-      label: "Agenzia delle Entrate — IRPEF",
+      anchor: "regime fiscale dei redditi",
     },
-  },
-  [CCNL_COMMERCIO_PAGE_SLUG]: {
-    wikipedia: {
+    [
+      [
+        {
+          type: "text",
+          value:
+            "I contenuti di questa sezione descrivono le aliquote e le regole IRPEF utilizzate dal nostro calcolatore.",
+        },
+      ],
+      [
+        {
+          type: "text",
+          value: "Per approfondire il funzionamento dell'",
+        },
+        { type: "wiki" },
+        {
+          type: "text",
+          value: ", puoi consultare risorse esterne aggiornate sull'argomento.",
+        },
+      ],
+      [
+        {
+          type: "text",
+          value: "Per confermare scaglioni, detrazioni e adempimenti, consulta anche la ",
+        },
+        { type: "gov" },
+        { type: "text", value: " prevista per i contribuenti." },
+      ],
+    ],
+  ),
+  [CCNL_COMMERCIO_PAGE_SLUG]: refs(
+    {
       href: "https://it.wikipedia.org/wiki/Contratto_collettivo_nazionale_di_lavoro",
-      label: "CCNL (Wikipedia)",
+      anchor: "contratto collettivo nazionale di lavoro",
     },
-    government: {
+    {
       href: "https://www.lavoro.gov.it/temi-e-priorita/ccnl/pages/ccnl",
-      label: "Ministero del Lavoro — CCNL",
+      anchor: "normativa sui contratti collettivi",
     },
-  },
-  [TREDICESIMA_PAGE_SLUG]: {
-    wikipedia: {
+    [
+      [
+        {
+          type: "text",
+          value:
+            "Le tabelle e le spiegazioni riportate qui riflettono i criteri che il nostro strumento applica al CCNL Commercio.",
+        },
+      ],
+      [
+        {
+          type: "text",
+          value: "Se vuoi saperne di più sul ",
+        },
+        { type: "wiki" },
+        {
+          type: "text",
+          value: ", puoi approfondire con fonti esterne dedicate al settore.",
+        },
+      ],
+      [
+        {
+          type: "text",
+          value: "Per verificare testi ufficiali e aggiornamenti, consulta anche la ",
+        },
+        { type: "gov" },
+        { type: "text", value: " pubblicata dall'ente competente." },
+      ],
+    ],
+  ),
+  [TREDICESIMA_PAGE_SLUG]: refs(
+    {
       href: "https://it.wikipedia.org/wiki/Tredicesima",
-      label: "Tredicesima (Wikipedia)",
+      anchor: "tredicesima mensilità",
     },
-    government: {
+    {
       href: "https://www.inps.it/prestazioni-servizi/faq-domande-frequenti-0",
-      label: "INPS — Prestazioni e servizi",
+      anchor: "prestazioni e servizi previdenziali",
     },
-  },
-  [BUSTA_PAGA_PAGE_SLUG]: {
-    wikipedia: {
+    [
+      [
+        {
+          type: "text",
+          value:
+            "Le informazioni di questa sezione spiegano come il nostro calcolatore stima la tredicesima e le voci collegate.",
+        },
+      ],
+      [
+        {
+          type: "text",
+          value: "Per approfondire il tema della ",
+        },
+        { type: "wiki" },
+        {
+          type: "text",
+          value: ", puoi consultare risorse esterne aggiornate.",
+        },
+      ],
+      [
+        {
+          type: "text",
+          value: "Per chiarimenti su obblighi e procedure, rivedi anche le ",
+        },
+        { type: "gov" },
+        { type: "text", value: " messe a disposizione online." },
+      ],
+    ],
+  ),
+  [BUSTA_PAGA_PAGE_SLUG]: refs(
+    {
       href: "https://it.wikipedia.org/wiki/Busta_paga",
-      label: "Busta paga (Wikipedia)",
+      anchor: "busta paga",
     },
-    government: {
+    {
       href: "https://www.inps.it/",
-      label: "INPS",
+      anchor: "contributi e detrazioni in busta paga",
     },
-  },
+    [
+      [
+        {
+          type: "text",
+          value:
+            "I contenuti di questa pagina riassumono i dati e le voci tipiche che il nostro strumento considera nel calcolo del netto.",
+        },
+      ],
+      [
+        {
+          type: "text",
+          value: "Se desideri approfondire, puoi leggere di più sulla ",
+        },
+        { type: "wiki" },
+        {
+          type: "text",
+          value: " e sui suoi elementi principali.",
+        },
+      ],
+      [
+        {
+          type: "text",
+          value: "Per verificare aliquote e adempimenti, consulta anche le informazioni ufficiali su ",
+        },
+        { type: "gov" },
+        { type: "text", value: "." },
+      ],
+    ],
+  ),
   [CONTACT_PAGE_SLUG]: HOME_EXTERNAL_REFERENCES,
   [ABOUT_PAGE_SLUG]: HOME_EXTERNAL_REFERENCES,
   [AUTHOR_PAGE_SLUG]: HOME_EXTERNAL_REFERENCES,

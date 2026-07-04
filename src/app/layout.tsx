@@ -9,10 +9,7 @@ import {
   SITE_URL,
 } from "@/lib/constants";
 import { openGraphImages, twitterImages } from "@/lib/og-images";
-import {
-  buildOrganizationSchema,
-  buildWebsiteSchema,
-} from "@/lib/structured-data";
+import { buildWebsiteSchema } from "@/lib/structured-data";
 import "../styles/motion.css";
 import "./globals.css";
 
@@ -67,10 +64,7 @@ export const metadata: Metadata = {
   },
 };
 
-const globalStructuredData = [
-  buildOrganizationSchema(),
-  buildWebsiteSchema(),
-];
+const globalStructuredData = buildWebsiteSchema();
 
 export default function RootLayout({
   children,

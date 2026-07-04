@@ -5,12 +5,14 @@ import { Briefcase, CalendarClock, Euro, Receipt } from "lucide-react";
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
-import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
 import { TREDICESIMA_PAGE_SLUG } from "@/lib/constants";
+import { getExternalReferencesForPath } from "@/lib/external-references";
 import { toHeadingCase } from "@/lib/heading-case";
 import { TREDICESIMA_FACTORS } from "@/lib/tredicesima-page-data";
 import { TREDICESIMA_IMAGES } from "@/lib/tredicesima-images";
 import styles from "./TredicesimaFactors.module.css";
+
+const externalRefs = getExternalReferencesForPath(TREDICESIMA_PAGE_SLUG);
 
 const FACTOR_ICONS = [Euro, CalendarClock, Briefcase, Receipt] as const;
 
@@ -44,12 +46,28 @@ export function TredicesimaFactors() {
             <Heading level={2}>Fattori Che Influenzano La Tredicesima</Heading>
             <p>
               Il calcolo della tredicesima è influenzato da alcuni fattori, che sono i
-              seguenti:
+              seguenti: le informazioni di questa sezione spiegano come il nostro calcolatore
+              stima la tredicesima e le voci collegate. Per approfondire il tema della{" "}
+              <a
+                href={externalRefs.wikipedia.href}
+                className={styles.inlineLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {externalRefs.wikipedia.anchor}
+              </a>
+              , puoi consultare risorse esterne aggiornate. Per chiarimenti su obblighi e
+              procedure, rivedi anche le{" "}
+              <a
+                href={externalRefs.government.href}
+                className={styles.inlineLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {externalRefs.government.anchor}
+              </a>{" "}
+              messe a disposizione online.
             </p>
-            <ExternalReferencesLine
-              path={TREDICESIMA_PAGE_SLUG}
-              linkClassName={styles.inlineLink}
-            />
           </FadeIn>
 
           <div className={styles.grid}>

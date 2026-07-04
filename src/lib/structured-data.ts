@@ -67,11 +67,6 @@ export function buildWebsiteSchema() {
     name: SITE_NAME,
     url: `${SITE_URL}${HOME_SLUG}`,
     description: SITE_META_DESCRIPTION,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}${HOME_SLUG}#calculator`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 

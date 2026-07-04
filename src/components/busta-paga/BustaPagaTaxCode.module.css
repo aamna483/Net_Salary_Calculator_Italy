@@ -37,6 +37,10 @@
   margin-bottom: 0;
 }
 
+.externalRefs {
+  margin-top: 16px;
+}
+
 .inlineLink {
   color: var(--color-net);
   font-weight: 600;

@@ -67,6 +67,20 @@
   font-weight: 700;
 }
 
+.inlineLink {
+  color: var(--color-irpef);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(124, 58, 237, 0.35);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.inlineLink:hover {
+  color: var(--color-net-hover);
+  text-decoration-color: currentColor;
+}
+
 .content {
   width: 100%;
   max-width: 1040px;

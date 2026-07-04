@@ -4,9 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { HOME_SLUG, TREDICESIMA_PAGE_SLUG } from "@/lib/constants";
+import { TREDICESIMA_PAGE_SLUG } from "@/lib/constants";
+import { getExternalReferencesForPath } from "@/lib/external-references";
 import { HOME_IMAGES } from "@/lib/home-images";
 import styles from "./LordoNettoCalcolo.module.css";
+
+const externalRefs = getExternalReferencesForPath("/");
 
 export function LordoNettoCalcolo() {
   const image = HOME_IMAGES.lordoNetto;
@@ -45,24 +48,28 @@ export function LordoNettoCalcolo() {
               <Link href={TREDICESIMA_PAGE_SLUG} className={styles.inlineLink}>
                 Calcola la tredicesima
               </Link>{" "}
-              con stime della 13ª e 14ª mensilità, del TFR e della relativa tassazione. Per
-              approfondire:{" "}
+              con stime della 13ª e 14ª mensilità, del TFR e della relativa tassazione. Le
+              informazioni presenti in questa pagina riassumono i dati e le regole che il nostro
+              strumento utilizza per stimare lo stipendio netto. Se desideri approfondire, puoi
+              consultare fonti aggiornate sulla{" "}
               <a
-                href="https://it.wikipedia.org/wiki/Retribuzione"
+                href={externalRefs.wikipedia.href}
                 className={styles.inlineLink}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Retribuzione (Wikipedia)
+                {externalRefs.wikipedia.anchor}
               </a>{" "}
-              e{" "}
+              e sui concetti collegati al calcolo del reddito da lavoro dipendente. Per
+              verificare aliquote, scadenze e adempimenti, ti consigliamo di rivedere anche la
+              documentazione ufficiale sui{" "}
               <a
-                href="https://www.inps.it/"
+                href={externalRefs.government.href}
                 className={styles.inlineLink}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                INPS
+                {externalRefs.government.anchor}
               </a>
               .
             </p>

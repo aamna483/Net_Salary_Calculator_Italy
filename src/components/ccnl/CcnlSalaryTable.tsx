@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionMediaLayout } from "@/components/ui/SectionMediaLayout";
+import { IRPEF_PAGE_SLUG } from "@/lib/constants";
 import { CCNL_SALARY_TABLE_2026 } from "@/lib/ccnl-page-data";
 import { CCNL_IMAGES } from "@/lib/ccnl-images";
 import styles from "./CcnlSalaryTable.module.css";
@@ -36,6 +38,14 @@ export function CcnlSalaryTable() {
               <p>
                 Di seguito è riportato lo stipendio netto per i dipendenti di ciascun livello di
                 inquadramento.
+              </p>
+              <p>
+                Gli importi netti stimati dipendono anche dalla tassazione IRPEF: per capire
+                aliquote e calcolo, consulta la guida agli{" "}
+                <Link href={IRPEF_PAGE_SLUG} className={styles.inlineLink}>
+                  scaglioni IRPEF
+                </Link>
+                .
               </p>
             </div>
           </FadeIn>

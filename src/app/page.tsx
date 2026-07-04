@@ -51,6 +51,7 @@ export default function RootPage() {
     <>
       <PageStructuredData
         breadcrumbs={[{ name: BRAND_NAME, path: HOME_SLUG }]}
+        organization
         webApplication
       />
       <HomePage />

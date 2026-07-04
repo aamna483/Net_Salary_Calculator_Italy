@@ -1,3 +1,16 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.block p {
+  margin: 0;
+  font-size: clamp(15px, 1.7vw, 17px);
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+
 .link {
   color: var(--color-net);
   font-weight: 600;

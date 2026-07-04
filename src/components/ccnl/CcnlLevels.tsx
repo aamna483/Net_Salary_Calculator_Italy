@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { Heading } from "@/components/ui/Heading";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { ExternalReferencesLine } from "@/components/seo/ExternalReferencesLine";
 import { CCNL_COMMERCIO_PAGE_SLUG } from "@/lib/constants";
+import { getExternalReferencesForPath } from "@/lib/external-references";
 import { CCNL_IMAGES } from "@/lib/ccnl-images";
 import {
   CCNL_CAREER_PROGRESSION,
@@ -12,6 +12,8 @@ import {
   CCNL_LEVEL_DETAIL_2026,
 } from "@/lib/ccnl-page-data";
 import styles from "./CcnlLevels.module.css";
+
+const externalRefs = getExternalReferencesForPath(CCNL_COMMERCIO_PAGE_SLUG);
 
 function levelBadgeLabel(level: string): string {
   if (/quadro/i.test(level)) return "Q";
@@ -33,12 +35,29 @@ export function CcnlLevels() {
             netti e annuali)</Heading>
           <p>
             Ecco una spiegazione dettagliata di tutti i livelli del settore commerciale,
-            con i relativi stipendi lordi e mensili in base al numero di ore lavorate.
+            con i relativi stipendi lordi e mensili in base al numero di ore lavorate. Le
+            tabelle e le spiegazioni riportate qui riflettono i criteri che il nostro
+            strumento applica al CCNL Commercio. Se vuoi saperne di più sul{" "}
+            <a
+              href={externalRefs.wikipedia.href}
+              className={styles.inlineLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {externalRefs.wikipedia.anchor}
+            </a>
+            , puoi approfondire con fonti esterne dedicate al settore. Per verificare testi
+            ufficiali e aggiornamenti, consulta anche la{" "}
+            <a
+              href={externalRefs.government.href}
+              className={styles.inlineLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {externalRefs.government.anchor}
+            </a>{" "}
+            pubblicata dall&apos;ente competente.
           </p>
-          <ExternalReferencesLine
-            path={CCNL_COMMERCIO_PAGE_SLUG}
-            linkClassName={styles.inlineLink}
-          />
         </FadeIn>
 
         <FadeIn delay={0.06}>

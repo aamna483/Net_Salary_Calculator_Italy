@@ -1,6 +1,7 @@
 import {
   buildArticleSchema,
   buildBreadcrumbSchema,
+  buildOrganizationSchema,
   buildWebApplicationSchema,
   type ArticleSchemaInput,
   type BreadcrumbItem,
@@ -9,6 +10,7 @@ import {
 type PageStructuredDataProps = {
   breadcrumbs: BreadcrumbItem[];
   article?: ArticleSchemaInput;
+  organization?: boolean;
   webApplication?: boolean;
   extra?: Record<string, unknown> | Record<string, unknown>[];
 };
@@ -16,12 +18,17 @@ type PageStructuredDataProps = {
 export function PageStructuredData({
   breadcrumbs,
   article,
+  organization = false,
   webApplication = false,
   extra,
 }: PageStructuredDataProps) {
   const schemas: Record<string, unknown>[] = [
     buildBreadcrumbSchema(breadcrumbs),
   ];
+
+  if (organization) {
+    schemas.push(buildOrganizationSchema());
+  }
 
   if (article) {
     schemas.push(buildArticleSchema(article));
