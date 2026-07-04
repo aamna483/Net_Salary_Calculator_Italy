@@ -3,7 +3,8 @@ export const BRAND_NAME = "Calcolo Stipendio";
 export const SITE_URL = "https://icalcolostipendionetto.it";
 export const HOME_SLUG = "/";
 export const HERO_RAL_PREFILL_KEY = "netpay-prefill-ral";
-export const SITE_META_TITLE = "Calcolo dello stipendio netto in Italia";
+export const SITE_META_TITLE =
+  "Calcolo dello stipendio netto in Italia | Scaglioni IRPEF";
 export const SITE_META_DESCRIPTION =
   "Utilizza il nostro calcolatore dello stipendio da lordo a netto per stimare il netto in busta paga a partire dalla retribuzione lorda. Calcola subito!";
 export const SITE_FOCUS_KEYWORD = "calcolo stipendio netto";
